@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio profesional de Diego Paz: marketing digital, e-commerce, contenidos y análisis de resultados.">
+  <title>Diego Paz | Marketing Digital & E-commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#20221f;--muted:#73766f;--paper:#f4f1e9;--panel:#fffdf8;--line:#dedbd1;--accent:#d66b4f;--green:#667b65;--shadow:0 18px 50px #28251c18}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    .topbar{height:38px;background:#262923;color:#f7f4eb;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:11px "DM Mono",monospace;letter-spacing:.04em}
+    .topbar a{color:inherit;text-decoration:none}
+    .shell{max-width:1120px;margin:42px auto;padding:0 24px}
+    .intro{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:32px}
+    .eyebrow,.tag{font:11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    h1{font:600 clamp(44px,7vw,82px)/.98 "Playfair Display",serif;letter-spacing:-.045em;margin:16px 0}
+    h1 em{color:var(--accent);font-weight:600}
+    .lead{font-size:17px;line-height:1.65;color:#55584f;max-width:620px}
+    .intro-note{border-left:1px solid var(--line);padding:8px 0 8px 22px;color:var(--muted);font-size:13px;line-height:1.7}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:20px}
+    .toolbar span{font:11px "DM Mono",monospace;color:var(--muted)}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font:11px "DM Mono",monospace;cursor:pointer;color:var(--ink)}
+    .filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #28251c08;transition:.2s}
+    .project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .project[hidden]{display:none}
+    .cover{height:190px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .cover:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff70;border-radius:50%;right:-45px;bottom:-90px;box-shadow:0 0 0 25px #ffffff12,0 0 0 50px #ffffff0d}
+    .cover.sem{background:#dce4d4}.cover.boti{background:#f0d8ce}.cover.market{background:#d8e1e8}.cover.paid{background:#e8dfc9}
+    .cover .tag{color:#343b32;position:relative;z-index:1}.cover strong{font:italic 600 34px "Playfair Display";max-width:75%;position:relative;z-index:1;color:#30372f}
+    .cover .number{font:11px "DM Mono",monospace;color:#4d554b;position:relative;z-index:1}
+    .project-body{padding:20px 21px 18px}
+    .project h2{font:600 22px "Playfair Display";margin:0 0 8px}
+    .project p{font-size:13px;line-height:1.65;color:#66695f;margin:0 0 15px}
+    .metrics{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px}
+    .metric b{display:block;font:600 19px "DM Sans";color:var(--ink)}
+    .metric small{font:10px "DM Mono",monospace;color:var(--muted)}
+    .open{margin-top:16px;border:0;background:transparent;padding:0;color:var(--accent);font:600 12px "DM Mono",monospace;cursor:pointer}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:70px 0 25px;padding:30px;background:#e9e6dc;border-radius:13px}
+    .about h2,.contact h2{font:600 34px "Playfair Display";margin:8px 0 14px}
+    .about p{font-size:14px;line-height:1.75;color:#5f6259}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;align-content:start}
+    .skills span{border:1px solid #c9c6bc;padding:9px 11px;border-radius:999px;font:11px "DM Mono",monospace}
+    .contact{padding:32px 0 60px;display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid var(--line)}
+    .contact p{color:var(--muted);font-size:14px}
+    .contact a,.cv{display:inline-block;color:white;background:var(--ink);padding:12px 16px;border-radius:6px;text-decoration:none;font:12px "DM Mono",monospace}
+    footer{background:#262923;color:#c9c8bd;padding:17px 24px;text-align:center;font:10px "DM Mono",monospace}
+    dialog{width:min(720px,calc(100% - 28px));border:1px solid var(--line);border-radius:14px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 25px 90px #0005}
+    dialog::backdrop{background:#171914a8;backdrop-filter:blur(4px)}
+    .modal-head{padding:23px 25px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+    .modal-head h2{font:600 30px "Playfair Display";margin:5px 0}
+    .close{border:0;background:#eeece5;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
+    .modal-content{padding:22px 25px 27px}
+    .modal-content h3{font:600 13px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 7px}
+    .modal-content p,.modal-content li{font-size:14px;line-height:1.7;color:#62655c}
+    .modal-content ul{padding-left:20px}
+    .disclaimer{font:11px "DM Mono",monospace;color:#898b82;margin-top:20px}
+    @media(max-width:700px){.shell{margin:28px auto}.intro{grid-template-columns:1fr;gap:12px}.intro-note{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;margin-top:48px}.toolbar{align-items:flex-start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}.cover{height:165px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>DIEGO PAZ · PORTAFOLIO</span><span id="clock">LIMA, PERÚ</span></div>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <div class="eyebrow">Marketing digital · E-commerce · Analítica</div>
+        <h1>Ideas que se<br><em>convierten</em> en resultados.</h1>
+        <p class="lead">Soy profesional de Administración y Marketing, con experiencia en contenidos digitales, gestión de canales, marketplaces y seguimiento de resultados. Me interesa conectar la estrategia con la ejecución y la medición.</p>
+      </div>
+      <div class="intro-note">PORTAFOLIO PROFESIONAL<br>Una selección de proyectos y experiencias en marketing digital, contenidos y comercio electrónico.<br><br><a class="cv" href="#" onclick="alert('Añade tu CV en PDF a la carpeta assets y actualiza este enlace.');return false;">CV en PDF ↗</a></div>
+    </section>
+
+    <div class="toolbar">
+      <span>PROYECTOS SELECCIONADOS / 2020—2026</span>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Todos</button>
+        <button class="filter" data-filter="social">Contenidos</button>
+        <button class="filter" data-filter="ecommerce">E-commerce</button>
+        <button class="filter" data-filter="performance">Performance</button>
+      </div>
+    </div>
+
+    <section class="grid" aria-label="Proyectos">
+      <article class="project" data-category="social performance">
+        <div class="cover sem"><span class="tag">01 / MARKETING DIGITAL</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO · 2026</span></div>
+        <div class="project-body">
+          <h2>Fundación Semillero</h2>
+          <p>Desarrollo de presencia digital, planificación de contenidos y prueba inicial de campañas para una organización en etapa de crecimiento.</p>
+          <div class="metrics"><div class="metric"><b>+313%</b><small>CRECIMIENTO LINKEDIN</small></div><div class="metric"><b>+279%</b><small>CRECIMIENTO INSTAGRAM</small></div></div>
+          <button class="open" data-modal="semillero">VER CASO ↗</button>
+        </div>
+      </article>
+
+      <article class="project" data-category="social">
+        <div class="cover boti"><span class="tag">02 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span></div>
+        <div class="project-body">
+          <h2>Boticas Pierinella + Vida</h2>
+          <p>Reactivación y gestión de redes sociales de una cadena de siete boticas, priorizando los canales con mayor respuesta.</p>
+          <div class="metrics"><div class="metric"><b>25</b><small>VIDEOS TIKTOK</small></div><div class="metric"><b>14.5k</b><small>CUENTAS ALCANZADAS</small></div></div>
+          <button class="open" data-modal="boticas">VER CASO ↗</button>
+        </div>
+      </article>
+
+      <article class="project" data-category="ecommerce">
+        <div class="cover market"><span class="tag">03 / E-COMMERCE</span><strong>Optimizar el canal.</strong><span class="number">MARKETPLACE · 2020—2022</span></div>
+        <div class="project-body">
+          <h2>Gestión de marketplace</h2>
+          <p>Experiencia en comercialización de productos y servicios digitales, gestión de publicaciones y seguimiento del desempeño en Mercado Libre.</p>
+          <div class="metrics"><div class="metric"><b>MercadoLíder</b><small>RECONOCIMIENTO 2020</small></div><div class="metric"><b>Gold</b><small>RECONOCIMIENTO 2022</small></div></div>
+          <button class="open" data-modal="marketplace">VER CASO ↗</button>
+        </div>
+      </article>
+
+      <article class="project" data-category="performance">
+        <div class="cover paid"><span class="tag">04 / PAID MEDIA</span><strong>Medir para aprender.</strong><span class="number">CAMPAÑA DE PRUEBA · 2026</span></div>
+        <div class="project-body">
+          <h2>Prueba de LinkedIn Ads</h2>
+          <p>Implementación de una campaña de prueba con objetivo de visualizaciones, revisión de métricas y propuesta de siguiente experimento.</p>
+          <div class="metrics"><div class="metric"><b>88.6k</b><small>IMPRESIONES</small></div><div class="metric"><b>238</b><small>CLICS</small></div></div>
+          <button class="open" data-modal="ads">VER CASO ↗</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="about">
+      <div>
+        <div class="eyebrow">PERFIL</div>
+        <h2>Estrategia, ejecución y análisis.</h2>
+        <p>Bachiller en Administración y Marketing por la UPC. Formación complementaria en marketing digital y e-commerce. Mi experiencia combina gestión de contenidos, atención al cliente, operación comercial y herramientas digitales.</p>
+        <p>Busco aportar en posiciones de Asistente o Analista de Marketing Digital y E-commerce.</p>
+      </div>
+      <div>
+        <div class="eyebrow">HERRAMIENTAS Y CONOCIMIENTOS</div>
+        <div class="skills">
+          <span>Canva Pro</span><span>SEO en marketplaces</span><span>Email marketing</span><span>Marketing analytics</span><span>Fundamentos de Google Ads</span><span>LinkedIn Ads: prueba de campaña</span><span>Odoo</span><span>SAP BI</span><span>Excel</span><span>Content marketing</span>
+        </div>
+        <p class="disclaimer">Las herramientas se presentan según experiencia y nivel de dominio. Los casos detallados deben reflejar el alcance real de cada participación.</p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div><div class="eyebrow">CONTACTO</div><h2>¿Conversamos?</h2><p>Lima, Perú · Disponible para oportunidades en marketing digital y e-commerce.</p></div>
+      <div><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a> <a href="mailto:TU_CORREO@ejemplo.com">EMAIL ↗</a></div>
+    </section>
+  </main>
+  <footer>© 2026 DIEGO PAZ · PORTAFOLIO PROFESIONAL</footer>
+
+  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 01 · MARKETING DIGITAL</div><h2>Fundación Semillero</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
+    <h3>Contexto y objetivo</h3><p>Participación en la construcción y gestión de la presencia digital de la organización, coordinando acciones con un equipo de cinco personas.</p>
+    <h3>Acciones</h3><ul><li>Organización de la presencia y contenidos en LinkedIn e Instagram.</li><li>Seguimiento de métricas de comunidad y desempeño.</li><li>Prueba de LinkedIn Ads con objetivo de visualizaciones.</li></ul>
+    <h3>Resultados</h3><ul><li>LinkedIn: de 108 a 446 seguidores (+313%).</li><li>Instagram: de 128 a 485 seguidores (+279%).</li><li>Campaña de prueba: US$117 de inversión, 88.6 mil impresiones y 238 clics. No se registraron leads.</li></ul>
+    <p><b>Aprendizaje:</b> la campaña permitió identificar la necesidad de alinear el objetivo publicitario con la captación de contactos y evaluar Lead Gen Forms como siguiente prueba.</p>
+  </div></dialog>
+  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 02 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Contexto y objetivo</h3><p>Reactivación y administración de redes sociales de una cadena de siete boticas en Arequipa, con foco en orientar consultas hacia las sucursales.</p>
+    <h3>Acciones</h3><ul><li>Auditoría de Instagram, Facebook, TikTok y LinkedIn.</li><li>Optimización de perfiles, enlaces y ubicación de sucursales.</li><li>Priorización de TikTok al detectar mayor respuesta del público y producción de 25 videos.</li></ul>
+    <h3>Resultados</h3><p>Los videos alcanzaron 14.5 mil cuentas (+195% frente al periodo anterior) y generaron 25.8 mil visualizaciones.</p>
+  </div></dialog>
+  <dialog id="marketplace"><div class="modal-head"><div><div class="eyebrow">CASO 03 · E-COMMERCE</div><h2>Gestión de marketplace</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Experiencia</h3><p>Experiencia en Mercado Libre con publicaciones, comercialización de gift cards y membresías y seguimiento de resultados comerciales.</p>
+    <h3>Resultados y reconocimientos</h3><ul><li>Ventas reportadas: de S/3,988 a S/7,975 en el periodo comparado.</li><li>Reconocimiento MercadoLíder en 2020 y nivel Gold en diciembre de 2022.</li><li>Se priorizó la rentabilidad del canal; no se utilizaron campañas de Mercado Ads debido al margen disponible.</li></ul>
+    <p class="disclaimer">Completar este caso con el nombre de la empresa, fechas exactas y contexto del periodo de ventas antes de publicarlo.</p>
+  </div></dialog>
+  <dialog id="ads"><div class="modal-head"><div><div class="eyebrow">CASO 04 · PAID MEDIA</div><h2>Prueba de LinkedIn Ads</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Objetivo y ejecución</h3><p>Prueba de campaña en LinkedIn Ads con objetivo de visualizaciones de video y una inversión de US$117.</p>
+    <h3>Resultados</h3><ul><li>88.6 mil impresiones.</li><li>238 clics.</li><li>No se registraron leads en esta prueba.</li></ul>
+    <h3>Lectura del resultado</h3><p>El resultado debe presentarse como un experimento de aprendizaje, no como una campaña de generación de leads exitosa. La siguiente iteración propuesta fue probar formularios Lead Gen y medir conversiones.</p>
+  </div></dialog>
+
+  <script>
+    const clock = document.getElementById('clock');
+    function updateClock(){clock.textContent='LIMA, PERÚ · '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'}).format(new Date())}
+    updateClock(); setInterval(updateClock,30000);
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+      document.querySelectorAll('.project').forEach(card=>card.hidden=btn.dataset.filter!=='all'&&!card.dataset.category.split(' ').includes(btn.dataset.filter));
+    }));
+    document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.modal).showModal()));
+    document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+  </script>
+</body>
+</html>
