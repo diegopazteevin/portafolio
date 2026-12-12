@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio profesional de Diego Paz: marketing digital, e-commerce, contenidos y análisis de resultados.">
-  <title>Diego Paz | Marketing Digital & E-commerce</title>
+  <meta name="description" content="Portafolio profesional de Diego Paz Teevin: marketing digital, e-commerce, contenidos y análisis de resultados.">
+  <title>Diego Paz Teevin | Marketing Digital & E-commerce</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
@@ -21,35 +21,94 @@
     h1 em{color:var(--accent);font-weight:600}
     .lead{font-size:17px;line-height:1.65;color:#55584f;max-width:620px}
     .intro-note{border-left:1px solid var(--line);padding:8px 0 8px 22px;color:var(--muted);font-size:13px;line-height:1.7}
+    .profile-note{display:flex;align-items:center;gap:18px}
+    .profile-portrait{width:118px;height:118px;flex:0 0 auto;object-fit:cover;object-position:center 17%;border:1px solid var(--line);border-radius:50%;background:#dedbd1}
+    .profile-copy{min-width:0;font-size:13px;line-height:1.65}
+    .profile-copy p{margin:8px 0 14px}
     .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:20px}
     .toolbar span{font:11px "DM Mono",monospace;color:var(--muted)}
     .filters{display:flex;gap:7px;flex-wrap:wrap}
     .filter{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font:11px "DM Mono",monospace;cursor:pointer;color:var(--ink)}
     .filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project-more-wrap{display:flex;justify-content:center;margin:24px 0 12px}
+    .project-more-wrap[hidden]{display:none}
+    .project-more{border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 17px;color:var(--ink);font:11px "DM Mono",monospace;cursor:pointer}
+    .project-more:hover{background:var(--ink);color:white;border-color:var(--ink)}
     .project{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #28251c08;transition:.2s}
     .project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
     .project[hidden]{display:none}
     .cover{height:190px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-    .cover:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff70;border-radius:50%;right:-45px;bottom:-90px;box-shadow:0 0 0 25px #ffffff12,0 0 0 50px #ffffff0d}
-    .cover.sem{background:#dce4d4}.cover.boti{background:#f0d8ce}.cover.market{background:#d8e1e8}.cover.paid{background:#e8dfc9}
-    .cover .tag{color:#343b32;position:relative;z-index:1}.cover strong{font:italic 600 34px "Playfair Display";max-width:75%;position:relative;z-index:1;color:#30372f}
-    .cover .number{font:11px "DM Mono",monospace;color:#4d554b;position:relative;z-index:1}
+    .cover.sem{background:#e8edf3}.cover.cert{background:#eeeaf7}.cover.boti{background:#e8f7fc}.cover.market{background:#fff4b8}.cover.rotary{background:#eaf1fa}.cover.adapta{background:#e8f6f5}.cover.reinvented{background:#eaf2f6}
+    .cover .tag{color:#343b32;position:relative;z-index:1}.cover strong{font:italic 600 34px "Playfair Display";max-width:calc(100% - 124px);position:relative;z-index:1;color:#30372f}
+    .cover .number{font:11px "DM Mono",monospace;color:#4d554b;position:relative;z-index:1;max-width:calc(100% - 110px)}
+    .cover.sem .tag,.cover.sem .number{color:#6f89ab}.cover.sem strong{color:#182a40}
+    .cover.cert .tag,.cover.cert .number{color:#4b2e83}.cover.cert strong{color:#3e2b58}.cover.cert .brand-mark{padding:6px;border:3px solid #4b2e83;background:#fff}
+    .cover.boti .tag,.cover.boti strong,.cover.boti .number{color:#003d9c}
+    .cover.reinvented .tag,.cover.reinvented .number{color:#5081a7}.cover.reinvented strong{color:#53545f}
+    .brand-mark{position:absolute;z-index:2;right:22px;top:50%;transform:translateY(-50%);width:94px;height:94px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:12px;background:#fffdf8;color:var(--ink);text-align:center}
+    .brand-mark img{display:block;width:100%;height:auto;object-fit:contain}
+    .cover.reinvented .brand-mark{width:94px;height:94px;right:22px;padding:8px;border:3px solid #fcda00;border-radius:50%;overflow:hidden;background:#fff}
+    .cover.reinvented .brand-mark img{width:100%;height:100%;max-width:100%;object-fit:contain}
+    .cover.sem .brand-mark{width:94px;height:94px;padding:8px;overflow:hidden;background:#fffdf8;border:3px solid #fad63a}
+    .cover.sem .brand-mark img{width:122px;max-width:none;flex:0 0 auto}
+    .cover.boti .brand-mark{width:94px;height:94px;padding:0;overflow:hidden;background:#fff;border:3px solid #00c5fe}
+    .cover.boti .brand-mark img{width:90px;max-width:none;flex:0 0 auto}
+    .cover.sem .number{max-width:100%;white-space:nowrap;z-index:3;font-size:10px;letter-spacing:-.035em}
+    .cover.market .tag,.cover.market strong,.cover.market .number{color:#2d3277}
+    .cover.market .brand-mark{color:#2d3277;border:3px solid #ffe600;background:#fff}
+    .cover.rotary .tag,.cover.rotary strong{color:#17458f}
+    .cover.rotary .number{color:#0067c8}
+    .cover.rotary .brand-mark{border:3px solid #f7a81b;background:#fff}
+    .cover.adapta .tag,.cover.adapta .number{color:#278f91}
+    .cover.adapta strong{color:#173d5c}
+    .cover.adapta .brand-mark{border:3px solid #36aaa6;background:#fff}
+    .cover.adapta .number .odoo{color:#714b67;font-weight:600}
+    .cover.rotary .number{max-width:100%;font-size:10px;white-space:nowrap}
     .project-body{padding:20px 21px 18px}
     .project h2{font:600 22px "Playfair Display";margin:0 0 8px}
     .project p{font-size:13px;line-height:1.65;color:#66695f;margin:0 0 15px}
     .metrics{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px}
     .metric b{display:block;font:600 19px "DM Sans";color:var(--ink)}
+    .metric.platform b{font-size:15px}
     .metric small{font:10px "DM Mono",monospace;color:var(--muted)}
     .open{margin-top:16px;border:0;background:transparent;padding:0;color:var(--accent);font:600 12px "DM Mono",monospace;cursor:pointer}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:70px 0 25px;padding:30px;background:#e9e6dc;border-radius:13px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:70px 0 25px;padding:30px;background:#e9e6dc;border-radius:13px}
     .about h2,.contact h2{font:600 34px "Playfair Display";margin:8px 0 14px}
     .about p{font-size:14px;line-height:1.75;color:#5f6259}
+    .about .profile-description{text-align:justify}
+    .study-logos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;margin:14px 0 18px}
+    .study-logo{width:66px;height:46px;display:flex;align-items:center;justify-content:center;padding:5px;background:transparent;border:0;border-radius:7px}
+    .study-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+    .study-logo.upc img{width:90%;height:90%}
+    .study-logo.google img{width:36px;height:36px}
+    .study-logo.unmsm{width:90px}
+    .study-logo.hubspot{width:86px}
+    .study-logo.unmsm img{max-width:112%;max-height:112%}
+    .study-logo.hubspot img{width:90%;height:90%}
     .skills{display:flex;gap:8px;flex-wrap:wrap;align-content:start}
     .skills span{border:1px solid #c9c6bc;padding:9px 11px;border-radius:999px;font:11px "DM Mono",monospace}
+    .skill-group + .skill-group{margin-top:18px}
+    .skill-group .eyebrow{margin-bottom:8px}
+    .credentials{margin:34px 0 58px;padding:26px 28px;background:#e9e6dc;border-radius:13px}
+    .credentials-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .credentials h2{font:600 30px "Playfair Display";margin:8px 0 0}
+    .credential-controls{display:flex;align-items:center;gap:7px}
+    .credential-controls button{border:1px solid var(--line);background:var(--panel);border-radius:6px;min-width:34px;height:31px;padding:0 9px;color:var(--ink);font:10px "DM Mono",monospace;cursor:pointer}
+    .credential-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+    .credential-viewport::-webkit-scrollbar{display:none}
+    .credential-track{display:flex;width:max-content}
+    .credential-set{display:flex;align-items:stretch;gap:12px;width:max-content;padding-right:12px}
+    .credential{display:flex;align-items:center;gap:15px;flex:0 0 clamp(300px,32vw,360px);min-width:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .credential img{width:88px;height:88px;flex:0 0 auto;object-fit:contain;background:transparent;border-radius:8px}
+    .credential .eyebrow{font-size:9px}
+    .credential h3{font:600 17px "Playfair Display";margin:4px 0}
+    .credential p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}
     .contact{padding:32px 0 60px;display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid var(--line)}
     .contact p{color:var(--muted);font-size:14px}
-    .contact a,.cv{display:inline-block;color:white;background:var(--ink);padding:12px 16px;border-radius:6px;text-decoration:none;font:12px "DM Mono",monospace}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .contact a,.cv{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:white;background:var(--ink);padding:12px 16px;border-radius:6px;text-decoration:none;font:12px "DM Mono",monospace}
+    .contact a svg{width:16px;height:16px;flex:0 0 auto;fill:currentColor}
     footer{background:#262923;color:#c9c8bd;padding:17px 24px;text-align:center;font:10px "DM Mono",monospace}
     dialog{width:min(720px,calc(100% - 28px));border:1px solid var(--line);border-radius:14px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 25px 90px #0005}
     dialog::backdrop{background:#171914a8;backdrop-filter:blur(4px)}
@@ -60,129 +119,316 @@
     .modal-content h3{font:600 13px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 7px}
     .modal-content p,.modal-content li{font-size:14px;line-height:1.7;color:#62655c}
     .modal-content ul{padding-left:20px}
+    .subproject-list{display:grid;gap:14px;margin:14px 0 8px}
+    .subproject-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px;padding:14px;background:#f8f6f0;border:1px solid var(--line);border-radius:10px}
+    .subproject-preview{height:150px;min-height:150px;align-self:center;display:grid;place-items:center;padding:12px;border:1px dashed #b9b4a8;border-radius:8px;background:#e8f6f5;color:#4d6d69;text-align:center;font:9px/1.5 "DM Mono",monospace;letter-spacing:.04em}
+    .subproject-preview.logo-preview{border-style:solid;background:#fff}
+    .subproject-preview.logo-preview img{display:block;width:100%;max-height:100%;object-fit:contain}
+    .subproject-preview.image-preview{padding:0;overflow:hidden;border-style:solid;background:#b59b9f}
+    .subproject-card:nth-child(2) .subproject-preview.image-preview{background:#b59b9f}
+    .subproject-preview.image-preview img{display:block;width:100%;height:100%;object-fit:contain}
+    .subproject-card:nth-child(2) .subproject-preview{background:#eeeaf7;color:#4b2e83}
+    .subproject-meta{font:9px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}
+    .modal-content .subproject-card h3{font:600 19px "Playfair Display";text-transform:none;letter-spacing:0;margin:4px 0 7px}
+    .subproject-card p,.subproject-card li{font-size:12px;line-height:1.55;margin:0}
+    .subproject-card ul{padding-left:17px;margin:8px 0 0}
+    .subproject-card li+li{margin-top:4px}
+    .subproject-card .open{margin-top:10px}
+    .project-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+    .gallery-slot{aspect-ratio:4/3;display:grid;place-items:center;padding:12px;border:1px dashed #b9b4a8;border-radius:8px;background:#e8f6f5;color:#4d6d69;text-align:center;font:9px/1.5 "DM Mono",monospace;letter-spacing:.04em}
+    .project-gallery .gallery-slot:nth-child(even){background:#eeeaf7;color:#4b2e83}
+    .gallery-slot.has-image{padding:0;overflow:hidden;border-style:solid;background:#b59b9f}
+    .gallery-slot.has-image img{display:block;width:100%;height:100%;object-fit:contain}
     .disclaimer{font:11px "DM Mono",monospace;color:#898b82;margin-top:20px}
-    @media(max-width:700px){.shell{margin:28px auto}.intro{grid-template-columns:1fr;gap:12px}.intro-note{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;margin-top:48px}.toolbar{align-items:flex-start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}.cover{height:165px}}
+    @media(max-width:520px){.subproject-card{grid-template-columns:1fr}.subproject-preview{width:100%;height:150px;min-height:150px}.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.shell{margin:28px auto}.intro{grid-template-columns:1fr;gap:12px}.intro-note{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.profile-note{gap:14px}.profile-portrait{width:92px;height:92px}.profile-copy{font-size:12px;line-height:1.55}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;margin-top:48px}.credentials{padding:20px 17px;margin:32px 0 44px}.credentials-head{align-items:flex-start;flex-direction:column}.credentials h2{font-size:27px}.credential{flex-basis:min(84vw,340px)}.credential img{width:76px;height:76px}.toolbar{align-items:flex-start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}.cover{height:165px;padding:18px}.brand-mark{width:82px;height:82px;right:16px}.cover strong{font-size:29px;max-width:calc(100% - 96px)}.cover .number{font-size:9px;max-width:calc(100% - 88px)}.cover.sem .brand-mark,.cover.cert .brand-mark{width:82px;height:82px;right:16px;padding:6px}.cover.sem .brand-mark img,.cover.cert .brand-mark img{width:106px}.cover.sem .number,.cover.cert .number{font-size:8px}.cover.boti .brand-mark{width:82px;height:82px;right:16px}.cover.boti .brand-mark img{width:78px}}
   </style>
 </head>
 <body>
-  <div class="topbar"><span>DIEGO PAZ · PORTAFOLIO</span><span id="clock">LIMA, PERÚ</span></div>
+  <div class="topbar"><span>DIEGO PAZ TEEVIN · PORTAFOLIO</span><span id="clock">LIMA, PERÚ</span></div>
   <main class="shell">
     <section class="intro">
       <div>
-        <div class="eyebrow">Marketing digital · E-commerce · Analítica</div>
+        <div class="eyebrow">Marketing digital · E-commerce · Content · Social Media · Eventos · Analítica</div>
         <h1>Ideas que se<br><em>convierten</em> en resultados.</h1>
-        <p class="lead">Soy profesional de Administración y Marketing, con experiencia en contenidos digitales, gestión de canales, marketplaces y seguimiento de resultados. Me interesa conectar la estrategia con la ejecución y la medición.</p>
+        <p class="lead">Soy profesional de Administración y Marketing, con experiencia en contenidos digitales, gestión de canales, marketplaces, coordinación de eventos y seguimiento de resultados. Me interesa conectar la estrategia con la ejecución y la medición.</p>
       </div>
-      <div class="intro-note">PORTAFOLIO PROFESIONAL<br>Una selección de proyectos y experiencias en marketing digital, contenidos y comercio electrónico.<br><br><a class="cv" href="#" onclick="alert('Añade tu CV en PDF a la carpeta assets y actualiza este enlace.');return false;">CV en PDF ↗</a></div>
+      <div class="intro-note profile-note"><img class="profile-portrait" src="assets/profile/diego-paz.png" alt="Retrato profesional de Diego Paz Teevin"><div class="profile-copy"><div class="eyebrow">PORTAFOLIO PROFESIONAL</div><p>Una selección de proyectos y experiencias en marketing digital, contenidos y comercio electrónico.</p><a class="cv" href="assets/cv/diego-paz-teevin-cv.pdf" download aria-label="Descargar CV de Diego Paz Teevin en PDF">CV en PDF ↗</a></div></div>
     </section>
 
     <div class="toolbar">
       <span>PROYECTOS SELECCIONADOS / 2020—2026</span>
       <div class="filters">
         <button class="filter active" data-filter="all">Todos</button>
-        <button class="filter" data-filter="social">Contenidos</button>
+        <button class="filter" data-filter="marketing">Marketing Digital</button>
+        <button class="filter" data-filter="social">Social Media</button>
+        <button class="filter" data-filter="communications">Comunicaciones</button>
+        <button class="filter" data-filter="events">Eventos</button>
         <button class="filter" data-filter="ecommerce">E-commerce</button>
-        <button class="filter" data-filter="performance">Performance</button>
       </div>
     </div>
 
     <section class="grid" aria-label="Proyectos">
-      <article class="project" data-category="social performance">
-        <div class="cover sem"><span class="tag">01 / MARKETING DIGITAL</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO · 2026</span></div>
+      <article class="project" data-category="marketing">
+        <div class="cover cert"><span class="tag">07 / PAID MEDIA Y ANALÍTICA</span><strong>Laboratorio de campañas.</strong><span class="number">PROYECTOS DE PAID MEDIA · 2026</span><span class="brand-mark" role="img" aria-label="Insignia de Google Digital Marketing and E-commerce"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""></span></div>
         <div class="project-body">
-          <h2>Fundación Semillero</h2>
-          <p>Desarrollo de presencia digital, planificación de contenidos y prueba inicial de campañas para una organización en etapa de crecimiento.</p>
-          <div class="metrics"><div class="metric"><b>+313%</b><small>CRECIMIENTO LINKEDIN</small></div><div class="metric"><b>+279%</b><small>CRECIMIENTO INSTAGRAM</small></div></div>
+          <h2>Laboratorio de campañas</h2>
+          <p>Proyectos de paid media y analítica: planificación de campañas, medición y análisis de resultados.</p>
+          <div class="metrics"><div class="metric platform"><b>Google Ads</b><small>PUBLICIDAD</small></div><div class="metric platform"><b>GA4</b><small>ANALÍTICA</small></div><div class="metric platform"><b>Meta Ads</b><small>PUBLICIDAD SOCIAL</small></div><div class="metric platform"><b>TikTok Ads</b><small>PUBLICIDAD SOCIAL</small></div></div>
+          <button class="open" data-modal="certificacion">VER LABORATORIO ↗</button>
+        </div>
+      </article>
+      <article class="project" data-category="social marketing communications events">
+        <div class="cover sem"><span class="tag">06 / MARKETING DIGITAL Y COMUNICACIONES</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO DE CAMPEONES · 2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Fundación Semillero de Campeones"><img src="assets/logos/fundacion-semillero.png" alt=""></span></div>
+        <div class="project-body">
+          <h2>Fundación Semillero de Campeones</h2>
+          <p>Redes sociales, newsletters y producción audiovisual, con gestión de equipo y eventos sociodeportivos.</p>
+          <div class="metrics"><div class="metric"><b>+313%</b><small>CRECIMIENTO LINKEDIN</small></div><div class="metric"><b>+279%</b><small>CRECIMIENTO INSTAGRAM</small></div><div class="metric"><b>88.8k</b><small>IMPRESIONES LINKEDIN ADS</small></div></div>
           <button class="open" data-modal="semillero">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="social">
-        <div class="cover boti"><span class="tag">02 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span></div>
+      <article class="project" data-category="social marketing communications">
+        <div class="cover reinvented"><span class="tag">05 / IDENTIDAD DIGITAL</span><strong>Una nueva línea visual.</strong><span class="number">REINVENTED RÍMAC · 2026</span><span class="brand-mark"><img src="assets/logos/reinvented-rimac-isotipo.png" alt="Isotipo oficial de ReinventED Rímac"></span></div>
+        <div class="project-body">
+          <h2>ReinventED Rímac</h2>
+          <p>Rediseño de la línea gráfica de Instagram para el colegio deportivo del Club Sporting Cristal.</p>
+          <div class="metrics"><div class="metric"><b>Instagram</b><small>LÍNEA GRÁFICA</small></div></div>
+          <button class="open" data-modal="reinvented">VER PROYECTO ↗</button>
+        </div>
+      </article>
+
+      <article class="project" data-category="social marketing">
+        <div class="cover boti"><span class="tag">04 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Boticas Pierinella más Vida"><img src="assets/logos/boticas-pierinella.png" alt=""></span></div>
         <div class="project-body">
           <h2>Boticas Pierinella + Vida</h2>
           <p>Reactivación y gestión de redes sociales de una cadena de siete boticas, priorizando los canales con mayor respuesta.</p>
-          <div class="metrics"><div class="metric"><b>25</b><small>VIDEOS TIKTOK</small></div><div class="metric"><b>14.5k</b><small>CUENTAS ALCANZADAS</small></div></div>
+          <div class="metrics"><div class="metric"><b>25</b><small>PIEZAS DE CONTENIDO</small></div><div class="metric"><b>14.5k</b><small>CUENTAS ALCANZADAS</small></div></div>
           <button class="open" data-modal="boticas">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="ecommerce">
-        <div class="cover market"><span class="tag">03 / E-COMMERCE</span><strong>Optimizar el canal.</strong><span class="number">MARKETPLACE · 2020—2022</span></div>
+      <article class="project" data-category="communications">
+        <div class="cover rotary"><span class="tag">03 / OOH Y DISEÑO</span><strong>Una campaña por la polio.</strong><span class="number">ROTARY CLUB REAL AREQUIPA • 2025</span><span class="brand-mark" role="img" aria-label="Logo del Rotary Club Real Arequipa"><img src="assets/logos/rotary-club-real-arequipa.png" alt=""></span></div>
         <div class="project-body">
-          <h2>Gestión de marketplace</h2>
-          <p>Experiencia en comercialización de productos y servicios digitales, gestión de publicaciones y seguimiento del desempeño en Mercado Libre.</p>
-          <div class="metrics"><div class="metric"><b>MercadoLíder</b><small>RECONOCIMIENTO 2020</small></div><div class="metric"><b>Gold</b><small>RECONOCIMIENTO 2022</small></div></div>
+          <h2>Rotary Club Real Arequipa</h2>
+          <p>Campaña OOH sobre la polio y muestras de diseños preparados a pedido del club local.</p>
+          <div class="metrics"><div class="metric"><b>OOH</b><small>CAMPAÑA SOBRE LA POLIO</small></div></div>
+          <button class="open" data-modal="rotary">VER CASO ↗</button>
+        </div>
+      </article>
+
+      <article class="project" data-category="ecommerce">
+        <div class="cover market"><span class="tag">02 / E-COMMERCE Y MARKETPLACE</span><strong>Optimizar el canal.</strong><span class="number">NEGOCIO PROPIO · MERCADO LIBRE · 2020—2023</span><span class="brand-mark" role="img" aria-label="Logo oficial de Mercado Libre"><img src="assets/logos/mercado-libre.png" alt=""></span></div>
+        <div class="project-body">
+          <h2>Tienda propia en Mercado Libre</h2>
+          <p>Gestión de un negocio propio dentro del marketplace: publicaciones, ventas y seguimiento de la rentabilidad del canal.</p>
+          <div class="metrics"><div class="metric"><b>+100</b><small>VENTAS MENSUALES</small></div><div class="metric"><b>13% a 18%</b><small>MARGEN BRUTO</small></div><div class="metric"><b>ML Gold</b><small>NIVEL ALCANZADO · 2022</small></div></div>
           <button class="open" data-modal="marketplace">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="performance">
-        <div class="cover paid"><span class="tag">04 / PAID MEDIA</span><strong>Medir para aprender.</strong><span class="number">CAMPAÑA DE PRUEBA · 2026</span></div>
+      <article class="project" data-category="ecommerce">
+        <div class="cover adapta"><span class="tag">01 / ERP Y E-COMMERCE</span><strong>Conectar operación y venta.</strong><span class="number">ADAPTA-PRO · <span class="odoo">ODOO</span> · 2021—2022</span><span class="brand-mark" role="img" aria-label="Logo de Adapta-Pro"><img src="assets/logos/adapta-pro-transparent.png" alt=""></span></div>
         <div class="project-body">
-          <h2>Prueba de LinkedIn Ads</h2>
-          <p>Implementación de una campaña de prueba con objetivo de visualizaciones, revisión de métricas y propuesta de siguiente experimento.</p>
-          <div class="metrics"><div class="metric"><b>88.6k</b><small>IMPRESIONES</small></div><div class="metric"><b>238</b><small>CLICS</small></div></div>
-          <button class="open" data-modal="ads">VER CASO ↗</button>
+          <h2>Adapta-Pro</h2>
+          <p>Configuración de módulos y carga masiva para e-commerce, con soporte en proyectos ERP de Perú, República Dominicana y Venezuela.</p>
+          <div class="metrics"><div class="metric"><b>3,000 SKU</b><small>HASTA · MINIMI</small></div><div class="metric"><b>+5</b><small>PROYECTOS</small></div><div class="metric"><b>v15</b><small>CERTIFICACIÓN ODOO</small></div></div>
+          <button class="open" data-modal="adapta">VER CASO ↗</button>
         </div>
       </article>
+
+
     </section>
+    <div class="project-more-wrap" hidden><button class="project-more" type="button" aria-expanded="false">MOSTRAR MÁS PROYECTOS ↓</button></div>
 
     <section class="about">
       <div>
         <div class="eyebrow">PERFIL</div>
         <h2>Estrategia, ejecución y análisis.</h2>
-        <p>Bachiller en Administración y Marketing por la UPC. Formación complementaria en marketing digital y e-commerce. Mi experiencia combina gestión de contenidos, atención al cliente, operación comercial y herramientas digitales.</p>
-        <p>Busco aportar en posiciones de Asistente o Analista de Marketing Digital y E-commerce.</p>
+        <p class="profile-description">Bachiller en Administración y Marketing por la UPC, con un diplomado de especialización en Gerencia del Marketing por la UNMSM. Cuento con la certificación profesional de Google en Marketing Digital &amp; E-commerce y actualmente curso la especialización en Performance Marketing y Publicidad Digital de CU Boulder.</p>
+        <div class="study-logos" aria-label="Instituciones y programas de formación">
+          <span class="study-logo upc" title="UPC"><img src="assets/studies/upc.png" alt="Logo de UPC"></span>
+          <span class="study-logo google" title="Google"><img src="assets/studies/google.png" alt="Logo de Google"></span>
+          <span class="study-logo" title="University of Colorado Boulder"><img src="assets/studies/cu-boulder.png" alt="Logo de University of Colorado Boulder"></span>
+          <span class="study-logo unmsm" title="Fundación San Marcos"><img src="assets/studies/fundacion-san-marcos.png" alt="Logo de Fundación San Marcos"></span>
+          <span class="study-logo hubspot" title="HubSpot Academy"><img src="assets/studies/hubspot-academy.png" alt="Logo de HubSpot Academy"></span>
+          <span class="study-logo" title="Escuela de Posgrado UPC"><img src="assets/studies/epg-upc.png" alt="Logo de Escuela de Posgrado UPC"></span>
+        </div>
+        <p>Busco incorporarme a equipos de marketing aportando ejecución constante, orden operativo y criterio comercial.</p>
       </div>
       <div>
-        <div class="eyebrow">HERRAMIENTAS Y CONOCIMIENTOS</div>
-        <div class="skills">
-          <span>Canva Pro</span><span>SEO en marketplaces</span><span>Email marketing</span><span>Marketing analytics</span><span>Fundamentos de Google Ads</span><span>LinkedIn Ads: prueba de campaña</span><span>Odoo</span><span>SAP BI</span><span>Excel</span><span>Content marketing</span>
+        <div class="skill-group">
+          <div class="eyebrow">HERRAMIENTAS</div>
+          <div class="skills">
+            <span>Canva Pro</span><span>Meta Business Suite</span><span>CapCut</span><span>Trello</span><span>Slack</span><span>Google Workspace</span><span>Excel</span><span>Odoo v15</span>
+          </div>
         </div>
-        <p class="disclaimer">Las herramientas se presentan según experiencia y nivel de dominio. Los casos detallados deben reflejar el alcance real de cada participación.</p>
+        <div class="skill-group">
+          <div class="eyebrow">CONOCIMIENTOS</div>
+          <div class="skills">
+            <span>CRM</span><span>SEO</span><span>Google Analytics 4</span><span>Google Ads</span><span>Meta Ads</span><span>HubSpot</span><span>Mailchimp</span><span>Constant Contact</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credentials" aria-labelledby="credentials-title">
+      <div class="credentials-head"><div><div class="eyebrow">FORMACIÓN COMPLEMENTARIA</div><h2 id="credentials-title">Insignias digitales</h2></div><div class="credential-controls"><span class="tag">INSIGNIAS DE FORMACIÓN</span><button type="button" class="credential-step" data-direction="-1" aria-label="Credencial anterior">←</button><button type="button" class="credential-toggle" aria-pressed="false">PAUSAR</button><button type="button" class="credential-step" data-direction="1" aria-label="Siguiente credencial">→</button></div></div>
+      <div class="credential-viewport" role="region" aria-roledescription="carrusel" aria-label="Insignias digitales" tabindex="0">
+        <div class="credential-track">
+          <div class="credential-set">
+            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt="Insignia de McKinsey.org Forward"><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+            <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt="Insignia de Google Digital Marketing and E-commerce"><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
+            <article class="credential"><img src="assets/badges/odoo-v15.png" alt="Insignia de certificación Odoo v15"><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+          </div>
+          <div class="credential-set" aria-hidden="true" inert>
+            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+            <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
+            <article class="credential"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+          </div>
+          <div class="credential-set" aria-hidden="true" inert>
+            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+            <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
+            <article class="credential"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="contact">
       <div><div class="eyebrow">CONTACTO</div><h2>¿Conversamos?</h2><p>Lima, Perú · Disponible para oportunidades en marketing digital y e-commerce.</p></div>
-      <div><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a> <a href="mailto:TU_CORREO@ejemplo.com">EMAIL ↗</a></div>
+      <div class="contact-actions">
+        <a href="https://www.linkedin.com/in/diegopazteevin/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Diego Paz Teevin, abre en una pestaña nueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.96V9.2h2.97v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.29 10.84h-2.96V14.1c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.76 1.2-1.76 2.43v4.72H9.53V9.2h2.84v1.3h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.55 1.97 3.55 4.53v5.24Z"/></svg>LinkedIn ↗</a>
+        <a href="mailto:diegopazteevin@gmail.com" aria-label="Enviar correo a diegopazteevin@gmail.com">Email ↗</a>
+        <a href="https://wa.me/51932792400" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp, abre en una pestaña nueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.14 1.6 5.94L0 24l6.27-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.95-11.95a11.87 11.87 0 0 0-3.51-8.41ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.87 9.87 0 1 1 8.39 4.61Zm5.42-7.4c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51l-.58-.01c-.2 0-.53.07-.81.38-.28.3-1.06 1.03-1.06 2.5s1.09 2.9 1.24 3.1c.15.2 2.14 3.26 5.18 4.57.72.31 1.28.5 1.72.64.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35Z"/></svg>WhatsApp</a>
+      </div>
     </section>
   </main>
-  <footer>© 2026 DIEGO PAZ · PORTAFOLIO PROFESIONAL</footer>
+  <footer>© 2026 DIEGO PAZ TEEVIN · PORTAFOLIO PROFESIONAL</footer>
 
-  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 01 · MARKETING DIGITAL</div><h2>Fundación Semillero</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
+  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 06 · MARKETING DIGITAL Y COMUNICACIONES</div><h2>Fundación Semillero de Campeones</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
     <h3>Contexto y objetivo</h3><p>Participación en la construcción y gestión de la presencia digital de la organización, coordinando acciones con un equipo de cinco personas.</p>
-    <h3>Acciones</h3><ul><li>Organización de la presencia y contenidos en LinkedIn e Instagram.</li><li>Seguimiento de métricas de comunidad y desempeño.</li><li>Prueba de LinkedIn Ads con objetivo de visualizaciones.</li></ul>
-    <h3>Resultados</h3><ul><li>LinkedIn: de 108 a 446 seguidores (+313%).</li><li>Instagram: de 128 a 485 seguidores (+279%).</li><li>Campaña de prueba: US$117 de inversión, 88.6 mil impresiones y 238 clics. No se registraron leads.</li></ul>
+    <h3>Acciones</h3><ul><li>Organización de la presencia y contenidos en LinkedIn e Instagram.</li><li>Redacción y edición de cuatro newsletters; coordinación de la comunicación y ejecución de eventos institucionales, como Keeper Fest V.</li><li>Seguimiento de métricas de comunidad y desempeño.</li><li>Prueba de LinkedIn Ads con objetivo de visualizaciones.</li></ul>
+    <h3>Resultados</h3><ul><li>LinkedIn: de 108 a 446 seguidores (+313%).</li><li>Instagram: de 128 a 485 seguidores (+279%).</li><li>Campaña de prueba de LinkedIn Ads: US$117 de inversión, 88.8 mil impresiones y 238 clics. No se registraron leads.</li></ul>
     <p><b>Aprendizaje:</b> la campaña permitió identificar la necesidad de alinear el objetivo publicitario con la captación de contactos y evaluar Lead Gen Forms como siguiente prueba.</p>
   </div></dialog>
-  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 02 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2></div><button class="close">×</button></div><div class="modal-content">
+  <dialog id="reinvented"><div class="modal-head"><div><div class="eyebrow">CASO 05 · IDENTIDAD DIGITAL</div><h2>ReinventED Rímac</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>Proyecto desarrollado en 2026 para el colegio deportivo del Club Sporting Cristal.</p>
+    <h3>Trabajo realizado</h3><ul><li>Rediseño de la línea gráfica de Instagram.</li></ul>
+  </div></dialog>
+  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 04 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2></div><button class="close">×</button></div><div class="modal-content">
     <h3>Contexto y objetivo</h3><p>Reactivación y administración de redes sociales de una cadena de siete boticas en Arequipa, con foco en orientar consultas hacia las sucursales.</p>
-    <h3>Acciones</h3><ul><li>Auditoría de Instagram, Facebook, TikTok y LinkedIn.</li><li>Optimización de perfiles, enlaces y ubicación de sucursales.</li><li>Priorización de TikTok al detectar mayor respuesta del público y producción de 25 videos.</li></ul>
-    <h3>Resultados</h3><p>Los videos alcanzaron 14.5 mil cuentas (+195% frente al periodo anterior) y generaron 25.8 mil visualizaciones.</p>
+    <h3>Acciones</h3><ul><li>Auditoría de Instagram, Facebook, TikTok y LinkedIn.</li><li>Optimización de perfiles, enlaces y ubicación de sucursales.</li><li>Priorización de TikTok al detectar mayor respuesta del público y producción de 25 piezas de contenido (videos, carruseles e imágenes).</li></ul>
+    <h3>Resultados</h3><p>Las piezas alcanzaron 14.5 mil cuentas (+195% frente al periodo anterior) y generaron 25.8 mil visualizaciones.</p>
   </div></dialog>
-  <dialog id="marketplace"><div class="modal-head"><div><div class="eyebrow">CASO 03 · E-COMMERCE</div><h2>Gestión de marketplace</h2></div><button class="close">×</button></div><div class="modal-content">
-    <h3>Experiencia</h3><p>Experiencia en Mercado Libre con publicaciones, comercialización de gift cards y membresías y seguimiento de resultados comerciales.</p>
-    <h3>Resultados y reconocimientos</h3><ul><li>Ventas reportadas: de S/3,988 a S/7,975 en el periodo comparado.</li><li>Reconocimiento MercadoLíder en 2020 y nivel Gold en diciembre de 2022.</li><li>Se priorizó la rentabilidad del canal; no se utilizaron campañas de Mercado Ads debido al margen disponible.</li></ul>
-    <p class="disclaimer">Completar este caso con el nombre de la empresa, fechas exactas y contexto del periodo de ventas antes de publicarlo.</p>
+  <dialog id="rotary"><div class="modal-head"><div><div class="eyebrow">CASO 03 · OOH</div><h2>Rotary Club Real Arequipa • 2025</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>Proyecto realizado para un club Rotary local de Arequipa.</p>
+    <h3>Trabajo realizado</h3><ul><li>Preparación del diseño para una campaña OOH sobre la polio.</li><li>Diseño de piezas gráficas solicitadas por la presidencia del club.</li></ul>
   </div></dialog>
-  <dialog id="ads"><div class="modal-head"><div><div class="eyebrow">CASO 04 · PAID MEDIA</div><h2>Prueba de LinkedIn Ads</h2></div><button class="close">×</button></div><div class="modal-content">
-    <h3>Objetivo y ejecución</h3><p>Prueba de campaña en LinkedIn Ads con objetivo de visualizaciones de video y una inversión de US$117.</p>
-    <h3>Resultados</h3><ul><li>88.6 mil impresiones.</li><li>238 clics.</li><li>No se registraron leads en esta prueba.</li></ul>
-    <h3>Lectura del resultado</h3><p>El resultado debe presentarse como un experimento de aprendizaje, no como una campaña de generación de leads exitosa. La siguiente iteración propuesta fue probar formularios Lead Gen y medir conversiones.</p>
+  <dialog id="marketplace"><div class="modal-head"><div><div class="eyebrow">CASO 02 · E-COMMERCE Y MARKETPLACE</div><h2>Tienda propia en Mercado Libre</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Negocio propio · 2020—2023</h3><p>Gestión de una tienda propia dentro de Mercado Libre, con publicaciones y comercialización de gift cards y membresías.</p>
+    <h3>Resultados y decisiones</h3><ul><li>Se alcanzó un máximo de 113 pedidos mensuales y un margen bruto de entre 13% y 18%.</li><li>Las ventas pasaron de S/3,988 a S/7,975 en el periodo comparado, un aumento aproximado del 100%.</li><li>Alcance del nivel MercadoLíder Gold en diciembre de 2022.</li><li>Se priorizó la rentabilidad del canal y se evitó invertir en Mercado Ads cuando el margen disponible no lo justificaba.</li></ul>
+  </div></dialog>
+  <dialog id="adapta"><div class="modal-head"><div><div class="eyebrow">CASO 01 · ERP Y E-COMMERCE</div><h2>Adapta-Pro</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>Consultoría funcional de Odoo para e-commerce y procesos comerciales, entre 2021 y 2022.</p>
+    <h3>Subproyectos</h3>
+    <div class="subproject-list">
+      <article class="subproject-card">
+        <div class="subproject-preview logo-preview"><img src="assets/logos/minimi.png" alt="Logo de MiniMi"></div>
+        <div><div class="subproject-meta">E-COMMERCE · ODOO</div><h3>MiniMi</h3><p>Depuración y carga del catálogo del e-commerce de MiniMi en Odoo.</p><ul><li>Hasta 3,000 productos cargados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces de imágenes rotos.</li></ul><button class="open" data-modal="adapta-minimi">VER PROYECTO ↗</button></div>
+      </article>
+      <article class="subproject-card">
+        <div class="subproject-preview image-preview"><img src="assets/projects/adapta/odoo-modules.png" alt="Pantalla de inicio de Odoo con accesos a módulos"></div>
+        <div><div class="subproject-meta">ERP · IMPLEMENTACIÓN FUNCIONAL</div><h3>Implementaciones Odoo</h3><p>Configuración de módulos para proyectos en Perú, República Dominicana y Venezuela.</p><ul><li>Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul><button class="open" data-modal="adapta-erp">VER PROYECTO ↗</button></div>
+      </article>
+    </div>
+  </div></dialog>
+  <dialog id="adapta-minimi"><div class="modal-head"><div><div class="eyebrow">ADAPTA-PRO · SUBPROYECTO</div><h2>MiniMi · E-commerce</h2></div><button class="close" aria-label="Volver al caso Adapta-Pro">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>Depuración y carga del catálogo de la tienda online MiniMi mediante el módulo eCommerce de Odoo.</p>
+    <h3>Galería del proyecto</h3><div class="project-gallery"><div class="gallery-slot" role="img" aria-label="Captura pendiente del catálogo de MiniMi">CATÁLOGO<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de la carga de productos de MiniMi">CARGA DE PRODUCTOS<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de una ficha de producto de MiniMi">FICHA DE PRODUCTO<br>CAPTURA PENDIENTE</div></div>
+    <h3>Trabajo realizado</h3><ul><li>Hasta 3,000 productos cargados y depurados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces a imágenes rotos.</li></ul>
+  </div></dialog>
+  <dialog id="adapta-erp"><div class="modal-head"><div><div class="eyebrow">ADAPTA-PRO · SUBPROYECTO</div><h2>Implementaciones Odoo</h2></div><button class="close" aria-label="Volver al caso Adapta-Pro">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>Configuración funcional de Odoo para proyectos de implementación en Perú, República Dominicana y Venezuela.</p>
+    <h3>Galería del proyecto</h3><div class="project-gallery"><div class="gallery-slot has-image"><img src="assets/projects/adapta/odoo-modules.png" alt="Pantalla de inicio de Odoo con accesos a módulos"></div><div class="gallery-slot" role="img" aria-label="Captura pendiente de una demostración funcional en Odoo">DEMOSTRACIÓN<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de materiales de capacitación de Odoo">CAPACITACIÓN<br>CAPTURA PENDIENTE</div></div>
+    <h3>Trabajo realizado</h3><ul><li>Configuración de Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Preparación de demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul>
+  </div></dialog>
+  <dialog id="certificacion"><div class="modal-head"><div><div class="eyebrow">CASO 07 · PAID MEDIA Y ANALÍTICA</div><h2>Laboratorio de campañas</h2></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Formación de base</h3><p>Google Digital Marketing &amp; E-commerce Professional Certificate, con contenidos de publicidad digital, comercio electrónico y analítica.</p>
+    <h3>Enfoque</h3><p>Este espacio reúne proyectos de paid media y analítica, con planificación de campañas, seguimiento de métricas y análisis de resultados.</p>
   </div></dialog>
 
   <script>
     const clock = document.getElementById('clock');
     function updateClock(){clock.textContent='LIMA, PERÚ · '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'}).format(new Date())}
     updateClock(); setInterval(updateClock,30000);
+    const projects=[...document.querySelectorAll('.project')];
+    const projectMoreWrap=document.querySelector('.project-more-wrap');
+    const projectMoreButton=document.querySelector('.project-more');
+    let activeProjectFilter='all';
+    let projectsExpanded=false;
+    function updateProjects(){
+      const matching=projects.filter(card=>activeProjectFilter==='all'||card.dataset.category.split(' ').includes(activeProjectFilter));
+      projects.forEach(card=>{
+        const match=matching.includes(card);
+        const withinLimit=projectsExpanded||matching.indexOf(card)<6;
+        card.hidden=!match||!withinLimit;
+      });
+      projectMoreWrap.hidden=matching.length<=6;
+      projectMoreButton.setAttribute('aria-expanded',String(projectsExpanded));
+      projectMoreButton.textContent=projectsExpanded?'MOSTRAR MENOS ↑':'MOSTRAR MÁS PROYECTOS ↓';
+    }
     document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
       document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-      document.querySelectorAll('.project').forEach(card=>card.hidden=btn.dataset.filter!=='all'&&!card.dataset.category.split(' ').includes(btn.dataset.filter));
+      activeProjectFilter=btn.dataset.filter;projectsExpanded=false;updateProjects();
     }));
+    projectMoreButton.addEventListener('click',()=>{projectsExpanded=!projectsExpanded;updateProjects()});
+    updateProjects();
     document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.modal).showModal()));
     document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+    const credentialViewport=document.querySelector('.credential-viewport');
+    const credentialSet=document.querySelector('.credential-set');
+    const credentialToggle=document.querySelector('.credential-toggle');
+    const reduceCredentialMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let credentialPaused=reduceCredentialMotion.matches;
+    let credentialHover=false;
+    let credentialFocus=false;
+    let credentialFrame=null;
+    let credentialStarted=false;
+    function credentialGroupWidth(){return credentialSet.getBoundingClientRect().width}
+    function credentialIsPaused(){return credentialPaused||credentialHover||credentialFocus||document.hidden}
+    function updateCredentialToggle(){credentialToggle.textContent=credentialPaused?'REANUDAR':'PAUSAR';credentialToggle.setAttribute('aria-pressed',String(credentialPaused))}
+    updateCredentialToggle();
+    credentialViewport.addEventListener('pointerenter',()=>credentialHover=true);
+    credentialViewport.addEventListener('pointerleave',()=>credentialHover=false);
+    credentialViewport.addEventListener('focusin',()=>credentialFocus=true);
+    credentialViewport.addEventListener('focusout',()=>requestAnimationFrame(()=>credentialFocus=credentialViewport.contains(document.activeElement)));
+    credentialToggle.addEventListener('click',()=>{credentialPaused=!credentialPaused;updateCredentialToggle()});
+    reduceCredentialMotion.addEventListener('change',event=>{if(event.matches){credentialPaused=true;updateCredentialToggle()}});
+    document.querySelectorAll('.credential-step').forEach(button=>button.addEventListener('click',()=>{
+      credentialPaused=true;updateCredentialToggle();
+      const direction=Number(button.dataset.direction);
+      const step=credentialSet.querySelector('.credential').getBoundingClientRect().width+12;
+      const groupWidth=credentialGroupWidth();
+      const lowerBound=groupWidth;
+      const upperBound=groupWidth*2;
+      if(direction<0&&credentialViewport.scrollLeft-step<lowerBound)credentialViewport.scrollLeft+=groupWidth;
+      if(direction>0&&credentialViewport.scrollLeft+step>upperBound)credentialViewport.scrollLeft-=groupWidth;
+      credentialViewport.scrollBy({left:direction*step,behavior:reduceCredentialMotion.matches?'auto':'smooth'});
+    }));
+    function moveCredentials(time){
+      const width=credentialGroupWidth();
+      if(!credentialStarted&&width>0){credentialViewport.scrollLeft=width;credentialStarted=true}
+      if(credentialFrame!==null&&!credentialIsPaused()){
+        credentialViewport.scrollLeft+=16*Math.min(time-credentialFrame,100)/1000;
+        if(width>0&&credentialViewport.scrollLeft>=width*2)credentialViewport.scrollLeft-=width;
+        if(width>0&&credentialViewport.scrollLeft<width)credentialViewport.scrollLeft+=width;
+      }
+      credentialFrame=time;
+      requestAnimationFrame(moveCredentials);
+    }
+    requestAnimationFrame(moveCredentials);
   </script>
 </body>
 </html>
