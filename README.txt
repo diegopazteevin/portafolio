@@ -1,4 +1,4 @@
-PORTAFOLIO DE DIEGO PAZ — PRIMERA VERSIÓN
+PORTAFOLIO DE DIEGO PAZ TEEVIN — PRIMERA VERSIÓN
 
 1. Abre index.html en tu navegador para revisar el sitio.
 2. Antes de publicarlo:
