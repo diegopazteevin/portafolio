@@ -35,8 +35,9 @@
     .project-more-wrap[hidden]{display:none}
     .project-more{border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 17px;color:var(--ink);font:11px "DM Mono",monospace;cursor:pointer}
     .project-more:hover{background:var(--ink);color:white;border-color:var(--ink)}
-    .project{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #28251c08;transition:.2s}
+    .project{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #28251c08;transition:.2s;cursor:pointer}
     .project:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .project:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     .project[hidden]{display:none}
     .cover{height:190px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
     .cover.sem{background:#e8edf3}.cover.cert{background:#eeeaf7}.cover.boti{background:#e8f7fc}.cover.market{background:#fff4b8}.cover.rotary{background:#eaf1fa}.cover.adapta{background:#e8f6f5}.cover.reinvented{background:#eaf2f6}
@@ -114,13 +115,98 @@
     dialog::backdrop{background:#171914a8;backdrop-filter:blur(4px)}
     .modal-head{padding:23px 25px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
     .modal-head h2{font:600 30px "Playfair Display";margin:5px 0}
+    #semillero{width:min(920px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    #fsc-newsletter-preview{width:min(850px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    #fsc-semillin-preview{width:min(900px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    #fsc-marathon-form-preview{width:min(850px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    .fsc-workfolder-preview{width:min(860px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    .fsc-context{font-size:15px!important;max-width:760px;margin:0 0 21px!important}
+    .fsc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 25px}
+    .fsc-metric{min-width:0;padding:18px 17px 16px;border:1px solid #dce3eb;border-radius:10px;background:#f2f5f8}
+    .fsc-metric strong{display:block;font:600 41px/1 "DM Sans",sans-serif;letter-spacing:-.045em;color:#182a40;white-space:nowrap}
+    .fsc-metric-label{display:block;margin-top:9px;font:10px "DM Mono",monospace;letter-spacing:.045em;color:#6f89ab;text-transform:uppercase}
+    .fsc-metric-detail{display:block;margin-top:7px;font-size:12px;line-height:1.45;color:#606a75}
+    .fsc-metric.paid{background:#fff9df;border-color:#f0e6b7}
+    .fsc-metric.paid strong{color:#182a40}
+    .fsc-metric.paid .fsc-metric-label{color:#8a7131}
+    .fsc-results-note{margin-top:-12px!important;font-size:11px!important;color:#898b82!important}
+    .fsc-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 10px}
+    .fsc-evidence-card{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .fsc-evidence-card img{display:block;width:100%;height:190px;object-fit:cover;background:#f4f1e9}
+    #semillero .fsc-evidence-grid>.fsc-evidence-card{height:300px;display:flex;flex-direction:column}
+    #semillero .fsc-evidence-grid>.fsc-evidence-card>img{flex:0 0 190px}
+    #semillero .fsc-evidence-grid figcaption,#semillero .fsc-evidence-grid .fsc-newsletter-caption,#semillero .fsc-evidence-grid .fsc-semillin-caption{flex:1;align-content:start}
+    .fsc-evidence-pagination{display:flex;justify-content:center;gap:8px;margin:0 0 24px}
+    .fsc-evidence-pagination button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:11px "DM Mono",monospace;cursor:pointer}
+    .fsc-evidence-pagination button[aria-current="page"]{border-color:#182a40;background:#182a40;color:#fff}
+    .fsc-evidence-grid>[hidden]{display:none!important}
+    .fsc-evidence-card .contain{object-fit:contain;padding:8px}
+    .fsc-evidence-card figcaption{display:grid;gap:4px;padding:11px 12px 13px}
+    .fsc-evidence-card figcaption strong{font:600 15px "Playfair Display",serif}
+    .fsc-evidence-card figcaption span{font-size:11px;line-height:1.5;color:var(--muted)}
+    .fsc-workfolder-button{display:block;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;transition:.2s}
+    .fsc-workfolder-button:hover{border-color:#b8b4a9;box-shadow:0 5px 18px #28251c10}
+    .fsc-workfolder-cover{height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;color:#182a40;background:#edf2f8}
+    .fsc-workfolder-cover.marathon{background:#eaf1f7}
+    .fsc-workfolder-cover.management{background:#fbf7e4}
+    .fsc-workfolder-cover.futsal{background:#eff3f7}
+    .fsc-workfolder-cover.social{background:#f4f2ec}
+    .fsc-workfolder-cover small{font:9px "DM Mono",monospace;letter-spacing:.08em;color:#6f89ab;text-transform:uppercase}
+    .fsc-workfolder-cover strong{font:600 19px/1.15 "Playfair Display",serif}
+    .fsc-workfolder-cover span{font:10px/1.45 "DM Mono",monospace;color:#68717b}
+    .fsc-folder-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+    .fsc-folder-slot{min-height:112px;padding:16px;border:1px dashed #b7c5d3;border-radius:9px;background:#f3f6f8}
+    .fsc-folder-slot small{display:block;margin-bottom:8px;font:9px "DM Mono",monospace;letter-spacing:.07em;color:#6f89ab;text-transform:uppercase}
+    .fsc-folder-slot strong{display:block;font:600 17px "Playfair Display",serif;color:#182a40}
+    .fsc-folder-slot p{margin:6px 0 0;font-size:11px;color:var(--muted)}
+    .fsc-marathon-evidence{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:14px;align-items:start;margin:14px 0 8px}
+    .fsc-marathon-evidence .fsc-evidence-card img{height:auto;max-height:510px;object-fit:contain;background:#f4f1e9}
+    .fsc-marathon-steps{display:grid;gap:10px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:marathon-step}
+    .fsc-marathon-steps li{position:relative;padding:0 0 0 34px;font-size:12px;line-height:1.55;color:var(--muted);counter-increment:marathon-step}
+    .fsc-marathon-steps li::before{content:counter(marathon-step,decimal-leading-zero);position:absolute;left:0;top:0;color:#6f89ab;font:10px "DM Mono",monospace}
+    .fsc-marathon-form-button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+    .fsc-marathon-form-button img{width:72px;height:90px;object-fit:cover;object-position:top;border-radius:5px;background:#f4f1e9}
+    .fsc-marathon-form-button span{display:grid;gap:5px;font-size:11px;line-height:1.4;color:var(--muted)}
+    .fsc-marathon-form-button strong{font:600 15px "Playfair Display",serif;color:var(--ink)}
+    .fsc-marathon-form-button em{margin-top:2px;color:#234d77;font:9px "DM Mono",monospace;font-style:normal}
+    .fsc-marathon-form-full{max-width:680px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .fsc-marathon-form-full img{display:block;width:100%;height:auto}
+    .fsc-marathon-form-full figcaption{padding:10px 13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+    .fsc-semillin-button{display:block;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;transition:.2s}
+    .fsc-semillin-button:hover{border-color:#b8b4a9;box-shadow:0 5px 18px #28251c10}
+    .fsc-semillin-button img{object-fit:contain;padding:8px}
+    .fsc-semillin-caption{display:grid;gap:4px;padding:11px 12px 13px}
+    .fsc-semillin-caption strong{font:600 15px "Playfair Display",serif}
+    .fsc-semillin-caption span{font-size:11px;line-height:1.5;color:var(--muted)}
+    .fsc-semillin-caption em{margin-top:4px;color:#234d77;font:10px "DM Mono",monospace;font-style:normal}
+    .fsc-semillin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+    .fsc-semillin-grid .fsc-evidence-card img{height:340px;object-fit:contain;padding:12px;background:#f4f1e9}
+    .fsc-newsletter-button{display:block;width:100%;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;transition:.2s}
+    .fsc-newsletter-button:hover{border-color:#b8b4a9;box-shadow:0 5px 18px #28251c10}
+    .fsc-newsletter-button img{object-position:top}
+    .fsc-newsletter-caption{display:grid;gap:4px;padding:11px 12px 13px}
+    .fsc-newsletter-caption strong{font:600 15px "Playfair Display",serif}
+    .fsc-newsletter-caption span{font-size:11px;line-height:1.5;color:var(--muted)}
+    .fsc-newsletter-caption em{margin-top:4px;color:#234d77;font:10px "DM Mono",monospace;font-style:normal}
+    .fsc-newsletter-full{max-width:700px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .fsc-newsletter-full img{display:block;width:100%;height:auto}
+    .fsc-newsletter-full figcaption{padding:10px 13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+    .fsc-plan-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;margin:14px 0 22px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}.fsc-plan-cover{display:grid;place-items:center;overflow:hidden;border-radius:7px;background:#fff}.fsc-plan-cover img{display:block;width:100%;aspect-ratio:1100/619;object-fit:contain;object-position:center}.fsc-plan-copy h3{margin:0 0 8px}.fsc-plan-copy p{margin:0 0 12px}.fsc-plan-link{display:inline-block;color:#234d77;font:11px "DM Mono",monospace;text-decoration:underline;text-underline-offset:3px}.fsc-plan-note{display:block;margin-top:9px;font-size:10px;line-height:1.45;color:#898b82}.fsc-profile-link{display:inline-grid;place-items:center;width:30px;height:30px;margin-top:3px;padding:0;border:0;background:transparent;color:#252923;text-decoration:none}
+    .fsc-profile-link:hover{opacity:.68}
+    .case-social-links{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 2px}
+    .case-social-links .fsc-profile-link{margin-top:0}
+    .fsc-profile-link svg{width:21px;height:21px;flex:0 0 auto;fill:currentColor}
+    .fsc-profile-link .outline-icon{fill:none;stroke:currentColor;stroke-width:2}
+    .fsc-profile-link.linkedin{color:#0a66c2}.fsc-profile-link.instagram{color:#c13584}.fsc-profile-link.tiktok{color:#171717}.fsc-profile-link.facebook{color:#0866ff}
     .close{border:0;background:#eeece5;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
     .modal-content{padding:22px 25px 27px}
     .modal-content h3{font:600 13px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 7px}
     .modal-content p,.modal-content li{font-size:14px;line-height:1.7;color:#62655c}
     .modal-content ul{padding-left:20px}
     .subproject-list{display:grid;gap:14px;margin:14px 0 8px}
-    .subproject-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px;padding:14px;background:#f8f6f0;border:1px solid var(--line);border-radius:10px}
+    .subproject-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px;padding:14px;background:#f8f6f0;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:.2s}
+    .subproject-card:hover{border-color:#b8b4a9;box-shadow:0 5px 18px #28251c10}
+    .subproject-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     .subproject-preview{height:150px;min-height:150px;align-self:center;display:grid;place-items:center;padding:12px;border:1px dashed #b9b4a8;border-radius:8px;background:#e8f6f5;color:#4d6d69;text-align:center;font:9px/1.5 "DM Mono",monospace;letter-spacing:.04em}
     .subproject-preview.logo-preview{border-style:solid;background:#fff}
     .subproject-preview.logo-preview img{display:block;width:100%;max-height:100%;object-fit:contain}
@@ -140,6 +226,7 @@
     .gallery-slot.has-image{padding:0;overflow:hidden;border-style:solid;background:#b59b9f}
     .gallery-slot.has-image img{display:block;width:100%;height:100%;object-fit:contain}
     .disclaimer{font:11px "DM Mono",monospace;color:#898b82;margin-top:20px}
+    @media(max-width:620px){.fsc-metrics,.fsc-evidence-grid,.fsc-plan-card,.fsc-semillin-grid,.fsc-folder-slots,.fsc-marathon-evidence{grid-template-columns:1fr}.fsc-metric{padding:16px}.fsc-metric strong{font-size:37px}.fsc-evidence-card img{height:220px}#semillero .fsc-evidence-grid>.fsc-evidence-card{height:330px}#semillero .fsc-evidence-grid>.fsc-evidence-card>img{flex-basis:220px}.fsc-workfolder-cover{height:220px}.fsc-semillin-grid .fsc-evidence-card img{height:280px}.fsc-marathon-evidence>.fsc-evidence-card{width:min(100%,300px);justify-self:center}}
     @media(max-width:520px){.subproject-card{grid-template-columns:1fr}.subproject-preview{width:100%;height:150px;min-height:150px}.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){.shell{margin:28px auto}.intro{grid-template-columns:1fr;gap:12px}.intro-note{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.profile-note{gap:14px}.profile-portrait{width:92px;height:92px}.profile-copy{font-size:12px;line-height:1.55}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;margin-top:48px}.credentials{padding:20px 17px;margin:32px 0 44px}.credentials-head{align-items:flex-start;flex-direction:column}.credentials h2{font-size:27px}.credential{flex-basis:min(84vw,340px)}.credential img{width:76px;height:76px}.toolbar{align-items:flex-start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}.cover{height:165px;padding:18px}.brand-mark{width:82px;height:82px;right:16px}.cover strong{font-size:29px;max-width:calc(100% - 96px)}.cover .number{font-size:9px;max-width:calc(100% - 88px)}.cover.sem .brand-mark,.cover.cert .brand-mark{width:82px;height:82px;right:16px;padding:6px}.cover.sem .brand-mark img,.cover.cert .brand-mark img{width:106px}.cover.sem .number,.cover.cert .number{font-size:8px}.cover.boti .brand-mark{width:82px;height:82px;right:16px}.cover.boti .brand-mark img{width:78px}}
   </style>
@@ -169,72 +256,65 @@
     </div>
 
     <section class="grid" aria-label="Proyectos">
-      <article class="project" data-category="marketing">
+      <article class="project" data-category="marketing" data-modal="certificacion" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Laboratorio de campañas">
         <div class="cover cert"><span class="tag">07 / PAID MEDIA Y ANALÍTICA</span><strong>Laboratorio de campañas.</strong><span class="number">PROYECTOS DE PAID MEDIA · 2026</span><span class="brand-mark" role="img" aria-label="Insignia de Google Digital Marketing and E-commerce"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""></span></div>
         <div class="project-body">
           <h2>Laboratorio de campañas</h2>
           <p>Proyectos de paid media y analítica: planificación de campañas, medición y análisis de resultados.</p>
           <div class="metrics"><div class="metric platform"><b>Google Ads</b><small>PUBLICIDAD</small></div><div class="metric platform"><b>GA4</b><small>ANALÍTICA</small></div><div class="metric platform"><b>Meta Ads</b><small>PUBLICIDAD SOCIAL</small></div><div class="metric platform"><b>TikTok Ads</b><small>PUBLICIDAD SOCIAL</small></div></div>
-          <button class="open" data-modal="certificacion">VER LABORATORIO ↗</button>
         </div>
       </article>
-      <article class="project" data-category="social marketing communications events">
+      <article class="project" data-category="social marketing communications events" data-modal="semillero" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Fundación Semillero de Campeones">
         <div class="cover sem"><span class="tag">06 / MARKETING DIGITAL Y COMUNICACIONES</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO DE CAMPEONES · 2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Fundación Semillero de Campeones"><img src="assets/logos/fundacion-semillero.png" alt=""></span></div>
         <div class="project-body">
           <h2>Fundación Semillero de Campeones</h2>
-          <p>Redes sociales, newsletters y producción audiovisual, con gestión de equipo y eventos sociodeportivos.</p>
-          <div class="metrics"><div class="metric"><b>+313%</b><small>CRECIMIENTO LINKEDIN</small></div><div class="metric"><b>+279%</b><small>CRECIMIENTO INSTAGRAM</small></div><div class="metric"><b>88.8k</b><small>IMPRESIONES LINKEDIN ADS</small></div></div>
-          <button class="open" data-modal="semillero">VER CASO ↗</button>
+          <p>Marketing digital y comunicaciones para Fundación Semillero de Campeones, del Club Sporting Cristal: redes sociales, newsletters, contenido audiovisual y eventos sociodeportivos.</p>
+          <div class="metrics"><div class="metric"><b>+313%</b><small>CRECIMIENTO LINKEDIN</small></div><div class="metric"><b>+279%</b><small>CRECIMIENTO INSTAGRAM</small></div><div class="metric"><b>88,611</b><small>IMPRESIONES LINKEDIN ADS</small></div></div>
         </div>
       </article>
 
-      <article class="project" data-category="social marketing communications">
+      <article class="project" data-category="social marketing communications" data-modal="reinvented" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir proyecto: ReinventED Rímac">
         <div class="cover reinvented"><span class="tag">05 / IDENTIDAD DIGITAL</span><strong>Una nueva línea visual.</strong><span class="number">REINVENTED RÍMAC · 2026</span><span class="brand-mark"><img src="assets/logos/reinvented-rimac-isotipo.png" alt="Isotipo oficial de ReinventED Rímac"></span></div>
         <div class="project-body">
           <h2>ReinventED Rímac</h2>
           <p>Rediseño de la línea gráfica de Instagram para el colegio deportivo del Club Sporting Cristal.</p>
           <div class="metrics"><div class="metric"><b>Instagram</b><small>LÍNEA GRÁFICA</small></div></div>
-          <button class="open" data-modal="reinvented">VER PROYECTO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="social marketing">
+      <article class="project" data-category="social marketing" data-modal="boticas" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Boticas Pierinella más Vida">
         <div class="cover boti"><span class="tag">04 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Boticas Pierinella más Vida"><img src="assets/logos/boticas-pierinella.png" alt=""></span></div>
         <div class="project-body">
           <h2>Boticas Pierinella + Vida</h2>
           <p>Reactivación y gestión de redes sociales de una cadena de siete boticas, priorizando los canales con mayor respuesta.</p>
           <div class="metrics"><div class="metric"><b>25</b><small>PIEZAS DE CONTENIDO</small></div><div class="metric"><b>14.5k</b><small>CUENTAS ALCANZADAS</small></div></div>
-          <button class="open" data-modal="boticas">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="communications">
+      <article class="project" data-category="communications" data-modal="rotary" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Rotary Club Real Arequipa">
         <div class="cover rotary"><span class="tag">03 / OOH Y DISEÑO</span><strong>Una campaña por la polio.</strong><span class="number">ROTARY CLUB REAL AREQUIPA • 2025</span><span class="brand-mark" role="img" aria-label="Logo del Rotary Club Real Arequipa"><img src="assets/logos/rotary-club-real-arequipa.png" alt=""></span></div>
         <div class="project-body">
           <h2>Rotary Club Real Arequipa</h2>
           <p>Campaña OOH sobre la polio y muestras de diseños preparados a pedido del club local.</p>
           <div class="metrics"><div class="metric"><b>OOH</b><small>CAMPAÑA SOBRE LA POLIO</small></div></div>
-          <button class="open" data-modal="rotary">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="ecommerce">
+      <article class="project" data-category="ecommerce" data-modal="marketplace" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Tienda propia en Mercado Libre">
         <div class="cover market"><span class="tag">02 / E-COMMERCE Y MARKETPLACE</span><strong>Optimizar el canal.</strong><span class="number">NEGOCIO PROPIO · MERCADO LIBRE · 2020—2023</span><span class="brand-mark" role="img" aria-label="Logo oficial de Mercado Libre"><img src="assets/logos/mercado-libre.png" alt=""></span></div>
         <div class="project-body">
           <h2>Tienda propia en Mercado Libre</h2>
           <p>Gestión de un negocio propio dentro del marketplace: publicaciones, ventas y seguimiento de la rentabilidad del canal.</p>
           <div class="metrics"><div class="metric"><b>+100</b><small>VENTAS MENSUALES</small></div><div class="metric"><b>13% a 18%</b><small>MARGEN BRUTO</small></div><div class="metric"><b>ML Gold</b><small>NIVEL ALCANZADO · 2022</small></div></div>
-          <button class="open" data-modal="marketplace">VER CASO ↗</button>
         </div>
       </article>
 
-      <article class="project" data-category="ecommerce">
+      <article class="project" data-category="ecommerce" data-modal="adapta" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Adapta-Pro">
         <div class="cover adapta"><span class="tag">01 / ERP Y E-COMMERCE</span><strong>Conectar operación y venta.</strong><span class="number">ADAPTA-PRO · <span class="odoo">ODOO</span> · 2021—2022</span><span class="brand-mark" role="img" aria-label="Logo de Adapta-Pro"><img src="assets/logos/adapta-pro-transparent.png" alt=""></span></div>
         <div class="project-body">
           <h2>Adapta-Pro</h2>
           <p>Configuración de módulos y carga masiva para e-commerce, con soporte en proyectos ERP de Perú, República Dominicana y Venezuela.</p>
           <div class="metrics"><div class="metric"><b>3,000 SKU</b><small>HASTA · MINIMI</small></div><div class="metric"><b>+5</b><small>PROYECTOS</small></div><div class="metric"><b>v15</b><small>CERTIFICACIÓN ODOO</small></div></div>
-          <button class="open" data-modal="adapta">VER CASO ↗</button>
         </div>
       </article>
 
@@ -307,17 +387,48 @@
   </main>
   <footer>© 2026 DIEGO PAZ TEEVIN · PORTAFOLIO PROFESIONAL</footer>
 
-  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 06 · MARKETING DIGITAL Y COMUNICACIONES</div><h2>Fundación Semillero de Campeones</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
-    <h3>Contexto y objetivo</h3><p>Participación en la construcción y gestión de la presencia digital de la organización, coordinando acciones con un equipo de cinco personas.</p>
-    <h3>Acciones</h3><ul><li>Organización de la presencia y contenidos en LinkedIn e Instagram.</li><li>Redacción y edición de cuatro newsletters; coordinación de la comunicación y ejecución de eventos institucionales, como Keeper Fest V.</li><li>Seguimiento de métricas de comunidad y desempeño.</li><li>Prueba de LinkedIn Ads con objetivo de visualizaciones.</li></ul>
-    <h3>Resultados</h3><ul><li>LinkedIn: de 108 a 446 seguidores (+313%).</li><li>Instagram: de 128 a 485 seguidores (+279%).</li><li>Campaña de prueba de LinkedIn Ads: US$117 de inversión, 88.8 mil impresiones y 238 clics. No se registraron leads.</li></ul>
-    <p><b>Aprendizaje:</b> la campaña permitió identificar la necesidad de alinear el objetivo publicitario con la captación de contactos y evaluar Lead Gen Forms como siguiente prueba.</p>
+  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 06 · MARKETING DIGITAL Y COMUNICACIONES</div><h2>Fundación Semillero de Campeones</h2><div class="case-social-links" aria-label="Perfiles oficiales de la Fundación">
+      <a class="fsc-profile-link linkedin" href="https://www.linkedin.com/company/fundaci%C3%B3n-semillero-de-campeones/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn oficial de la Fundación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.96V9.2h2.97v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.29 10.84h-2.96V14.1c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.76 1.2-1.76 2.43v4.72H9.53V9.2h2.84v1.3h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.55 1.97 3.55 4.53v5.24Z"/></svg></a>
+      <a class="fsc-profile-link instagram" href="https://www.instagram.com/fundacionsemillerodecampeones/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de la Fundación"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a>
+    </div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
+    <p class="fsc-context">Gestión de marketing digital y comunicaciones para la Fundación Semillero de Campeones, del Club Sporting Cristal, impulsando su presencia en redes sociales y eventos sociodeportivos.</p>
+    <div class="fsc-metrics" aria-label="Resultados destacados de Fundación Semillero de Campeones">
+      <div class="fsc-metric"><strong data-count-to="313" data-count-prefix="+" data-count-suffix="%" aria-label="Más 313 por ciento">+313%</strong><span class="fsc-metric-label">Seguidores en LinkedIn</span><span class="fsc-metric-detail">De 108 a 446 seguidores.</span></div>
+      <div class="fsc-metric"><strong data-count-to="279" data-count-prefix="+" data-count-suffix="%" aria-label="Más 279 por ciento">+279%</strong><span class="fsc-metric-label">Seguidores en Instagram</span><span class="fsc-metric-detail">De 128 a 485 seguidores.</span></div>
+      <div class="fsc-metric paid"><strong data-count-to="88611" data-count-suffix="" aria-label="88,611 impresiones">88,611</strong><span class="fsc-metric-label">Impresiones en LinkedIn Ads</span><span class="fsc-metric-detail">238 clics · US$116.95 de gasto.</span></div>
+    </div>
+    <p class="fsc-results-note">La campaña de LinkedIn Ads tuvo como objetivo visualizaciones y no registró leads.</p>
+    <h3>Trabajo realizado</h3><ul><li>Gestión de contenidos y canales de LinkedIn e Instagram, desde la producción audiovisual hasta la publicación.</li><li>Redacción y edición de cuatro newsletters.</li><li>Coordinación de comunicación y ejecución de eventos sociodeportivos como Keeper Fest V, Mundialito de Softys, Congreso de Gestión Deportiva y Expo Feria San Marcos Responsable.</li><li>Gestión de un equipo de cinco personas en diseño gráfico, copywriting, edición de video y paid media, con seguimiento de métricas de comunidad.</li></ul>
+    <h3>Evidencia del trabajo</h3>
+    <div class="fsc-evidence-grid">
+      <button class="fsc-evidence-card fsc-newsletter-button" type="button" data-modal="fsc-newsletter-preview" aria-haspopup="dialog" aria-label="Abrir newsletter institucional completo"><img src="assets/projects/fsc/newsletter-01.jpg" alt="Vista previa de la portada del newsletter institucional"><span class="fsc-newsletter-caption"><strong>Newsletter institucional</strong><span>Una edición completa · cinco secciones</span><em>VER NEWSLETTER COMPLETO ↗</em></span></button>
+      <button class="fsc-evidence-card fsc-semillin-button" type="button" data-modal="fsc-semillin-preview" aria-haspopup="dialog" aria-label="Abrir Diseño de mascota: Semillín y sus stickers"><img src="assets/projects/fsc/mascota.png" alt="Mascota Semillín de la Fundación Semillero de Campeones"><span class="fsc-semillin-caption"><strong>Diseño de mascota</strong><span>Semillín y stickers para WhatsApp</span><em>VER PROYECTO ↗</em></span></button>
+      <figure class="fsc-evidence-card"><img src="assets/projects/fsc/keeperfest-team.jpg" alt="Equipo participante en Keeper Fest V junto al punto de información de la Fundación"><figcaption><strong>Keeper Fest V</strong><span>Equipo participante en el evento sociodeportivo.</span></figcaption></figure>
+      <button class="fsc-evidence-card fsc-workfolder-button" type="button" data-modal="fsc-posts-preview" aria-haspopup="dialog" aria-label="Abrir ejemplos de publicaciones institucionales"><span class="fsc-workfolder-cover social"><small>CONTENIDO INSTITUCIONAL</small><strong>Publicaciones en redes</strong><span>LinkedIn · Instagram</span></span><span class="fsc-newsletter-caption"><strong>Posts institucionales</strong><span>Ejemplos para LinkedIn e Instagram</span><em>VER EVIDENCIA ↗</em></span></button>
+      <button class="fsc-evidence-card fsc-workfolder-button" type="button" data-modal="fsc-area-preview" aria-haspopup="dialog" aria-label="Abrir ejemplos de gestión del área"><span class="fsc-workfolder-cover management"><small>OPERACIÓN Y PLANIFICACIÓN</small><strong>Gestión del área</strong><span>Brief · calendario · reporte</span></span><span class="fsc-newsletter-caption"><strong>Gestión del área</strong><span>Brief, calendario editorial y reporte</span><em>VER EVIDENCIA ↗</em></span></button>
+      <button class="fsc-evidence-card fsc-workfolder-button" type="button" data-modal="fsc-futsal-preview" aria-haspopup="dialog" aria-label="Abrir campaña de becas para Campeones de Futsal"><span class="fsc-workfolder-cover futsal"><small>CAMPEONES DE FUTSAL</small><strong>Promoción y becas</strong><span>Piezas · documento de campaña</span></span><span class="fsc-newsletter-caption"><strong>Campaña de becas</strong><span>Promoción de la academia Campeones de Futsal</span><em>VER EVIDENCIA ↗</em></span></button>
+      <button class="fsc-evidence-card fsc-workfolder-button" type="button" data-modal="fsc-marathon-preview" aria-haspopup="dialog" aria-label="Abrir carpeta del Charity Program de la Media Maratón de Lima"><img src="assets/projects/fsc/media-maraton-alianza.png" alt="Pieza de comunicación de la alianza entre la Fundación Semillero de Campeones y Perú Runners"><span class="fsc-newsletter-caption"><strong>Charity Program</strong><span>117 KIA Media Maratón de Lima &amp; 10K powered by Nike</span><em>VER EVIDENCIA ↗</em></span></button>
+    </div>
+    <nav class="fsc-evidence-pagination" id="fsc-evidence-pagination" aria-label="Páginas de evidencia"></nav>
+    <h3>Plan estratégico</h3><section class="fsc-plan-card" aria-label="Propuesta estratégica de la Fundación"><a class="fsc-plan-cover" href="assets/projects/fsc/propuesta-estrategica-sostenibilidad-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir el plan estratégico de FSC en PDF"><img src="assets/projects/fsc/propuesta-estrategica-portada.png" alt="Portada del Enfoque Estratégico y Modelo de Sostenibilidad 2026"></a><div class="fsc-plan-copy"><h3>Enfoque Estratégico y Modelo de Sostenibilidad</h3><p>Plan diseñado para orientar la comunicación y el modelo de sostenibilidad de la Fundación, puesto en marcha durante los primeros meses de 2026.</p><a class="fsc-plan-link" href="assets/projects/fsc/propuesta-estrategica-sostenibilidad-2026.pdf" target="_blank" rel="noopener noreferrer">Ver propuesta en PDF ↗</a><span class="fsc-plan-note">Los indicadores incluidos como ejemplos son propuestas de medición, no resultados reportados.</span></div></section>
+    <p><b>Aprendizaje:</b> la campaña permitió identificar la oportunidad de alinear la pauta con la captación de contactos en una siguiente prueba.</p>
   </div></dialog>
-  <dialog id="reinvented"><div class="modal-head"><div><div class="eyebrow">CASO 05 · IDENTIDAD DIGITAL</div><h2>ReinventED Rímac</h2></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
+  <dialog id="fsc-semillin-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · IDENTIDAD Y CONTENIDO</div><h2>Diseño de mascota</h2></div><button class="close" aria-label="Cerrar Diseño de mascota">×</button></div><div class="modal-content"><p>Creación visual asistida por Gemini / Nano Banana. La propuesta fue aprobada por Dirección y aplicada en stickers para los chats de WhatsApp de la Fundación.</p><div class="fsc-semillin-grid"><figure class="fsc-evidence-card"><img src="assets/projects/fsc/mascota.png" alt="Diseño de Semillín, mascota de la Fundación"><figcaption><strong>Mascota Semillín</strong><span>Personaje aprobado por Dirección.</span></figcaption></figure><figure class="fsc-evidence-card"><img src="assets/projects/fsc/stickers-whatsapp.png" alt="Stickers de Semillín diseñados para WhatsApp"><figcaption><strong>Stickers para WhatsApp</strong><span>Aplicaciones del personaje utilizadas en los chats de la Fundación.</span></figcaption></figure></div></div></dialog>
+  <dialog id="fsc-marathon-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · CAPTACIÓN Y COMUNICACIONES</div><h2>Charity Program</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Captación y orientación a corredores recaudadores para la 117 KIA Media Maratón de Lima &amp; 10K powered by Nike, en alianza con Perú Runners.</p><div class="fsc-marathon-evidence"><figure class="fsc-evidence-card"><img src="assets/projects/fsc/media-maraton-alianza.png" alt="Pieza de comunicación que anuncia la alianza entre la Fundación Semillero de Campeones y Perú Runners"><figcaption><strong>Anuncio de alianza</strong><span>Comunicación de la participación de la Fundación como ONG aliada de Perú Runners.</span></figcaption></figure><div class="fsc-marathon-copy"><h3>Recorrido del participante</h3><ol class="fsc-marathon-steps"><li>Atención de consultas por Instagram y WhatsApp, explicación del Charity Program y envío del formulario de registro.</li><li>Bienvenida y orientación sobre los pasos de inscripción para los corredores recaudadores.</li><li>Después de validar el registro, envío de una guía para crear el perfil de recaudación en GivenGain.</li></ol><button class="fsc-marathon-form-button" type="button" data-modal="fsc-marathon-form-preview" aria-haspopup="dialog" aria-label="Abrir formulario completo del Charity Program"><img src="assets/projects/fsc/media-maraton-form-01.png" alt="Vista previa de la primera parte del formulario"><span><strong>Formulario de captación</strong>Google Forms · formulario completo<em>ABRIR FORMULARIO COMPLETO ↗</em></span></button></div></div></div></dialog>
+  <dialog id="fsc-marathon-form-preview" class="fsc-newsletter-dialog"><div class="modal-head"><div><div class="eyebrow">MEDIA MARATÓN DE LIMA · CHARITY PROGRAM</div><h2>Formulario de captación</h2></div><button class="close" aria-label="Cerrar formulario">×</button></div><div class="modal-content"><figure class="fsc-marathon-form-full" aria-label="Formulario completo en dos capturas consecutivas"><img src="assets/projects/fsc/media-maraton-form-01.png" alt="Primera parte del formulario: presentación del Charity Program y explicación de sus pasos"><img src="assets/projects/fsc/media-maraton-form-02.png" alt="Segunda parte del formulario: datos solicitados al corredor y aceptación de las condiciones"><figcaption>Formulario completo · dos capturas consecutivas. Se muestra el formulario vacío, sin respuestas de participantes.</figcaption></figure></div></dialog>
+  <dialog id="fsc-area-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · OPERACIÓN</div><h2>Gestión del área</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Ejemplos de herramientas de planificación, coordinación y seguimiento del área.</p><div class="fsc-folder-slots"><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Brief</strong><p>Añadir un brief representativo.</p></article><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Calendario editorial</strong><p>Añadir una muestra del calendario de contenidos.</p></article><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Reporte</strong><p>Añadir un reporte de seguimiento o resultados.</p></article></div></div></dialog>
+  <dialog id="fsc-futsal-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · CAMPAÑA</div><h2>Campeones de Futsal</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Piezas para promocionar la academia y documento de la campaña que se preparó para otorgar becas.</p><div class="fsc-folder-slots"><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Piezas promocionales</strong><p>Añadir ejemplos de las piezas creadas para la academia.</p></article><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Campaña de becas</strong><p>Añadir el documento de campaña.</p></article></div></div></dialog>
+  <dialog id="fsc-posts-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · REDES SOCIALES</div><h2>Posts institucionales</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Selección de publicaciones para mostrar el trabajo de contenido institucional en redes.</p><div class="fsc-folder-slots"><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>LinkedIn</strong><p>Añadir ejemplos de publicaciones institucionales.</p></article><article class="fsc-folder-slot"><small>Evidencia por incorporar</small><strong>Instagram</strong><p>Añadir ejemplos de posts publicados.</p></article></div></div></dialog>
+  <dialog id="fsc-newsletter-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · COMUNICACIONES</div><h2>Newsletter institucional</h2></div><button class="close" aria-label="Cerrar newsletter">×</button></div><div class="modal-content"><figure class="fsc-newsletter-full" aria-label="Correo completo presentado en cinco secciones consecutivas"><img src="assets/projects/fsc/newsletter-01.jpg" alt="Apertura del newsletter de la Fundación y nota sobre alumnos de ReinventED Rímac"><img src="assets/projects/fsc/newsletter-02.jpg" alt="Nota sobre los 15 años de cooperación con France Volontaires"><img src="assets/projects/fsc/newsletter-03.jpg" alt="Nota sobre la alianza entre YMCA Perú y la Fundación para Capitanes del Futsal"><img src="assets/projects/fsc/newsletter-04.jpg" alt="Nota sobre educación financiera para estudiantes de ReinventED Rímac"><img src="assets/projects/fsc/newsletter-05.jpg" alt="Nota sobre la formación de alumnos como entrenadores de fútbol profesional y cierre del newsletter"><figcaption>Edición completa · cinco secciones en un solo correo.</figcaption></figure></div></dialog>
+  <dialog id="reinvented"><div class="modal-head"><div><div class="eyebrow">CASO 05 · IDENTIDAD DIGITAL</div><h2>ReinventED Rímac</h2><div class="case-social-links" aria-label="Perfil de ReinventED Rímac"><a class="fsc-profile-link instagram" href="https://www.instagram.com/reinventedrimac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ReinventED Rímac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a></div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
     <h3>Contexto</h3><p>Proyecto desarrollado en 2026 para el colegio deportivo del Club Sporting Cristal.</p>
     <h3>Trabajo realizado</h3><ul><li>Rediseño de la línea gráfica de Instagram.</li></ul>
   </div></dialog>
-  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 04 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2></div><button class="close">×</button></div><div class="modal-content">
+  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 04 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2><div class="case-social-links" aria-label="Perfiles de Boticas Pierinella">
+      <a class="fsc-profile-link instagram" href="https://www.instagram.com/boticas_pierinella/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a>
+      <a class="fsc-profile-link tiktok" href="https://www.tiktok.com/@boticaspierinella" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3h-3.3v11.4a2.7 2.7 0 1 1-2.3-2.67V8.4a6.05 6.05 0 1 0 5.6 6.03V9.1a8.6 8.6 0 0 0 5.1 1.67V7.4A5.2 5.2 0 0 1 15.2 3Z"/></svg></a>
+      <a class="fsc-profile-link facebook" href="https://www.facebook.com/profile.php?id=61558870303284" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8V21h3.3Z"/></svg></a>
+    </div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
     <h3>Contexto y objetivo</h3><p>Reactivación y administración de redes sociales de una cadena de siete boticas en Arequipa, con foco en orientar consultas hacia las sucursales.</p>
     <h3>Acciones</h3><ul><li>Auditoría de Instagram, Facebook, TikTok y LinkedIn.</li><li>Optimización de perfiles, enlaces y ubicación de sucursales.</li><li>Priorización de TikTok al detectar mayor respuesta del público y producción de 25 piezas de contenido (videos, carruseles e imágenes).</li></ul>
     <h3>Resultados</h3><p>Las piezas alcanzaron 14.5 mil cuentas (+195% frente al periodo anterior) y generaron 25.8 mil visualizaciones.</p>
@@ -334,13 +445,13 @@
     <h3>Contexto</h3><p>Consultoría funcional de Odoo para e-commerce y procesos comerciales, entre 2021 y 2022.</p>
     <h3>Subproyectos</h3>
     <div class="subproject-list">
-      <article class="subproject-card">
+      <article class="subproject-card" data-modal="adapta-minimi" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir subproyecto: MiniMi">
         <div class="subproject-preview logo-preview"><img src="assets/logos/minimi.png" alt="Logo de MiniMi"></div>
-        <div><div class="subproject-meta">E-COMMERCE · ODOO</div><h3>MiniMi</h3><p>Depuración y carga del catálogo del e-commerce de MiniMi en Odoo.</p><ul><li>Hasta 3,000 productos cargados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces de imágenes rotos.</li></ul><button class="open" data-modal="adapta-minimi">VER PROYECTO ↗</button></div>
+        <div><div class="subproject-meta">E-COMMERCE · ODOO</div><h3>MiniMi</h3><p>Depuración y carga del catálogo del e-commerce de MiniMi en Odoo.</p><ul><li>Hasta 3,000 productos cargados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces de imágenes rotos.</li></ul></div>
       </article>
-      <article class="subproject-card">
+      <article class="subproject-card" data-modal="adapta-erp" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir subproyecto: Implementaciones Odoo">
         <div class="subproject-preview image-preview"><img src="assets/projects/adapta/odoo-modules.png" alt="Pantalla de inicio de Odoo con accesos a módulos"></div>
-        <div><div class="subproject-meta">ERP · IMPLEMENTACIÓN FUNCIONAL</div><h3>Implementaciones Odoo</h3><p>Configuración de módulos para proyectos en Perú, República Dominicana y Venezuela.</p><ul><li>Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul><button class="open" data-modal="adapta-erp">VER PROYECTO ↗</button></div>
+        <div><div class="subproject-meta">ERP · IMPLEMENTACIÓN FUNCIONAL</div><h3>Implementaciones Odoo</h3><p>Configuración de módulos para proyectos en Perú, República Dominicana y Venezuela.</p><ul><li>Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul></div>
       </article>
     </div>
   </div></dialog>
@@ -385,7 +496,55 @@
     }));
     projectMoreButton.addEventListener('click',()=>{projectsExpanded=!projectsExpanded;updateProjects()});
     updateProjects();
-    document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.modal).showModal()));
+    const fscEvidenceGrid=document.querySelector('#semillero .fsc-evidence-grid');
+    const fscEvidencePager=document.getElementById('fsc-evidence-pagination');
+    const fscEvidenceItems=[...fscEvidenceGrid.children];
+    const fscEvidencePageSize=6;
+    function showFscEvidencePage(requestedPage=1){
+      const totalPages=Math.ceil(fscEvidenceItems.length/fscEvidencePageSize);
+      const currentPage=Math.max(1,Math.min(requestedPage,totalPages));
+      const firstItem=(currentPage-1)*fscEvidencePageSize;
+      fscEvidenceItems.forEach((item,index)=>item.hidden=index<firstItem||index>=firstItem+fscEvidencePageSize);
+      fscEvidencePager.hidden=totalPages<=1;
+      if(totalPages<=1)return;
+      if(fscEvidencePager.children.length!==totalPages){
+        fscEvidencePager.replaceChildren();
+        for(let page=1;page<=totalPages;page++){
+          const button=document.createElement('button');
+          button.type='button';button.textContent=String(page);button.setAttribute('aria-label','Página '+page+' de evidencias');
+          button.addEventListener('click',()=>showFscEvidencePage(page));
+          fscEvidencePager.append(button);
+        }
+      }
+      [...fscEvidencePager.children].forEach((button,index)=>{if(index+1===currentPage)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+    }
+    showFscEvidencePage();
+    function animateFscMetrics(){
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('#semillero [data-count-to]').forEach(node=>{
+        const target=Number(node.dataset.countTo);
+        const prefix=node.dataset.countPrefix||'';
+        const suffix=node.dataset.countSuffix||'';
+        if(reducedMotion){node.textContent=prefix+target.toLocaleString('en-US')+suffix;return}
+        const duration=1100;
+        const start=performance.now();
+        node.textContent=prefix+'0'+suffix;
+        const tick=now=>{
+          const progress=Math.min((now-start)/duration,1);
+          const eased=1-Math.pow(1-progress,3);
+          node.textContent=prefix+Math.round(target*eased).toLocaleString('en-US')+suffix;
+          if(progress<1)requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+    document.querySelectorAll('[data-modal]').forEach(item=>{
+      const openModal=()=>{const dialog=document.getElementById(item.dataset.modal);dialog.showModal();if(dialog.id==='semillero')animateFscMetrics()};
+      item.addEventListener('click',openModal);
+      if(item.classList.contains('project')||item.classList.contains('subproject-card'))item.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal()}
+      });
+    });
     document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
     const credentialViewport=document.querySelector('.credential-viewport');
     const credentialSet=document.querySelector('.credential-set');
