@@ -103,6 +103,7 @@
     .credential-track{display:flex;width:max-content}
     .credential-set{display:flex;align-items:stretch;gap:12px;width:max-content;padding-right:12px}
     .credential{display:flex;align-items:center;gap:15px;flex:0 0 clamp(300px,32vw,360px);min-width:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .credential-link{display:flex;align-items:center;gap:15px;flex:1;min-width:0;color:inherit;text-decoration:none}.credential-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
     .credential img{width:88px;height:88px;flex:0 0 auto;object-fit:contain;background:transparent;border-radius:8px}
     .credential .eyebrow{font-size:9px}
     .credential h3{font:600 17px "Playfair Display";margin:4px 0}
@@ -220,6 +221,58 @@
     .fsc-management-view{color:#234d77;font:10px "DM Mono",monospace;text-decoration:none}
     .fsc-management-view:hover{text-decoration:underline;text-underline-offset:3px}
     .fsc-redaction-note{font-size:10px!important;color:#898b82!important;margin-top:2px!important}.reinvented-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:13px 0 20px}.reinvented-evidence-card{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}.reinvented-evidence-card>a{display:block}.reinvented-evidence-card img{display:block;width:100%;height:240px;object-fit:contain;background:#f5f6f6}.reinvented-evidence-card .r-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;background:#f5f6f6}.reinvented-evidence-card .r-pair img{height:155px;background:#fff}.reinvented-evidence-card figcaption{display:grid;gap:5px;padding:10px 12px;border-top:1px solid var(--line)}.reinvented-evidence-card figcaption strong{font:600 15px "Playfair Display",serif}.reinvented-evidence-card figcaption span{font-size:11px;line-height:1.45;color:var(--muted)}.reinvented-status-note{margin:4px 0 20px!important;padding:12px 14px;border-left:3px solid #5081a7;background:#f1f5f8;font-size:12px!important;line-height:1.5;color:#53545f!important}
+    #boticas{width:min(1120px,calc(100% - 28px));max-height:calc(100vh - 32px);overflow-y:auto}
+    .boticas-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:14px 0 0;overflow:hidden;border:1px solid #d6e2ee;border-radius:16px;background:linear-gradient(110deg,#f1f7fc,#f8fafb);box-shadow:0 8px 22px #142c4509}.boticas-metric{position:relative;padding:20px 24px;border:0;background:transparent}.boticas-metric+.boticas-metric{border-left:1px solid #d6e2ee}.boticas-metric strong{display:block;color:#003d9c;font:600 34px/1 "DM Sans",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.boticas-metric span{display:block;margin-top:8px;color:#496d93;font:9px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase}.boticas-metric small{display:block;margin-top:6px;color:var(--muted);font-size:10px;line-height:1.4}.boticas-metric-period{margin:7px 0 22px!important;font-size:10px!important;line-height:1.5!important;color:#798592!important}.boticas-section-title{margin-top:34px!important;padding-top:19px;border-top:1px solid #dce5ee}.boticas-evidence-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px;margin:15px 0 22px}.boticas-evidence-card{grid-column:span 6;min-width:0;margin:0;overflow:hidden;border:1px solid #e2e7ec;border-radius:15px;background:#fff;box-shadow:0 8px 24px #142c4510;transition:transform .2s ease,box-shadow .2s ease}.boticas-evidence-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #142c4518}.boticas-evidence-card>a{display:flex;height:270px;align-items:center;justify-content:center;padding:15px;background:radial-gradient(ellipse at 18% 16%,#fff 0,#f5f8fb 66%,#edf2f7 100%)}.boticas-evidence-card img{display:block;width:100%;height:100%;object-fit:contain}.boticas-evidence-card figcaption{display:grid;gap:5px;padding:14px 16px 16px;border-top:1px solid #edf0f3}.boticas-evidence-card figcaption strong{font:600 16px "Playfair Display",serif;color:#202832}.boticas-evidence-card figcaption span{font-size:11px;line-height:1.5;color:#697582}.boticas-linkedin-card,.boticas-tiktok-card,.boticas-rollup-card{grid-column:1/-1}.boticas-linkedin-card>a{height:auto;min-height:0;padding:18px;background:#f1f5f8}.boticas-linkedin-card>a img{width:min(100%,570px);height:auto;max-height:none;object-fit:contain;border-radius:9px}.boticas-tiktok-card>a{height:auto;min-height:220px}.boticas-tiktok-card>a img{height:auto;max-height:360px;object-fit:contain}.boticas-rollup-card{display:block;grid-column:1/-1}.boticas-rollup-views{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:0;background:#f3f6f9}.boticas-rollup-preview{display:grid;place-items:center;min-height:500px;padding:16px;background:linear-gradient(145deg,#edf3f9,#fafbfc)}.boticas-rollup-preview img{display:block;width:100%;height:470px;object-fit:contain}.boticas-rollup-art{display:block;width:100%;height:470px;object-fit:contain;padding:16px;background:#fff}.boticas-rollup-card figcaption{padding:15px 18px;border-top:1px solid #edf0f3}.boticas-rollup-card figcaption a{display:inline-block;margin-top:5px;color:#234d77;font:10px "DM Mono",monospace;text-decoration:underline;text-underline-offset:3px}.boticas-data-note{font-size:10px!important;line-height:1.5!important;color:#898b82!important;margin:-8px 0 20px!important}
+    #boticas .boticas-evidence-card>a{height:190px;padding:10px}
+    #boticas .boticas-evidence-card figcaption{padding:11px 13px 13px}
+    #boticas .boticas-evidence-card figcaption strong{font-size:15px}
+    #boticas .boticas-channels-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+    #boticas .boticas-linkedin-card{grid-column:1;grid-row:span 2}
+    #boticas .boticas-channels-grid>.boticas-evidence-card:nth-child(2){grid-column:2;grid-row:1}
+    #boticas .boticas-channels-grid>.boticas-evidence-card:nth-child(3){grid-column:3;grid-row:1}
+    #boticas .boticas-linkedin-card>a{height:100%;min-height:0;justify-content:flex-start;padding:12px}
+    #boticas .boticas-linkedin-card>a img{width:min(100%,250px);height:auto;max-height:100%;object-fit:contain}
+    #boticas .boticas-tiktok-card{grid-column:1/-1}
+    #boticas .boticas-tiktok-card>a{height:190px;min-height:0;padding:10px}
+    #boticas .boticas-tiktok-card>a img{width:100%;height:100%;max-height:none;object-fit:contain}
+    #boticas .boticas-rollup-card{grid-column:span 6;display:block}
+    #boticas .boticas-rollup-preview{min-height:0;height:190px;padding:8px}
+    #boticas .boticas-rollup-preview img{width:100%;height:100%;object-fit:contain}
+    #boticas .boticas-rollup-card figcaption a{display:none}
+    #boticas .boticas-evidence-grid{gap:12px;margin:12px 0 16px}
+    #boticas .boticas-evidence-card>a{height:180px;padding:6px}
+    #boticas .boticas-evidence-card figcaption{padding:9px 11px 11px}
+    #boticas .boticas-evidence-card figcaption strong{font-size:14px}
+    #boticas .boticas-channels-grid>.boticas-evidence-card:not(.boticas-linkedin-card){grid-column:span 1}
+    #boticas .boticas-channels-grid>.boticas-evidence-card:not(.boticas-linkedin-card) img{object-fit:cover}
+    #boticas .boticas-linkedin-title{padding:10px 12px 0;color:#202832;font:600 15px "Playfair Display",serif}
+    #boticas .boticas-linkedin-card>a{height:auto;align-self:start;padding:8px 12px;justify-content:flex-start}
+    #boticas .boticas-linkedin-card>a img{width:min(100%,190px);height:auto;max-height:none}
+    #boticas .boticas-tiktok-card>a{height:auto;min-height:0;padding:7px}
+    #boticas .boticas-tiktok-card>a img{width:100%;height:auto;max-height:none}
+    #boticas .boticas-rollup-preview{height:180px;min-height:0;padding:7px}
+    #boticas .boticas-content-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+    #boticas .boticas-content-grid>.boticas-evidence-card{grid-column:span 3}
+    #boticas .boticas-content-grid>.boticas-tiktok-card{grid-column:1/-1}
+    #boticas .boticas-metrics{margin-top:8px}
+    #boticas .boticas-metric{padding:12px 16px}
+    #boticas .boticas-metric strong{font-size:25px}
+    #boticas .boticas-metric span{margin-top:5px;font-size:8px}
+    #boticas .boticas-metric small{margin-top:4px;font-size:9px}
+    #boticas .boticas-metric-period{margin:4px 0 14px!important;font-size:9px!important}
+    #boticas .boticas-section-title{margin-top:18px!important;padding-top:11px}
+    #boticas .boticas-category-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin:10px 0 15px}
+    #boticas .boticas-category-grid>.boticas-evidence-card{grid-column:span 3}
+    #boticas .boticas-category-grid>.boticas-tiktok-card{grid-column:span 3}
+    #boticas .boticas-linkedin-grid>.boticas-evidence-card{grid-column:span 6;grid-row:auto}
+    #boticas .boticas-linkedin-card>a{height:auto;min-height:0}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a img{width:min(100%,210px);max-height:none}
+    #boticas .boticas-linkedin-grid>.boticas-evidence-card:not(.boticas-linkedin-card)>a{height:340px}
+    #boticas .boticas-linkedin-grid>.boticas-evidence-card:not(.boticas-linkedin-card) img{object-fit:contain}
+    @media(max-width:800px){#boticas .boticas-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#boticas .boticas-category-grid>.boticas-evidence-card,#boticas .boticas-category-grid>.boticas-tiktok-card{grid-column:span 3}#boticas .boticas-linkedin-grid>.boticas-evidence-card{grid-column:span 3}#boticas .boticas-linkedin-grid>.boticas-evidence-card:not(.boticas-linkedin-card)>a{height:240px}}
+    @media(max-width:620px){#boticas .boticas-category-grid{grid-template-columns:1fr}#boticas .boticas-category-grid>.boticas-evidence-card,#boticas .boticas-category-grid>.boticas-tiktok-card{grid-column:1}#boticas .boticas-linkedin-grid>.boticas-evidence-card{grid-column:1}#boticas .boticas-linkedin-grid>.boticas-evidence-card:not(.boticas-linkedin-card)>a{height:180px}}
+    @media(max-width:800px){#boticas .boticas-channels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#boticas .boticas-channels-grid>.boticas-evidence-card:nth-child(3){grid-column:2;grid-row:2}#boticas .boticas-content-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#boticas .boticas-content-grid>.boticas-evidence-card{grid-column:span 3}#boticas .boticas-content-grid>.boticas-tiktok-card{grid-column:1/-1}}
+    @media(max-width:620px){#boticas .boticas-channels-grid{grid-template-columns:1fr}#boticas .boticas-linkedin-card{grid-column:1;grid-row:auto}#boticas .boticas-channels-grid>.boticas-evidence-card:nth-child(2),#boticas .boticas-channels-grid>.boticas-evidence-card:nth-child(3){grid-column:1;grid-row:auto}#boticas .boticas-linkedin-card>a{height:auto;justify-content:flex-start}#boticas .boticas-linkedin-card>a img{width:min(100%,190px);max-height:none}#boticas .boticas-content-grid{grid-template-columns:1fr}#boticas .boticas-content-grid>.boticas-evidence-card{grid-column:1}#boticas .boticas-content-grid>.boticas-tiktok-card{grid-column:1}#boticas .boticas-rollup-card{grid-column:1}#boticas .boticas-rollup-preview{height:180px}}
     .fsc-post-link{color:#234d77;font:10px "DM Mono",monospace;text-decoration:none;white-space:nowrap}
     .fsc-post-link:hover{text-decoration:underline;text-underline-offset:3px}
     .fsc-plan-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;margin:14px 0 22px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}.fsc-plan-cover{display:grid;place-items:center;overflow:hidden;border-radius:7px;background:#fff}.fsc-plan-cover img{display:block;width:100%;aspect-ratio:1100/619;object-fit:contain;object-position:center}.fsc-plan-copy h3{margin:0 0 8px}.fsc-plan-copy p{margin:0 0 12px}.fsc-plan-link{display:inline-block;color:#234d77;font:11px "DM Mono",monospace;text-decoration:underline;text-underline-offset:3px}.fsc-plan-note{display:block;margin-top:9px;font-size:10px;line-height:1.45;color:#898b82}.fsc-profile-link{display:inline-grid;place-items:center;width:30px;height:30px;margin-top:3px;padding:0;border:0;background:transparent;color:#252923;text-decoration:none}
@@ -257,7 +310,8 @@
     .gallery-slot.has-image{padding:0;overflow:hidden;border-style:solid;background:#b59b9f}
     .gallery-slot.has-image img{display:block;width:100%;height:100%;object-fit:contain}
     .disclaimer{font:11px "DM Mono",monospace;color:#898b82;margin-top:20px}
-    @media(max-width:620px){.fsc-metrics,.fsc-evidence-grid,.fsc-plan-card,.fsc-semillin-grid,.fsc-folder-slots,.fsc-marathon-evidence,.fsc-keeperfest-grid{grid-template-columns:1fr}.fsc-metric{padding:16px}.fsc-metric strong{font-size:37px}.fsc-evidence-card img{height:220px}#semillero .fsc-evidence-grid>.fsc-evidence-card{height:330px}#semillero .fsc-evidence-grid>.fsc-evidence-card>img{flex-basis:220px}.fsc-workfolder-cover{height:220px}.fsc-semillin-grid .fsc-evidence-card img{height:280px}.fsc-marathon-evidence>.fsc-evidence-card{width:min(100%,300px);justify-self:center}.fsc-keeperfest-grid .fsc-evidence-card img{height:260px}.fsc-keeperfest-posts{gap:10px}.fsc-management-grid,.reinvented-evidence-grid{grid-template-columns:1fr}.fsc-management-item img{height:260px}.reinvented-evidence-card img{height:230px}.reinvented-evidence-card .r-pair img{height:135px}}
+    @media(max-width:800px){.boticas-evidence-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.boticas-evidence-card{grid-column:span 3}.boticas-linkedin-card,.boticas-anniversary-showcase{grid-column:1/-1}}
+    @media(max-width:620px){.fsc-metrics,.fsc-evidence-grid,.fsc-plan-card,.fsc-semillin-grid,.fsc-folder-slots,.fsc-marathon-evidence,.fsc-keeperfest-grid{grid-template-columns:1fr}.fsc-metric{padding:16px}.fsc-metric strong{font-size:37px}.fsc-evidence-card img{height:220px}#semillero .fsc-evidence-grid>.fsc-evidence-card{height:330px}#semillero .fsc-evidence-grid>.fsc-evidence-card>img{flex-basis:220px}.fsc-workfolder-cover{height:220px}.fsc-semillin-grid .fsc-evidence-card img{height:280px}.fsc-marathon-evidence>.fsc-evidence-card{width:min(100%,300px);justify-self:center}.fsc-keeperfest-grid .fsc-evidence-card img{height:260px}.fsc-keeperfest-posts{gap:10px}.fsc-management-grid,.reinvented-evidence-grid{grid-template-columns:1fr}.fsc-management-item img{height:260px}.reinvented-evidence-card img{height:230px}.reinvented-evidence-card .r-pair img{height:135px}.boticas-metrics{grid-template-columns:1fr}.boticas-metric{padding:17px 19px}.boticas-metric+.boticas-metric{border-top:1px solid #d6e2ee;border-left:0}.boticas-evidence-grid{grid-template-columns:1fr}.boticas-evidence-card,.boticas-linkedin-card,.boticas-tiktok-card,.boticas-rollup-card{grid-column:1}.boticas-evidence-card>a{height:280px}.boticas-linkedin-card>a{height:auto}.boticas-tiktok-card>a{height:auto;min-height:0}.boticas-rollup-views{grid-template-columns:1fr}.boticas-rollup-preview{min-height:320px}.boticas-rollup-preview img{height:300px}.boticas-rollup-art{height:300px}.boticas-rollup-card figcaption{padding:16px;border-left:0;border-top:1px solid #edf0f3}}
     @media(max-width:520px){.subproject-card{grid-template-columns:1fr}.subproject-preview{width:100%;height:150px;min-height:150px}.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){.shell{margin:28px auto}.intro{grid-template-columns:1fr;gap:12px}.intro-note{border-left:0;border-top:1px solid var(--line);padding:13px 0 0}.profile-note{gap:14px}.profile-portrait{width:92px;height:92px}.profile-copy{font-size:12px;line-height:1.55}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;margin-top:48px}.credentials{padding:20px 17px;margin:32px 0 44px}.credentials-head{align-items:flex-start;flex-direction:column}.credentials h2{font-size:27px}.credential{flex-basis:min(84vw,340px)}.credential img{width:76px;height:76px}.toolbar{align-items:flex-start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}.cover{height:165px;padding:18px}.brand-mark{width:82px;height:82px;right:16px}.cover strong{font-size:29px;max-width:calc(100% - 96px)}.cover .number{font-size:9px;max-width:calc(100% - 88px)}.cover.sem .brand-mark,.cover.cert .brand-mark{width:82px;height:82px;right:16px;padding:6px}.cover.sem .brand-mark img,.cover.cert .brand-mark img{width:106px}.cover.sem .number,.cover.cert .number{font-size:8px}.cover.boti .brand-mark{width:82px;height:82px;right:16px}.cover.boti .brand-mark img{width:78px}}
 
@@ -266,7 +320,101 @@
     .campaign-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}.campaign-folder{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}.campaign-folder-cover{position:relative;display:flex;min-height:190px;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:24px;background:linear-gradient(145deg,#f4f1e9,#e8e7e1);text-align:center}.campaign-folder:nth-child(2) .campaign-folder-cover{background:linear-gradient(145deg,#f3f0e8,#e9edf0)}.campaign-folder-cover strong{font:600 clamp(24px,4vw,34px) "Playfair Display",serif;color:#292b29}.campaign-folder-cover.with-logo{padding:0;background:#000!important}.campaign-folder-cover.with-logo.psntc-logo{background:#12141c!important}.campaign-folder-cover.with-logo img{display:block;width:190px;height:190px;max-width:100%;object-fit:contain}.campaign-folder-cover.wide-logo img{width:100%;height:100%;object-fit:contain}.campaign-folder-new{position:absolute;top:12px;right:12px;padding:6px 9px;border-radius:999px;background:#f7a81b;color:#20221f;font:500 9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.campaign-folder-platform{padding:12px 14px;color:var(--muted);font:10px "DM Mono",monospace;letter-spacing:.09em;text-align:center;text-transform:uppercase}
     @media(max-width:520px){.campaign-folder-grid{grid-template-columns:1fr}}
     .rotary-billboard-card{margin:14px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f4f5f6}.rotary-billboard{position:relative;width:min(100%,850px);margin:auto;aspect-ratio:1724/1644;overflow:hidden}.rotary-billboard>img{display:block;width:100%;height:100%;object-fit:cover}.rotary-billboard>video{position:absolute;left:30.5%;top:28.2%;width:29.7%;height:14.2%;object-fit:fill;background:#111}.rotary-billboard-card figcaption{display:grid;gap:5px;padding:11px 14px;background:#fff;border-top:1px solid var(--line)}.rotary-billboard-card figcaption strong,.rotary-evidence-card figcaption strong{font:600 15px "Playfair Display",serif}.rotary-billboard-card figcaption span,.rotary-evidence-card figcaption span{font-size:11px;line-height:1.45;color:var(--muted)}.rotary-billboard-card figcaption a,.rotary-spec-link a,.rotary-evidence-card figcaption a{font-size:10px;letter-spacing:.06em;color:#52799f}.rotary-spec-link{font-size:12px!important;margin:8px 0 20px!important}.rotary-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.rotary-evidence-card{display:flex;flex-direction:column;min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}.rotary-evidence-card>a{display:flex;flex:0 0 260px;align-items:center;justify-content:center;height:260px;padding:10px;overflow:hidden;background:#f5f4ef}.rotary-evidence-card img{display:block;flex:0 1 auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}.rotary-evidence-card figcaption{position:relative;z-index:1;display:grid;flex:0 0 auto;gap:5px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
-  </style>
+  
+    #boticas .boticas-linkedin-card{display:flex;flex-direction:column;align-items:center;text-align:center;grid-column:span 3;grid-row:span 2;justify-content:center}
+    #boticas .boticas-linkedin-title{width:100%;text-align:center;padding:14px 10px 8px}
+    #boticas .boticas-linkedin-card>a{width:100%;height:auto;min-height:0;display:flex;justify-content:center;align-items:center;padding:14px}
+    #boticas .boticas-linkedin-card>a img{display:block;width:min(100%,260px);height:auto;max-height:none;margin:0 auto}
+    #boticas .boticas-linkedin-card figcaption{width:100%;text-align:center}
+    @media(max-width:800px){#boticas .boticas-linkedin-card{grid-column:span 3;grid-row:auto}}
+    @media(max-width:620px){#boticas .boticas-linkedin-card{grid-column:1;grid-row:auto}}
+
+    #boticas .boticas-linkedin-card{display:flex;flex-direction:column;align-items:center;text-align:center;grid-column:span 3;grid-row:span 2;justify-content:center}
+    #boticas .boticas-linkedin-title{width:100%;text-align:center;padding:14px 10px 8px}
+    #boticas .boticas-linkedin-card>a{width:100%;height:auto;min-height:0;display:flex;justify-content:center;align-items:center;padding:14px}
+    #boticas .boticas-linkedin-card>a img{display:block;width:min(100%,260px);height:auto;max-height:none;margin:0 auto}
+    #boticas .boticas-linkedin-card figcaption{width:100%;text-align:center}
+    @media(max-width:800px){#boticas .boticas-linkedin-card{grid-column:span 3;grid-row:auto}}
+    @media(max-width:620px){#boticas .boticas-linkedin-card{grid-column:1;grid-row:auto}}
+
+    #boticas .boticas-merch-grid>.boticas-evidence-card{grid-column:span 4}
+    #boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:span 4}
+    #boticas .boticas-merch-grid .boticas-rollup-preview{height:270px;min-height:0}
+    #boticas .boticas-merch-grid .boticas-rollup-preview img{height:100%;max-height:100%;object-fit:contain}
+    #boticas .boticas-linkedin-post>a{height:430px}
+    #boticas .boticas-linkedin-post img{object-fit:contain}
+    @media(max-width:800px){#boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:span 3}}
+    @media(max-width:620px){#boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:1}#boticas .boticas-linkedin-post>a{height:360px}}
+
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card,#boticas .boticas-linkedin-grid>.boticas-linkedin-post{grid-column:span 3;grid-row:auto;display:block;text-align:left}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a{height:270px;min-height:0;padding:12px}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a img,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a img{width:100%;height:100%;max-height:100%;object-fit:contain}
+    #boticas .boticas-linkedin-card .boticas-linkedin-title{text-align:left;padding:14px 16px 0}
+    #boticas .boticas-web-card{grid-column:span 3}
+    #boticas .boticas-web-card>a{height:270px}
+    #boticas .boticas-web-card>a img{object-fit:contain}
+    #boticas .boticas-category-grid>.boticas-evidence-card figcaption{min-height:72px;align-content:start}
+    #boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:span 4}
+    #boticas .boticas-merch-grid>.boticas-evidence-card>a,#boticas .boticas-merch-grid>.boticas-rollup-card>a{height:270px;min-height:270px}
+    #boticas .boticas-merch-grid>.boticas-evidence-card img,#boticas .boticas-merch-grid>.boticas-rollup-card img{width:100%;height:100%;object-fit:contain}
+    #boticas .boticas-merch-grid>.boticas-evidence-card figcaption,#boticas .boticas-merch-grid>.boticas-rollup-card figcaption{min-height:78px;align-content:start}
+    @media(max-width:800px){#boticas .boticas-linkedin-grid>.boticas-linkedin-card,#boticas .boticas-linkedin-grid>.boticas-linkedin-post,#boticas .boticas-web-card{grid-column:span 3}}
+    @media(max-width:620px){#boticas .boticas-linkedin-grid>.boticas-linkedin-card,#boticas .boticas-linkedin-grid>.boticas-linkedin-post,#boticas .boticas-web-card{grid-column:1}#boticas .boticas-linkedin-grid>.boticas-linkedin-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a,#boticas .boticas-web-card>a{height:250px}}
+
+    #boticas .boticas-linkedin-card>a img{width:116%!important;max-width:none;height:100%;object-fit:contain}
+    @media(min-width:621px){#boticas .boticas-linkedin-grid>.boticas-linkedin-card>a{height:256px}#boticas .boticas-linkedin-grid>.boticas-linkedin-card>a img{width:112%!important}}
+    #boticas .boticas-linkedin-grid>.boticas-evidence-card figcaption{min-height:82px;align-content:start}
+    #boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:span 3}
+    #boticas .boticas-carousel-trigger{position:relative;display:flex;width:100%;height:270px;align-items:center;justify-content:center;overflow:hidden;padding:10px;border:0;background:#f2f5f9;cursor:pointer}
+    #boticas .boticas-carousel-trigger img{height:100%;width:auto;max-width:100%;object-fit:contain}
+    #boticas .boticas-carousel-trigger span{position:absolute;right:8px;bottom:8px;padding:7px 9px;border-radius:999px;background:#132d52e8;color:white;font:9px "DM Mono",monospace}
+    #boticas .boticas-carousel-card button:focus-visible{outline:3px solid #2c66ab;outline-offset:-3px}
+    #boticas .boticas-report-card figcaption>a{display:inline-block;margin-top:5px;color:#234d77;font:9px "DM Mono",monospace;text-decoration:underline;text-underline-offset:3px}
+    #boticas .boticas-carousel-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    #boticas-carousel-preview .boticas-carousel-pages figure{margin:0;text-align:center}
+    #boticas-carousel-preview .boticas-carousel-pages img{display:block;width:100%;height:min(66vh,720px);object-fit:contain;background:#f4f5f7;border-radius:10px}
+    #boticas-carousel-preview .boticas-carousel-pages figcaption{padding:8px;font-size:11px;color:#657080}
+    @media(max-width:800px){#boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:span 3}}
+    @media(max-width:620px){#boticas .boticas-merch-grid>.boticas-evidence-card,#boticas .boticas-merch-grid>.boticas-rollup-card{grid-column:1}#boticas .boticas-linkedin-card>a img{width:100%!important}#boticas-carousel-preview .boticas-carousel-pages{grid-template-columns:1fr}}
+
+    #boticas .boticas-web-grid>.boticas-evidence-card{display:flex;flex-direction:column}
+    #boticas .boticas-web-grid>.boticas-evidence-card>a{flex:0 0 270px}
+    #boticas .boticas-web-grid>.boticas-evidence-card figcaption{box-sizing:border-box;min-height:92px;flex:1;grid-template-rows:auto 1fr;align-content:start}
+    #boticas .boticas-web-grid>.boticas-evidence-card figcaption strong{line-height:1.25}
+    #boticas .boticas-web-grid>.boticas-evidence-card figcaption span{line-height:1.5}
+
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card figcaption,#boticas .boticas-linkedin-grid>.boticas-linkedin-post figcaption{box-sizing:border-box;min-height:94px;grid-template-rows:1.4em auto;align-content:start}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card figcaption strong,#boticas .boticas-linkedin-grid>.boticas-linkedin-post figcaption strong{min-height:1.4em;line-height:1.4}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card figcaption span,#boticas .boticas-linkedin-grid>.boticas-linkedin-post figcaption span{line-height:1.5}
+
+    #boticas .boticas-social-grid>.boticas-evidence-card>a{height:300px}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a{height:300px}
+    #boticas .boticas-linkedin-card>a img{width:116%!important;height:100%;max-width:none;object-fit:contain}
+    #boticas .boticas-social-grid>.boticas-evidence-card figcaption,#boticas .boticas-linkedin-grid>.boticas-evidence-card figcaption{min-height:94px}
+    @media(max-width:620px){#boticas .boticas-social-grid>.boticas-evidence-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a{height:270px}}
+
+    #boticas .boticas-social-grid>.boticas-carousel-card .boticas-carousel-trigger{height:300px}
+    #boticas .boticas-social-grid>.boticas-carousel-card figcaption{min-height:94px}
+    @media(max-width:620px){#boticas .boticas-social-grid>.boticas-carousel-card .boticas-carousel-trigger{height:270px}}
+
+    #boticas .boticas-linkedin-card>a img{height:250px!important;width:auto!important;max-width:100%;object-fit:contain}
+
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a,#boticas .boticas-linkedin-grid>.boticas-linkedin-post>a{padding:5px}
+    #boticas .boticas-linkedin-card>a img{height:288px!important;width:auto!important;max-width:100%;object-fit:contain}
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card figcaption,#boticas .boticas-linkedin-grid>.boticas-linkedin-post figcaption{min-height:68px;grid-template-rows:auto auto}
+
+    #boticas .boticas-linkedin-grid>.boticas-linkedin-card>a{height:345px!important;min-height:345px}
+    #boticas .boticas-linkedin-card>a img{height:325px!important;width:auto!important;max-width:100%;object-fit:contain}
+    @media(max-width:620px){#boticas .boticas-linkedin-grid>.boticas-linkedin-card>a{height:300px!important;min-height:300px}#boticas .boticas-linkedin-card>a img{height:280px!important}}
+
+
+    /* Video de muestra en TikTok: mismo tamaño de tarjeta que atención a la comunidad. */
+    #boticas .boticas-tiktok-grid>.boticas-tiktok-video-card{grid-column:span 3;display:flex;flex-direction:column}
+    #boticas .boticas-tiktok-video-card>video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#111}
+    #boticas .boticas-tiktok-video-card>figcaption{min-height:72px;align-content:start}
+    @media(max-width:800px){#boticas .boticas-tiktok-grid>.boticas-tiktok-video-card{grid-column:span 3}#boticas .boticas-tiktok-video-card>video{height:auto;aspect-ratio:9/16}}
+    @media(max-width:620px){#boticas .boticas-tiktok-grid>.boticas-tiktok-video-card{grid-column:1}#boticas .boticas-tiktok-video-card>video{height:auto;aspect-ratio:9/16}}
+</style>
 </head>
 <body>
   <div class="topbar"><span>DIEGO PAZ TEEVIN · PORTAFOLIO</span><span id="clock">LIMA, PERÚ</span></div>
@@ -323,8 +471,8 @@
         <div class="cover boti"><span class="tag">04 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Boticas Pierinella más Vida"><img src="assets/logos/boticas-pierinella.png" alt=""></span></div>
         <div class="project-body">
           <h2>Boticas Pierinella + Vida</h2>
-          <p>Reactivación y gestión de redes sociales de una cadena de siete boticas, priorizando los canales con mayor respuesta.</p>
-          <div class="metrics"><div class="metric"><b>25</b><small>PIEZAS DE CONTENIDO</small></div><div class="metric"><b>14.5k</b><small>CUENTAS ALCANZADAS</small></div></div>
+          <p>Gestión orgánica de redes sociales para una cadena de siete boticas, con planificación y creación directa de contenido.</p>
+          <div class="metrics"><div class="metric"><b>70+</b><small>PIEZAS · 4 REDES</small></div><div class="metric"><b>14.5k</b><small>ALCANCE ORGÁNICO · TIKTOK</small></div></div>
         </div>
       </article>
 
@@ -395,19 +543,19 @@
       <div class="credential-viewport" role="region" aria-roledescription="carrusel" aria-label="Insignias digitales" tabindex="0">
         <div class="credential-track">
           <div class="credential-set">
-            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt="Insignia de McKinsey.org Forward"><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+            <article class="credential"><a class="credential-link" href="https://www.credly.com/badges/58c2c8da-8f1a-4c42-bdd9-4a6d160ddeba/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar insignia McKinsey.org Forward en Credly"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></a></article>
             <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt="Insignia de Google Digital Marketing and E-commerce"><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
-            <article class="credential"><img src="assets/badges/odoo-v15.png" alt="Insignia de certificación Odoo v15"><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+            <article class="credential"><a class="credential-link" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
           </div>
-          <div class="credential-set" aria-hidden="true" inert>
-            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+          <div class="credential-set" aria-hidden="true">
+            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.credly.com/badges/58c2c8da-8f1a-4c42-bdd9-4a6d160ddeba/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar insignia McKinsey.org Forward en Credly"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></a></article>
             <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
-            <article class="credential"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
           </div>
-          <div class="credential-set" aria-hidden="true" inert>
-            <article class="credential"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></article>
+          <div class="credential-set" aria-hidden="true">
+            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.credly.com/badges/58c2c8da-8f1a-4c42-bdd9-4a6d160ddeba/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar insignia McKinsey.org Forward en Credly"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></a></article>
             <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
-            <article class="credential"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></article>
+            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
           </div>
         </div>
       </div>
@@ -464,10 +612,51 @@
       <a class="fsc-profile-link tiktok" href="https://www.tiktok.com/@boticaspierinella" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3h-3.3v11.4a2.7 2.7 0 1 1-2.3-2.67V8.4a6.05 6.05 0 1 0 5.6 6.03V9.1a8.6 8.6 0 0 0 5.1 1.67V7.4A5.2 5.2 0 0 1 15.2 3Z"/></svg></a>
       <a class="fsc-profile-link facebook" href="https://www.facebook.com/profile.php?id=61558870303284" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8V21h3.3Z"/></svg></a>
     </div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
-    <h3>Contexto y objetivo</h3><p>Reactivación y administración de redes sociales de una cadena de siete boticas en Arequipa, con foco en orientar consultas hacia las sucursales.</p>
-    <h3>Acciones</h3><ul><li>Auditoría de Instagram, Facebook, TikTok y LinkedIn.</li><li>Optimización de perfiles, enlaces y ubicación de sucursales.</li><li>Priorización de TikTok al detectar mayor respuesta del público y producción de 25 piezas de contenido (videos, carruseles e imágenes).</li></ul>
-    <h3>Resultados</h3><p>Las piezas alcanzaron 14.5 mil cuentas (+195% frente al periodo anterior) y generaron 25.8 mil visualizaciones.</p>
+    <h3>Contexto y objetivo</h3><p>Reactivación y gestión orgánica de la presencia digital de una cadena de siete boticas en Arequipa. El trabajo buscó fortalecer sus canales, acercar información útil a la comunidad y conectar la comunicación con la oferta y las sucursales.</p>
+    <h3>Gestión y contenidos</h3><ul><li>Auditoría y optimización de perfiles en Instagram, Facebook, TikTok y LinkedIn, además de la organización de Beacons y el sitio web.</li><li>Planificación y creación directa de más de 70 piezas entre Instagram, Facebook, TikTok y LinkedIn; además, historias para WhatsApp Business.</li><li>Coordinación con la supervisora de ventas para identificar productos OTC según inventario y con los químicos farmacéuticos para recopilar información de productos y sucursales.</li><li>Gestión de comunidad y respuesta a consultas con un tono cercano, amable y claro.</li><li>Planificación editorial, calendario anual, comunicación institucional, documentos de apoyo y piezas de temporada.</li></ul>
+    <h3>Resultados orgánicos de TikTok</h3><div class="boticas-metrics" aria-label="Resultados orgánicos de TikTok y piezas publicadas en el feed"><div class="boticas-metric"><strong data-boticas-count-to="36" aria-label="36 piezas en el feed de TikTok">36</strong><span>Piezas en el feed</span><small>No incluye historias</small></div><div class="boticas-metric"><strong data-boticas-count-to="14.5" data-boticas-count-decimals="1" data-boticas-count-suffix=" mil" aria-label="14.5 mil cuentas alcanzadas">14.5 mil</strong><span>Cuentas alcanzadas</span><small>+195% frente al periodo anterior</small></div><div class="boticas-metric"><strong data-boticas-count-to="25.8" data-boticas-count-decimals="1" data-boticas-count-suffix=" mil" aria-label="25.8 mil visualizaciones">25.8 mil</strong><span>Visualizaciones</span><small>Resultados orgánicos</small></div></div><p class="boticas-metric-period">Las 36 piezas corresponden al feed de TikTok y no incluyen historias. Las métricas orgánicas de alcance y visualizaciones corresponden al periodo de septiembre de 2025 a febrero de 2026.</p>
+    
+    <h3 class="boticas-section-title">Facebook &amp; Instagram</h3><div class="boticas-evidence-grid boticas-category-grid boticas-social-grid">
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/instagram-profile.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/instagram-profile.png" alt="Perfil de Instagram de Boticas Pierinella con biografía y enlaces"></a><figcaption><strong>Perfil de Instagram</strong><span>Bio, especialidad, ubicación y acceso al ecosistema digital de la marca.</span></figcaption></figure>
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/beacons-link-in-bio.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/beacons-link-in-bio.png" alt="Página Beacons que reúne redes sociales y acceso a información de sucursales"></a><figcaption><strong>Enlaces en la biografía</strong><span>Canales sociales y contacto con sucursales centralizados en Beacons.</span></figcaption></figure>
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/instagram-story-anon.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/instagram-story-anon.png" alt="Historia de Instagram de Boticas Pierinella sobre el producto OFS; rostro de la clienta pixelado"></a><figcaption><strong>Historia de Instagram · OFS</strong><span>Respuesta visual a una consulta de la comunidad. El rostro de la clienta está pixelado.</span></figcaption></figure>
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/facebook-locations-post.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/facebook-locations-post.png" alt="Publicación de Facebook con sucursales y mapa; teléfonos cubiertos"></a><figcaption><strong>Información local · Facebook</strong><span>Publicación para orientar a la comunidad hacia las siete sucursales. Teléfonos cubiertos.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-halloween-card"><a href="assets/projects/boticas/halloween-campaign-2025.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/halloween-campaign-2025.png" alt="Pieza de Halloween para Boticas Pierinella con el teléfono cubierto"></a><figcaption><strong>Efeméride · Halloween</strong><span>Ejemplo de efeméride publicado en Instagram; número de contacto cubierto.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-carousel-card"><button class="boticas-carousel-trigger" type="button" data-modal="boticas-carousel-preview" aria-haspopup="dialog" aria-label="Abrir carrusel educativo sobre el ACV"><img src="assets/projects/boticas/carrusel-acv-01.png" alt="Portada del carrusel educativo sobre el accidente cerebrovascular"><span>3 láminas · abrir carrusel ↗</span></button><figcaption><strong>Carrusel educativo · Día Mundial del ACV</strong><span>Contenido informativo en tres láminas para Instagram.</span></figcaption></figure>
+</div>
+
+<h3 class="boticas-section-title">TikTok</h3><div class="boticas-evidence-grid boticas-category-grid boticas-tiktok-grid">
+<figure class="boticas-evidence-card boticas-tiktok-card"><a href="assets/projects/boticas/tiktok-community-response-censored.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/tiktok-community-response-censored.png" alt="Comentario y respuesta de Boticas Pierinella en TikTok; solo se censuraron el nombre y la foto de perfil del usuario"></a><figcaption><strong>Atención a la comunidad · TikTok</strong><span>Se censuraron el nombre y la foto de perfil; el comentario y la respuesta de la marca se muestran completos.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-tiktok-video-card"><video src="assets/projects/boticas/tiktok-video-sample.mp4" controls playsinline preload="metadata" aria-label="Muestra de video creada para la cuenta de TikTok de Boticas Pierinella"></video><figcaption><strong>Video con IA generativa · TikTok</strong><span>Pieza audiovisual creada 100% con IA para el feed de la marca.</span></figcaption></figure>
+
+</div>
+<h3 class="boticas-section-title">LinkedIn</h3><div class="boticas-evidence-grid boticas-category-grid boticas-linkedin-grid">
+<figure class="boticas-evidence-card boticas-linkedin-card"><a href="assets/projects/boticas/linkedin-company-profile.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/linkedin-company-profile.png" alt="Vista unificada de la página de empresa de Boticas Pierinella en LinkedIn: perfil, información institucional y directorio de sucursales"></a><figcaption><strong>Perfil de empresa · LinkedIn</strong><span>Presentación institucional y directorio de sucursales en una sola vista.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-linkedin-post"><a href="assets/projects/boticas/linkedin-institutional-post.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/linkedin-institutional-post.png" alt="Publicación institucional completa de LinkedIn por los 12 años de la marca; rostros pixelados en las fotografías"></a><figcaption><strong>Publicación institucional · LinkedIn</strong><span>Copy y registro fotográfico del aniversario; los rostros están pixelados.</span></figcaption></figure>
+</div>
+<h3 class="boticas-section-title">Web</h3><div class="boticas-evidence-grid boticas-category-grid boticas-web-grid">
+<figure class="boticas-evidence-card boticas-web-card"><a href="assets/projects/boticas/website-two-parts.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/website-two-parts.png" alt="Sitio web de Boticas Pierinella y directorio de sucursales, en secuencia y con información sensible cubierta"></a><figcaption><strong>Sitio web</strong><span>Página institucional y directorio de sucursales en secuencia.</span></figcaption></figure>
+
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/google-maps-locations.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/google-maps-locations.png" alt="Mapa de Google con ubicaciones de Boticas Pierinella en Arequipa"></a><figcaption><strong>Google Maps</strong><span>Administración de la ficha con ubicaciones de las siete boticas; la captura muestra 1,087 vistas.</span></figcaption></figure>
+</div>
+<h3 class="boticas-section-title">Merchandising corporativo</h3><div class="boticas-evidence-grid boticas-category-grid boticas-merch-grid">
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/internal-contest-anon.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/internal-contest-anon.png" alt="Póster de resultados de concursos internos de Halloween y Día de la Canción Criolla; rostros censurados"></a><figcaption><strong>Concursos internos</strong><span>Póster de resultados para las dinámicas internas; rostros censurados para preservar el diseño.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-rollup-card"><a class="boticas-rollup-preview" href="assets/projects/boticas/rollup-mockup.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/rollup-mockup.png" alt="Roll-up de aniversario montado en la maqueta del soporte físico"></a><figcaption><strong>Roll-up · aniversario de marca</strong><span>Diseño aplicado al soporte físico para mostrar cómo se vería instalado.</span></figcaption></figure>
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/anniversary-campaign.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/anniversary-campaign.png" alt="Póster para la reunión por el 12.º aniversario, exhibido en las boticas; rostros censurados"></a><figcaption><strong>Póster · 12.º aniversario</strong><span>Pieza colocada en las boticas para la reunión; una muestra de tres variantes.</span></figcaption></figure>
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/annual-calendar-2026.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/annual-calendar-2026.png" alt="Calendario anual impreso de Boticas Pierinella; teléfonos y código QR cubiertos"></a><figcaption><strong>Calendario anual impreso · 2026</strong><span>Pieza impresa para organizar las fechas del año; teléfonos y código QR de contacto cubiertos.</span></figcaption></figure>
+</div>
+<h3 class="boticas-section-title">Documentación</h3><div class="boticas-evidence-grid boticas-category-grid">
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/editorial-calendar-nov-2025.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/editorial-calendar-nov-2025.png" alt="Calendario editorial de Boticas Pierinella para noviembre de 2025"></a><figcaption><strong>Calendario editorial · noviembre 2025</strong><span>Planificación de contenidos, canales, formatos, objetivos y estado de publicación.</span></figcaption></figure>
+<figure class="boticas-evidence-card boticas-report-card"><a href="assets/projects/boticas/monthly-report-cover.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/monthly-report-cover.png" alt="Portada del informe de gestión mensual de Boticas Pierinella"></a><figcaption><strong>Informe de gestión · septiembre 2025</strong><span>Extracto de seguimiento del primer mes; se excluyó la página con información operativa interna.</span><a href="assets/projects/boticas/monthly-report-sept-2025-extract.pdf" target="_blank" rel="noopener noreferrer">ABRIR EXTRACTO PDF ↗</a></figcaption></figure>
+
+
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/holiday-greeting-2025.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/holiday-greeting-2025.png" alt="Saludo institucional de fin de año de Boticas Pierinella"></a><figcaption><strong>Saludo institucional · WhatsApp</strong><span>Tarjeta de fin de año preparada para enviar a clientes por WhatsApp.</span></figcaption></figure>
+
+<figure class="boticas-evidence-card"><a href="assets/projects/boticas/privacy-policy.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/boticas/privacy-policy.png" alt="Muestra de la Política de Privacidad web de Boticas Pierinella"></a><figcaption><strong>Redacción web</strong><span>Muestra de la Política de Privacidad; el documento completo comprende varias páginas.</span></figcaption></figure>
+</div><p class="boticas-data-note">Se han censurado los rostros e información privada de la empresa para no infringir sus normas de privacidad. </p>
+    <h3 class="boticas-section-title">Aprendizaje</h3><p>Como Social Media Manager, gestionar las redes de una botica en provincia me enseñó que el contenido útil le gana al promocional. En TikTok, los videos que mejor respuesta obtuvieron fueron los que presentaban el producto en pantalla y desplegaban gradualmente información relevante (para qué sirve, cómo se usa y a quién le conviene). Ese formato superó las 24 mil reproducciones y generó más comentarios y mensajes directos.</p>
   </div></dialog>
+  <dialog id="boticas-carousel-preview" class="fsc-newsletter-dialog"><div class="modal-head"><div><div class="eyebrow">BOTICAS PIERINELLA · INSTAGRAM</div><h2>Carrusel educativo · Día Mundial del ACV</h2></div><button class="close" aria-label="Cerrar carrusel">×</button></div><div class="modal-content"><div class="boticas-carousel-pages"><figure><img src="assets/projects/boticas/carrusel-acv-01.png" alt="Lámina 1: Día Mundial del ACV, prevención y factores de riesgo"><figcaption>Lámina 1 · prevención</figcaption></figure><figure><img src="assets/projects/boticas/carrusel-acv-02.png" alt="Lámina 2: qué es un ACV y por qué requiere atención inmediata"><figcaption>Lámina 2 · contexto</figcaption></figure><figure><img src="assets/projects/boticas/carrusel-acv-03.png" alt="Lámina 3: señales de alerta para reconocer un ACV"><figcaption>Lámina 3 · señales de alerta</figcaption></figure></div></div></dialog>
   <dialog id="rotary"><div class="modal-head"><div><div class="eyebrow">CASO 03 · OOH Y DISEÑO</div><h2>Rotary Club Real Arequipa · 2025</h2></div><button class="close">×</button></div><div class="modal-content">
     <p>Trabajo para un club Rotary local de Arequipa, que incluyó una pieza para la campaña End Polio Now en pantalla LED y diseños institucionales solicitados por la presidencia del club.</p>
     <h3>Campaña OOH · End Polio Now</h3><p>Preparé un anuncio animado de cuatro imágenes para Latin American Outdoors (LAO), siguiendo las especificaciones de la pantalla LED: proporción 2:1 y duración de 8 segundos. La vista muestra una simulación del anuncio en una ubicación de Arequipa; es un mockup de presentación.</p>
@@ -577,6 +766,26 @@
         requestAnimationFrame(tick);
       });
     }
+    function animateBoticasMetrics(){
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('#boticas [data-boticas-count-to]').forEach(node=>{
+        const target=Number(node.dataset.boticasCountTo);
+        const decimals=Number(node.dataset.boticasCountDecimals||0);
+        const suffix=node.dataset.boticasCountSuffix||'';
+        const render=value=>(decimals?value.toFixed(decimals):Math.round(value))+suffix;
+        if(reducedMotion){node.textContent=render(target);return}
+        const duration=1050;
+        const start=performance.now();
+        node.textContent=render(0);
+        const tick=now=>{
+          const progress=Math.min((now-start)/duration,1);
+          const eased=1-Math.pow(1-progress,3);
+          node.textContent=render(target*eased);
+          if(progress<1)requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
     const rotaryDialog=document.getElementById('rotary');
     const rotaryVideo=rotaryDialog.querySelector('video');
     const rotaryPlayButton=rotaryDialog.querySelector('.rotary-play-button');
@@ -586,7 +795,7 @@
     rotaryVideo.addEventListener('pause',updateRotaryPlayButton);
     rotaryDialog.addEventListener('close',()=>{rotaryVideo.pause();rotaryVideo.currentTime=0;updateRotaryPlayButton()});
     document.querySelectorAll('[data-modal]').forEach(item=>{
-      const openModal=()=>{const dialog=document.getElementById(item.dataset.modal);dialog.showModal();if(dialog.id==='semillero')animateFscMetrics();if(dialog.id==='rotary'){rotaryVideo.currentTime=0;rotaryVideo.play().catch(()=>{});}};
+      const openModal=()=>{const dialog=document.getElementById(item.dataset.modal);dialog.showModal();if(dialog.id==='semillero')animateFscMetrics();if(dialog.id==='boticas')animateBoticasMetrics();if(dialog.id==='rotary'){rotaryVideo.currentTime=0;rotaryVideo.play().catch(()=>{});}};
       item.addEventListener('click',openModal);
       if(item.classList.contains('project')||item.classList.contains('subproject-card'))item.addEventListener('keydown',event=>{
         if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal()}
