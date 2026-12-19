@@ -30,11 +30,11 @@ Logos de formación
 - Las insignias de McKinsey.org Forward, Google Digital Marketing & E-commerce y Odoo v15 están en assets/badges.
 
 Contenido de Adapta-Pro
-- El detalle de la carpeta se divide en dos subproyectos: MiniMi · E-commerce e Implementaciones Odoo.
+- El detalle de la carpeta se divide en dos subproyectos: MiniMi (Petshop Manah) · E-commerce e Implementaciones Odoo.
 - Cada subproyecto funciona como entrada independiente con un botón «Ver proyecto» y una galería propia para varias imágenes.
-- La entrada de MiniMi utiliza el logo recibido en assets/logos/minimi.png.
+- La entrada de MiniMi utiliza el logo recibido en assets/logos/minimi.png. La galería incluye un extracto del catálogo con precios e identificadores cubiertos.
 - La entrada y la primera imagen de la galería de Implementaciones Odoo usan la captura recibida en assets/projects/adapta/odoo-modules.png.
-- La carga de MiniMi se describe como de hasta 3,000 productos, de acuerdo con el CV.
+- El catálogo corregido disponible contiene 85 nombres únicos. Este conteo corresponde al archivo, no al total de productos cargados.
 - Las galerías conservan marcadores temporales para las capturas adicionales que aún falten.
 
 Laboratorio de campañas
@@ -44,11 +44,12 @@ Logos e insignias
 Los logos recibidos están guardados en assets/logos y assets/studies. No se recrearon ni aproximaron marcas. Para añadir otra insignia, guarda su imagen en assets/badges y agrega su tarjeta en el primer grupo `.credential-set` del carrusel; copia la tarjeta en los dos grupos duplicados para conservar el loop continuo. El carrusel se pausa al pasar el cursor, al enfocarlo o con el botón; las flechas permiten recorrerlo manualmente.
 
 Antes de publicar
+- Implementaciones Odoo incluye dos extractos visuales de Corporación Z1 con identificadores y datos comerciales cubiertos. Las imágenes son reconstrucciones de las columnas seleccionadas de las plantillas. Los Excel originales no se publican.
 - Los botones de contacto ya enlazan al LinkedIn, correo y WhatsApp de Diego Paz Teevin.
 - El botón de correo abre el cliente de correo predeterminado mediante un enlace mailto.
 - El botón de WhatsApp abre una conversación con el número indicado mediante wa.me.
 - El botón CV descarga la versión ubicada en assets/cv/diego-paz-teevin-cv.pdf, actualizada desde CV/CV_DIEGO_PAZ_TEEVIN.pdf.
-- El caso de Mercado Libre se presenta como tienda propia, activa entre 2020 y 2023, con los datos de ventas reportados y el nivel Gold de 2022.
+- El caso de Mercado Libre se presenta como tienda propia, activa entre 2020 y 2023, con ventas y márgenes reportados, las medallas MercadoLíder y MercadoLíder Gold (diciembre de 2022), y el certificado Product Ads de Mercado Ads (febrero de 2021). El certificado acompaña la evaluación de rentabilidad; no se activó pauta cuando el margen no justificaba la inversión.
 - Añade imágenes o piezas propias para documentar el caso de Adapta-Pro cuando estén disponibles.
 - Añade evidencias de los nuevos casos PeruvianCare y PSNTC cuando estén disponibles.
 - Añade capturas o evidencias propias en cada caso.

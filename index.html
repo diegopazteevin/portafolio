@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      let saved=null;
+      try{saved=localStorage.getItem('portfolio-theme')}catch(e){}
+      const dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme=dark?'dark':'light';
+    })();
+  </script>
   <style>
     :root{--ink:#20221f;--muted:#73766f;--paper:#f4f1e9;--panel:#fffdf8;--line:#dedbd1;--accent:#d66b4f;--green:#667b65;--shadow:0 18px 50px #28251c18}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
@@ -73,7 +81,7 @@
     .metric b{display:block;font:600 19px "DM Sans";color:var(--ink)}
     .metric.platform b{font-size:15px}
     .fsc-impressions-value{display:flex;align-items:center;gap:8px}
-    .fsc-impressions-value .fsc-impressions-icon{width:21px;height:21px;flex:0 0 auto;fill:none;stroke:#182a40;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .fsc-impressions-value .fsc-impressions-icon{width:21px;height:21px;flex:0 0 auto;fill:#182a40;stroke:none;transform:translateY(5px)}
     .metric small{font:10px "DM Mono",monospace;color:var(--muted)}
     .open{margin-top:16px;border:0;background:transparent;padding:0;color:var(--accent);font:600 12px "DM Mono",monospace;cursor:pointer}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:70px 0 25px;padding:30px;background:#e9e6dc;border-radius:13px}
@@ -414,10 +422,170 @@
     #boticas .boticas-tiktok-video-card>figcaption{min-height:72px;align-content:start}
     @media(max-width:800px){#boticas .boticas-tiktok-grid>.boticas-tiktok-video-card{grid-column:span 3}#boticas .boticas-tiktok-video-card>video{height:auto;aspect-ratio:9/16}}
     @media(max-width:620px){#boticas .boticas-tiktok-grid>.boticas-tiktok-video-card{grid-column:1}#boticas .boticas-tiktok-video-card>video{height:auto;aspect-ratio:9/16}}
+
+    .market-leader-pair{display:flex;align-items:flex-start;gap:6px}
+    .market-leader-badge{display:flex;align-items:center;justify-content:center;width:auto;height:46px}
+    .market-leader-badge img{display:block;width:auto;height:46px;object-fit:contain;border-radius:6px;background:#fff}
+    .marketplace-medals-row{display:flex;align-items:center;gap:10px;margin:10px 0 22px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;width:max-content;max-width:100%}
+    .marketplace-medals-row img{display:block;width:auto;height:40px;object-fit:contain}
+    .modal-content .market-sales-note{margin:-8px 0 24px;padding:10px 12px;border-left:3px solid #d8c58c;background:#f8f6f0;color:var(--muted);font-size:11px;line-height:1.55}
+    .market-brand-viewport{overflow:hidden;margin:12px 0 7px;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .market-brand-track{display:flex;width:max-content;animation:market-brand-scroll 42s linear infinite}
+    .market-brand-set{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 0}
+    .market-brand-tile{display:flex;align-items:center;justify-content:center;width:80px;height:48px;flex:none;overflow:hidden;background:#fff;border:1px solid #eeeae1;border-radius:6px;padding:5px}
+    .market-brand-tile img{display:block;width:auto;height:auto;max-width:74%;max-height:74%;min-width:0;min-height:0;object-fit:contain}
+    .market-brand-tile img[src$="/psn.jpg"]{max-width:88%;max-height:88%}
+    .market-brand-featured img{max-width:92%;max-height:92%}
+    .market-brand-viewport:hover .market-brand-track,.market-brand-viewport:focus .market-brand-track{animation-play-state:paused}
+    .modal-content .market-brand-note{font-size:8px;line-height:1.5;font-style:italic;color:var(--muted);margin:0 0 22px}
+    .market-note-mark{font-size:8px;font-weight:600;color:var(--muted);margin-left:2px}
+    @keyframes market-brand-scroll{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.market-brand-track{animation:none}.market-brand-viewport{overflow-x:auto}.market-brand-set[aria-hidden=true]{display:none}}
+    .market-marketing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+    .market-marketing-card{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .market-marketing-card>a{display:block;box-sizing:border-box;height:180px;padding:10px;background:#f7f5ef;overflow:hidden}
+    .market-marketing-card img{display:block;width:100%;height:100%;object-fit:contain}
+    .market-marketing-card figcaption{display:grid;gap:5px;padding:12px 14px 14px}
+    .market-marketing-card figcaption strong{font:600 15px "Playfair Display",serif}
+    .market-marketing-card figcaption span{font-size:12px;line-height:1.55;color:var(--muted)}
+    .market-product-card{max-width:340px;margin:14px 0 24px}
+    @media(max-width:620px){.market-marketing-grid{grid-template-columns:1fr}}
+    .market-doc-grid{display:grid;gap:14px;margin:14px 0 24px}
+    .market-doc-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .market-doc-card>a{display:block;height:250px;padding:10px;background:#f7f5ef;box-sizing:border-box}
+    .market-doc-card img{display:block;width:100%;height:100%;object-fit:contain}
+    .market-doc-card figcaption{display:grid;gap:5px;padding:12px 14px 14px}
+    .market-doc-card figcaption strong{font:600 15px "Playfair Display",serif}
+    .market-doc-card figcaption span{font-size:12px;line-height:1.55;color:var(--muted)}
+    @media(max-width:620px){.market-doc-card>a{height:180px}}
+    .market-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+    .market-proof-card{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .market-proof-card>a{display:block;height:150px;padding:10px;background:#f7f5ef;box-sizing:border-box}
+    .market-proof-card img{display:block;width:100%;height:100%;object-fit:contain}
+    .market-proof-card figcaption{display:grid;gap:5px;padding:12px 14px 14px}
+    .market-proof-card figcaption strong{font:600 15px "Playfair Display",serif}
+    .market-proof-card figcaption span{font-size:12px;line-height:1.55;color:var(--muted)}
+    @media(max-width:620px){.market-proof-grid{grid-template-columns:1fr}}
+    .market-sales-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+    .market-sales-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .market-sales-card>a{display:grid;place-items:center;height:210px;padding:10px;background:#f7f5ef}
+    .market-sales-card img{display:block;width:100%;height:100%;object-fit:contain}
+    .market-sales-card figcaption{display:grid;gap:5px;padding:12px 14px 14px}
+    .market-sales-card figcaption>strong{font:600 15px "Playfair Display",serif}
+    .market-sales-card figcaption span strong{font:inherit;font-weight:700}
+    .market-sales-card figcaption span{font-size:12px;line-height:1.55;color:var(--muted)}
+    @media(max-width:620px){.market-sales-grid{grid-template-columns:1fr}.market-sales-card>a{height:190px}}
+    .marketplace-ads-certificate{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:12px;margin:10px 0 18px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:380px}
+    .marketplace-ads-certificate>a{display:block;height:110px;padding:5px;background:#f7f5fb;border-radius:6px;box-sizing:border-box}
+    .marketplace-ads-certificate img{display:block;width:100%;height:100%;object-fit:contain}
+    .marketplace-ads-certificate figcaption{display:grid;gap:5px}
+    .marketplace-ads-certificate figcaption strong{font:600 14px "Playfair Display",serif}
+    .marketplace-ads-certificate figcaption span{font-size:11px;color:var(--muted)}
+    .adapta-certificate{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:14px;margin:12px 0 20px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:470px}
+    .adapta-certificate>a{display:block;height:90px;padding:5px;background:#f4f0f5;border-radius:6px;box-sizing:border-box}
+    .adapta-certificate img{display:block;width:100%;height:100%;object-fit:contain}
+    .adapta-certificate figcaption{display:grid;gap:5px}
+    .adapta-certificate figcaption strong{font:600 15px "Playfair Display",serif}
+    .adapta-certificate figcaption span{font-size:11px;color:var(--muted)}
+    .manah-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+    .manah-category{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#f5f1f7;display:grid;gap:4px}
+    .manah-category strong{font:600 16px "Playfair Display",serif;color:#403450}
+    .manah-category span{font-size:12px;line-height:1.5;color:var(--muted)}
+    @media(max-width:620px){.manah-categories{grid-template-columns:1fr}}
+    .adapta-brands-viewport{overflow:hidden;margin:12px 0 22px;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .adapta-brands-track{display:flex;width:max-content;animation:adapta-brands-scroll 60s linear infinite}
+    .adapta-brands-group{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 0;width:max-content}
+    .adapta-brand-tile{display:flex;align-items:center;justify-content:center;width:144px;height:68px;padding:9px;background:#fff;border:1px solid #e5e0e8;border-radius:7px;flex:none;overflow:hidden;box-sizing:border-box}
+    .adapta-brand-tile img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}
+    .adapta-brands-viewport:hover .adapta-brands-track,.adapta-brands-viewport:focus .adapta-brands-track{animation-play-state:paused}
+    @keyframes adapta-brands-scroll{to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.adapta-brands-viewport{overflow-x:auto}.adapta-brands-track{animation:none}.adapta-brands-group[aria-hidden=true],.adapta-brand-tile[aria-hidden=true]{display:none}}
+    .adapta-use-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+    .adapta-use-case{border:1px solid var(--line);border-radius:9px;background:#f8f5f9;padding:14px;min-width:0}
+    .adapta-use-case .adapta-country{font:10px "DM Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#67547b}
+    .adapta-use-case h4{font:600 17px "Playfair Display",serif;margin:5px 0 7px;color:#332746}
+    .modal-content .adapta-use-case p{font-size:12px;line-height:1.55;margin:0;color:var(--muted)}
+    .adapta-odoo-preview{margin:12px 0 20px;max-width:460px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+    .adapta-odoo-preview>a{display:block;height:180px;padding:8px;background:#f4f0f5;box-sizing:border-box}
+    .adapta-odoo-preview img{display:block;width:100%;height:100%;object-fit:contain}
+    .adapta-odoo-preview figcaption{padding:10px 12px;font-size:12px;color:var(--muted)}
+    @media(max-width:620px){.adapta-use-cases{grid-template-columns:1fr}}
+    .adapta-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+    .adapta-doc-card{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;min-width:0}
+    .adapta-doc-card>a{display:block;height:150px;padding:8px;background:#f4f0f5}
+    .adapta-doc-card img{width:100%;height:100%;object-fit:contain;display:block}
+    .adapta-doc-card figcaption{padding:10px 12px;font-size:12px;color:var(--muted)}
+    @media(max-width:600px){.adapta-doc-grid{grid-template-columns:1fr}}
+    .modal-head .case-role{margin:6px 0 8px;color:var(--muted);font:600 12px/1.5 "DM Sans",sans-serif;letter-spacing:.01em}
+
+    /* Tema oscuro */
+    html[data-theme="dark"]{color-scheme:dark;--ink:#ecebe5;--muted:#b1b3ab;--paper:#171916;--panel:#222520;--line:#393d35;--accent:#ef967c;--green:#a4b99d;--shadow:0 18px 50px #0005}
+    html[data-theme="dark"] .topbar,html[data-theme="dark"] footer{background:#10120f;color:#d4d4cb}
+    .topbar-actions{display:flex;align-items:center;gap:14px}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #ffffff42;border-radius:999px;background:transparent;color:inherit;padding:5px 9px;font:10px "DM Mono",monospace;cursor:pointer;white-space:nowrap}
+    .theme-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .theme-toggle:focus-visible{outline:2px solid #ef967c;outline-offset:2px}
+    .theme-toggle .sun,html[data-theme="dark"] .theme-toggle .moon{display:none}
+    html[data-theme="dark"] .theme-toggle .sun{display:block}
+    html[data-theme="dark"] .lead,html[data-theme="dark"] .project p,html[data-theme="dark"] .about p,
+    html[data-theme="dark"] .modal-content p,html[data-theme="dark"] .modal-content li{color:#c5c7be}
+    html[data-theme="dark"] .about,html[data-theme="dark"] .credentials{background:#20231e}
+    html[data-theme="dark"] .filter.active,html[data-theme="dark"] .filter:hover,
+    html[data-theme="dark"] .project-more:hover,html[data-theme="dark"] .contact a,html[data-theme="dark"] .cv{color:#171916}
+    html[data-theme="dark"] .skills span{border-color:var(--line)}
+    html[data-theme="dark"] .cover.sem{background:#283748}
+    html[data-theme="dark"] .cover.cert{background:#342b45}
+    html[data-theme="dark"] .cover.boti{background:#203b4b}
+    html[data-theme="dark"] .cover.market{background:#413b21}
+    html[data-theme="dark"] .cover.rotary{background:#23364d}
+    html[data-theme="dark"] .cover.adapta{background:#203c39}
+    html[data-theme="dark"] .cover.reinvented{background:#283b49}
+    html[data-theme="dark"] .cover .tag,html[data-theme="dark"] .cover .number,
+    html[data-theme="dark"] .cover strong{color:#e3e7e9}
+    html[data-theme="dark"] .cover.adapta .number .odoo{color:#d9a8cf}
+    html[data-theme="dark"] .close,html[data-theme="dark"] .subproject-card,
+    html[data-theme="dark"] .fsc-metric,html[data-theme="dark"] .fsc-metric.paid,
+    html[data-theme="dark"] .fsc-folder-slot,html[data-theme="dark"] .fsc-evidence-card,
+    html[data-theme="dark"] .fsc-management-item,html[data-theme="dark"] .fsc-plan-card,
+    html[data-theme="dark"] .fsc-marathon-form-button,html[data-theme="dark"] .fsc-post-example,
+    html[data-theme="dark"] .reinvented-evidence-card,html[data-theme="dark"] .reinvented-status-note,
+    html[data-theme="dark"] .boticas-metrics,html[data-theme="dark"] .boticas-evidence-card,
+    html[data-theme="dark"] .boticas-rollup-views,html[data-theme="dark"] .boticas-rollup-preview,
+    html[data-theme="dark"] .rotary-billboard-card,html[data-theme="dark"] .rotary-billboard-card figcaption,
+    html[data-theme="dark"] .rotary-evidence-card,html[data-theme="dark"] .rotary-evidence-card figcaption,
+    html[data-theme="dark"] .market-marketing-card,html[data-theme="dark"] .market-doc-card,
+    html[data-theme="dark"] .market-proof-card,html[data-theme="dark"] .market-sales-card,
+    html[data-theme="dark"] .marketplace-ads-certificate,html[data-theme="dark"] .adapta-certificate,
+    html[data-theme="dark"] .manah-category,html[data-theme="dark"] .adapta-use-case,
+    html[data-theme="dark"] .adapta-doc-card,html[data-theme="dark"] .campaign-folder{
+      background:var(--panel);border-color:var(--line);color:var(--ink)}
+    html[data-theme="dark"] .fsc-metric strong,html[data-theme="dark"] .boticas-metric strong,
+    html[data-theme="dark"] .fsc-metric-label,html[data-theme="dark"] .fsc-metric.paid .fsc-metric-label,
+    html[data-theme="dark"] .fsc-metric-detail,html[data-theme="dark"] .boticas-metric span,
+    html[data-theme="dark"] .boticas-metric small,html[data-theme="dark"] .boticas-metric-period,
+    html[data-theme="dark"] .fsc-impressions-value .fsc-impressions-icon{color:#bdcfe1;fill:#bdcfe1}
+    html[data-theme="dark"] .modal-content figcaption,html[data-theme="dark"] .modal-content figcaption strong,
+    html[data-theme="dark"] .modal-content figcaption span,html[data-theme="dark"] .modal-content h3,
+    html[data-theme="dark"] .modal-content h4{color:var(--ink)}
+    html[data-theme="dark"] .modal-content a:not(:has(img)){color:#a6c9ee}
+    @media(max-width:480px){.topbar{padding:0 10px;font-size:9px}.topbar-actions{gap:6px}.theme-toggle{padding:4px 6px}.topbar-actions #clock{display:none}}
+    html[data-theme="dark"] .fsc-folder-slot strong,html[data-theme="dark"] .manah-category strong,
+    html[data-theme="dark"] .adapta-use-case h4,html[data-theme="dark"] #boticas .boticas-linkedin-title{color:var(--ink)}
+    html[data-theme="dark"] .fsc-folder-slot small,html[data-theme="dark"] .adapta-use-case .adapta-country,
+    html[data-theme="dark"] .fsc-results-note,html[data-theme="dark"] .fsc-redaction-note,
+    html[data-theme="dark"] .fsc-plan-note,html[data-theme="dark"] .boticas-data-note,
+    html[data-theme="dark"] .disclaimer{color:var(--muted)}
+    html[data-theme="dark"] .fsc-profile-link.tiktok{color:#ecebe5}
+    html[data-theme="dark"] .close{color:var(--ink)}
+    .theme-toggle{width:32px;height:30px;padding:0;gap:0}
+    .theme-toggle svg{width:17px;height:17px}
+    .study-logo.unmsm .unmsm-dark{display:none}
+    html[data-theme="dark"] .study-logo.unmsm .unmsm-light{display:none}
+    html[data-theme="dark"] .study-logo.unmsm .unmsm-dark{display:block}
 </style>
 </head>
 <body>
-  <div class="topbar"><span>DIEGO PAZ TEEVIN · PORTAFOLIO</span><span id="clock">LIMA, PERÚ</span></div>
+  <div class="topbar"><span>DIEGO PAZ TEEVIN · PORTAFOLIO</span><div class="topbar-actions"><span id="clock">LIMA, PERÚ</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 9 9 0 1 0 20.5 15.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></div></div>
   <main class="shell">
     <section class="intro">
       <div>
@@ -441,16 +609,8 @@
     </div>
 
     <section class="grid" aria-label="Proyectos">
-      <article class="project" data-category="marketing" data-modal="certificacion" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Laboratorio de campañas">
-        <div class="cover cert"><span class="tag">07 / PAID MEDIA Y ANALÍTICA</span><strong>Laboratorio de campañas.</strong><span class="number">PROYECTOS DE PAID MEDIA · 2026</span><span class="brand-mark" role="img" aria-label="Insignia de Google Digital Marketing and E-commerce"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""></span></div>
-        <div class="project-body">
-          <h2>Laboratorio de campañas</h2>
-          <p>Proyectos de paid media y analítica: planificación de campañas, medición y análisis de resultados.</p>
-          <div class="metrics"><div class="metric platform"><b>Google Ads</b><small>PUBLICIDAD</small></div><div class="metric platform"><b>GA4</b><small>ANALÍTICA</small></div><div class="metric platform"><b>Meta Ads</b><small>PUBLICIDAD SOCIAL</small></div><div class="metric platform"><b>TikTok Ads</b><small>PUBLICIDAD SOCIAL</small></div></div>
-        </div>
-      </article>
       <article class="project" data-category="social marketing communications events" data-modal="semillero" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Fundación Semillero de Campeones">
-        <div class="cover sem"><span class="tag">06 / MARKETING DIGITAL Y COMUNICACIONES</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO DE CAMPEONES · 2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Fundación Semillero de Campeones"><img src="assets/logos/fundacion-semillero.png" alt=""></span></div>
+        <div class="cover sem"><span class="tag">01 / MARKETING DIGITAL Y COMUNICACIONES</span><strong>Construir desde cero.</strong><span class="number">FUNDACIÓN SEMILLERO DE CAMPEONES · 2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Fundación Semillero de Campeones"><img src="assets/logos/fundacion-semillero.png" alt=""></span></div>
         <div class="project-body">
           <h2>Fundación Semillero de Campeones</h2>
           <p>Gestión de marketing digital y comunicaciones, impulsando su presencia en redes sociales y eventos sociodeportivos.</p>
@@ -458,52 +618,59 @@
         </div>
       </article>
 
-      <article class="project" data-category="social marketing communications" data-modal="reinvented" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir proyecto: ReinventED Rímac">
-        <div class="cover reinvented"><span class="tag">05 / MARKETING DIGITAL</span><strong>Una nueva imagen digital.</strong><span class="number">REINVENTED RÍMAC · 2026</span><span class="brand-mark"><img src="assets/logos/reinvented-rimac-isotipo.png" alt="Isotipo oficial de ReinventED Rímac"></span></div>
-        <div class="project-body">
-          <h2>ReinventED Rímac</h2>
-          <p>Estrategia digital y contenidos para el colegio deportivo del Club Sporting Cristal.</p>
-          <div class="metrics"><div class="metric"><b>Instagram + LinkedIn</b><small>CONTENIDO Y PLANIFICACIÓN</small></div></div>
-        </div>
-      </article>
-
       <article class="project" data-category="social marketing" data-modal="boticas" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Boticas Pierinella más Vida">
-        <div class="cover boti"><span class="tag">04 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Boticas Pierinella más Vida"><img src="assets/logos/boticas-pierinella.png" alt=""></span></div>
+        <div class="cover boti"><span class="tag">02 / SOCIAL MEDIA</span><strong>Contenido con foco.</strong><span class="number">BOTICAS PIERINELLA + VIDA · 2025—2026</span><span class="brand-mark" role="img" aria-label="Logo oficial de Boticas Pierinella más Vida"><img src="assets/logos/boticas-pierinella.png" alt=""></span></div>
         <div class="project-body">
           <h2>Boticas Pierinella + Vida</h2>
           <p>Gestión orgánica de redes sociales para una cadena de siete boticas, con planificación y creación directa de contenido.</p>
-          <div class="metrics"><div class="metric"><b>70+</b><small>PIEZAS · 4 REDES</small></div><div class="metric"><b>14.5k</b><small>ALCANCE ORGÁNICO · TIKTOK</small></div></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="communications" data-modal="rotary" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Rotary Club Real Arequipa">
-        <div class="cover rotary"><span class="tag">03 / OOH Y DISEÑO</span><strong>End Polio Now.</strong><span class="number">ROTARY CLUB REAL AREQUIPA • 2025</span><span class="brand-mark" role="img" aria-label="Logo del Rotary Club Real Arequipa"><img src="assets/logos/rotary-club-real-arequipa.png" alt=""></span></div>
-        <div class="project-body">
-          <h2>Rotary Club Real Arequipa</h2>
-          <p>Campaña OOH End Polio Now y piezas institucionales para el club local.</p>
-          <div class="metrics"><div class="metric"><b>OOH</b><small>CAMPAÑA SOBRE LA POLIO</small></div></div>
+          <div class="metrics"><div class="metric"><b>+70</b><small>PIEZAS CREADAS</small></div><div class="metric"><b>4</b><small>CANALES GESTIONADOS</small></div><div class="metric"><b>14.5k</b><small>ALCANCE ORGÁNICO · TIKTOK</small></div></div>
         </div>
       </article>
 
       <article class="project" data-category="ecommerce" data-modal="marketplace" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Tienda propia en Mercado Libre">
-        <div class="cover market"><span class="tag">02 / E-COMMERCE Y MARKETPLACE</span><strong>Optimizar el canal.</strong><span class="number">NEGOCIO PROPIO · MERCADO LIBRE · 2020—2023</span><span class="brand-mark" role="img" aria-label="Logo oficial de Mercado Libre"><img src="assets/logos/mercado-libre.png" alt=""></span></div>
+        <div class="cover market"><span class="tag">03 / E-COMMERCE Y MARKETPLACE</span><strong>Optimizar el canal.</strong><span class="number">NEGOCIO PROPIO · MERCADO LIBRE · 2020—2023</span><span class="brand-mark" role="img" aria-label="Logo oficial de Mercado Libre"><img src="assets/logos/mercado-libre.png" alt=""></span></div>
         <div class="project-body">
           <h2>Tienda propia en Mercado Libre</h2>
           <p>Gestión de un negocio propio dentro del marketplace: publicaciones, ventas y seguimiento de la rentabilidad del canal.</p>
-          <div class="metrics"><div class="metric"><b>+100</b><small>VENTAS MENSUALES</small></div><div class="metric"><b>13% a 18%</b><small>MARGEN BRUTO</small></div><div class="metric"><b>ML Gold</b><small>NIVEL ALCANZADO · 2022</small></div></div>
+          <div class="metrics"><div class="metric"><b>+1,000</b><small>VENTAS CONCRETADAS</small></div><div class="metric"><b>≈100%</b><small>CRECIMIENTO DE FACTURACIÓN</small></div><div class="metric market-leader-insight"><div class="market-leader-pair"><span class="market-leader-badge"><img src="assets/projects/mercado-libre/medalla-mercadolider.png" alt="Medalla MercadoLíder"></span><span class="market-leader-badge"><img src="assets/projects/mercado-libre/medalla-mercadolider-gold.png" alt="Medalla MercadoLíder Gold"></span></div></div></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="social marketing communications" data-modal="reinvented" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir proyecto: ReinventED Rímac">
+        <div class="cover reinvented"><span class="tag">04 / MARKETING DIGITAL</span><strong>Una nueva imagen digital.</strong><span class="number">REINVENTED RÍMAC · 2026</span><span class="brand-mark"><img src="assets/logos/reinvented-rimac-isotipo.png" alt="Isotipo oficial de ReinventED Rímac"></span></div>
+        <div class="project-body">
+          <h2>ReinventED Rímac</h2>
+          <p>Estrategia digital y contenidos para el colegio deportivo del Club Sporting Cristal.</p>
+          <div class="metrics"><div class="metric"><b>2</b><small>CANALES GESTIONADOS</small></div><div class="metric"><b>Plan editorial</b><small>CONTENIDO</small></div></div>
         </div>
       </article>
 
       <article class="project" data-category="ecommerce" data-modal="adapta" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Adapta-Pro">
-        <div class="cover adapta"><span class="tag">01 / ERP Y E-COMMERCE</span><strong>Conectar operación y venta.</strong><span class="number">ADAPTA-PRO · <span class="odoo">ODOO</span> · 2021—2022</span><span class="brand-mark" role="img" aria-label="Logo de Adapta-Pro"><img src="assets/logos/adapta-pro-transparent.png" alt=""></span></div>
+        <div class="cover adapta"><span class="tag">05 / ERP Y E-COMMERCE</span><strong>Conectar operación y venta.</strong><span class="number">ADAPTA-PRO · <span class="odoo">ODOO</span> · 2021—2022</span><span class="brand-mark" role="img" aria-label="Logo de Adapta-Pro"><img src="assets/logos/adapta-pro-transparent.png" alt=""></span></div>
         <div class="project-body">
           <h2>Adapta-Pro</h2>
           <p>Configuración de módulos y carga masiva para e-commerce, con soporte en proyectos ERP de Perú, República Dominicana y Venezuela.</p>
-          <div class="metrics"><div class="metric"><b>3,000 SKU</b><small>HASTA · MINIMI</small></div><div class="metric"><b>+5</b><small>PROYECTOS</small></div><div class="metric"><b>v15</b><small>CERTIFICACIÓN ODOO</small></div></div>
+          <div class="metrics"><div class="metric"><b>+1.800</b><small>REGISTROS PARA CARGA</small></div><div class="metric"><b>5</b><small>PROYECTOS ATENDIDOS</small></div><div class="metric"><b>v15</b><small>CERTIFICACIÓN ODOO</small></div></div>
         </div>
       </article>
 
+      <article class="project" data-category="communications" data-modal="rotary" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Rotary Club Real Arequipa">
+        <div class="cover rotary"><span class="tag">06 / OOH Y DISEÑO</span><strong>End Polio Now.</strong><span class="number">ROTARY CLUB REAL AREQUIPA • 2025</span><span class="brand-mark" role="img" aria-label="Logo del Rotary Club Real Arequipa"><img src="assets/logos/rotary-club-real-arequipa.png" alt=""></span></div>
+        <div class="project-body">
+          <h2>Rotary Club Real Arequipa</h2>
+          <p>Campaña OOH End Polio Now y piezas institucionales para el club local.</p>
+          <div class="metrics"><div class="metric"><b>OOH</b><small>CAMPAÑA SOBRE LA POLIO</small></div><div class="metric"><b>4</b><small>IMÁGENES EN ANUNCIO</small></div><div class="metric"><b>Diseño</b><small>INSTITUCIONAL</small></div></div>
+        </div>
+      </article>
 
+      <article class="project" data-category="marketing" data-modal="certificacion" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir caso: Laboratorio de campañas">
+        <div class="cover cert"><span class="tag">07 / PAID MEDIA Y ANALÍTICA</span><strong>Laboratorio de campañas.</strong><span class="number">PROYECTOS DE PAID MEDIA · 2026</span><span class="brand-mark" role="img" aria-label="Insignia de Google Digital Marketing and E-commerce"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""></span></div>
+        <div class="project-body">
+          <h2>Laboratorio de campañas</h2>
+          <p>Proyectos de paid media y analítica: planificación de campañas, medición y análisis de resultados.</p>
+          <div class="metrics"><div class="metric platform"><b>2</b><small>PROYECTOS</small></div><div class="metric platform"><b>Meta Ads</b><small>PUBLICIDAD SOCIAL</small></div><div class="metric platform"><b>GA4</b><small>ANALÍTICA</small></div></div>
+        </div>
+      </article>
     </section>
     <div class="project-more-wrap" hidden><button class="project-more" type="button" aria-expanded="false">MOSTRAR MÁS PROYECTOS ↓</button></div>
 
@@ -516,7 +683,7 @@
           <span class="study-logo upc" title="UPC"><img src="assets/studies/upc.png" alt="Logo de UPC"></span>
           <span class="study-logo google" title="Google"><img src="assets/studies/google.png" alt="Logo de Google"></span>
           <span class="study-logo" title="University of Colorado Boulder"><img src="assets/studies/cu-boulder.png" alt="Logo de University of Colorado Boulder"></span>
-          <span class="study-logo unmsm" title="Fundación San Marcos"><img src="assets/studies/fundacion-san-marcos.png" alt="Logo de Fundación San Marcos"></span>
+          <span class="study-logo unmsm" title="Fundación San Marcos"><img class="unmsm-light" src="assets/studies/fundacion-san-marcos.png" alt="Logo de Fundación San Marcos"><img class="unmsm-dark" src="assets/studies/fundacion-san-marcos-dark.png" alt="" aria-hidden="true"></span>
           <span class="study-logo hubspot" title="HubSpot Academy"><img src="assets/studies/hubspot-academy.png" alt="Logo de HubSpot Academy"></span>
           <span class="study-logo" title="Escuela de Posgrado UPC"><img src="assets/studies/epg-upc.png" alt="Logo de Escuela de Posgrado UPC"></span>
         </div>
@@ -572,7 +739,7 @@
   </main>
   <footer>© 2026 DIEGO PAZ TEEVIN · PORTAFOLIO PROFESIONAL</footer>
 
-  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 06 · MARKETING DIGITAL Y COMUNICACIONES</div><h2>Fundación Semillero de Campeones</h2><div class="case-social-links" aria-label="Perfiles oficiales de la Fundación">
+  <dialog id="semillero"><div class="modal-head"><div><div class="eyebrow">CASO 01 · MARKETING DIGITAL Y COMUNICACIONES</div><h2>Fundación Semillero de Campeones</h2><p class="case-role">Coordinador de Marketing y Comunicaciones · Abr. 2026 – Jun. 2026</p><div class="case-social-links" aria-label="Perfiles oficiales de la Fundación">
       <a class="fsc-profile-link linkedin" href="https://www.linkedin.com/company/fundaci%C3%B3n-semillero-de-campeones/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn oficial de la Fundación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.96V9.2h2.97v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.29 10.84h-2.96V14.1c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.76 1.2-1.76 2.43v4.72H9.53V9.2h2.84v1.3h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.55 1.97 3.55 4.53v5.24Z"/></svg></a>
       <a class="fsc-profile-link instagram" href="https://www.instagram.com/fundacionsemillerodecampeones/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial de la Fundación"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a>
     </div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content">
@@ -580,7 +747,7 @@
     <div class="fsc-metrics" aria-label="Resultados destacados de Fundación Semillero de Campeones">
       <div class="fsc-metric"><strong data-count-to="313" data-count-prefix="+" data-count-suffix="%" aria-label="Más 313 por ciento">+313%</strong><span class="fsc-metric-label">Seguidores en LinkedIn</span><span class="fsc-metric-detail">De 108 a 446 seguidores.</span></div>
       <div class="fsc-metric"><strong data-count-to="279" data-count-prefix="+" data-count-suffix="%" aria-label="Más 279 por ciento">+279%</strong><span class="fsc-metric-label">Seguidores en Instagram</span><span class="fsc-metric-detail">De 128 a 485 seguidores.</span></div>
-      <div class="fsc-metric paid"><div class="fsc-impressions-value"><strong data-count-to="88611" data-count-suffix="" aria-label="88,611 impresiones">88,611</strong><svg class="fsc-impressions-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></div><span class="fsc-metric-label">Impresiones en LinkedIn Ads</span><span class="fsc-metric-detail">238 clics · US$116.95 de gasto.</span></div>
+      <div class="fsc-metric paid"><div class="fsc-impressions-value"><strong data-count-to="88611" data-count-suffix="" aria-label="88,611 impresiones">88,611</strong><svg class="fsc-impressions-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="14" width="4.5" height="7" rx="1"/><rect x="9.75" y="3" width="4.5" height="18" rx="1"/><rect x="16.5" y="8" width="4.5" height="13" rx="1"/></svg></div><span class="fsc-metric-label">Impresiones en LinkedIn Ads</span><span class="fsc-metric-detail">238 clics · US$116.95 de gasto.</span></div>
     </div>
     <p class="fsc-results-note">La campaña de LinkedIn Ads tuvo como objetivo visualizaciones y no registró leads.</p>
     <h3>Trabajo realizado</h3><ul><li>Gestión de contenidos y canales de LinkedIn e Instagram, desde la producción audiovisual hasta la publicación.</li><li>Redacción y edición de cuatro newsletters.</li><li>Coordinación de comunicación y ejecución de eventos sociodeportivos como Keeper Fest · 5.ª edición, Mundialito de Softys, Congreso de Gestión Deportiva y Expo Feria San Marcos Responsable.</li><li>Gestión de un equipo de cinco personas en diseño gráfico, copywriting, edición de video y paid media, con seguimiento de métricas de comunidad.</li></ul>
@@ -606,8 +773,8 @@
   <dialog id="fsc-futsal-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · CAMPAÑA</div><h2>Capitanes del Futsal</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Grabé videos y tomé fotografías de las sesiones como insumo para las piezas del equipo de diseño. También diseñé y publiqué la convocatoria de 10 becas completas junto a YMCA Perú, preparé la campaña de captación con Google Forms y la propuesta de pauta en Instagram. El plan fue pausado por Dirección para reevaluar el sorteo de becas para aliados estratégicos.</p><h3>Evidencia de trabajo</h3><div class="fsc-management-grid fsc-futsal-evidence"><figure class="fsc-management-item content"><a href="assets/projects/fsc/futsal-content.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografía de la sesión de futsal"><img src="assets/projects/fsc/futsal-content.png" alt="Sesión de futsal fotografiada por Diego como material para contenido de la academia"></a><figcaption><strong>Producción de contenido</strong><span>Registro fotográfico de la sesión, utilizado como insumo para piezas del equipo de diseño.</span><a class="fsc-management-view" href="https://www.instagram.com/reel/DXNjZhmk9eA/?knvt=MzRlODBiNWFlZA==&amp;avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">VER REEL EN INSTAGRAM ↗</a></figcaption></figure><figure class="fsc-management-item"><a href="assets/projects/fsc/futsal-post.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir pieza de la convocatoria de becas"><img src="assets/projects/fsc/futsal-post.png" alt="Pieza de convocatoria de 10 becas completas para Capitanes del Futsal, diseñada y publicada por Diego"></a><figcaption><strong>Convocatoria de becas</strong><span>Diseño y publicación propios · alianza con YMCA Perú.</span></figcaption></figure><figure class="fsc-management-item"><a href="assets/projects/fsc/futsal-campaign.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir propuesta táctica de campaña"><img src="assets/projects/fsc/futsal-campaign.png" alt="Propuesta táctica para la campaña de Instagram de Capitanes del Futsal"></a><figcaption><strong>Propuesta táctica</strong><span>Segmentación, pauta y flujo de registro con Google Forms. Plan de ejecución parcial.</span></figcaption></figure></div></div></dialog>
   <dialog id="fsc-posts-preview" class="fsc-workfolder-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · REDES SOCIALES</div><h2>Posts institucionales</h2></div><button class="close" aria-label="Cerrar carpeta">×</button></div><div class="modal-content"><p>Además de coordinar el área, participé puntualmente en la creación de contenidos: diseño y copy para Instagram, y copy para LinkedIn.</p><div class="fsc-post-examples"><figure class="fsc-post-example"><img src="assets/projects/fsc/post-instagram.jpg" alt="Publicación de Instagram El Semanario de Campeones: diseño de portada y copy completo"><figcaption><span>Instagram · “El impacto se escribe en mayúsculas” · diseño y copy propios</span><a class="fsc-post-link" href="https://www.instagram.com/p/DY-mqduAQYR/?dmpr=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Ver publicación ↗</a></figcaption></figure><figure class="fsc-post-example linkedin"><img src="assets/projects/fsc/post-linkedin.jpg" alt="Publicación de LinkedIn sobre el proyecto de la Escuela Comunitaria Itinerante en Papayal, Tumbes, junto a ACCIONA"><figcaption><span>LinkedIn · ECI en Papayal · copy propio</span><a class="fsc-post-link" href="https://www.linkedin.com/posts/fundaci%C3%B3n-semillero-de-campeones_acciona-papayal-tumbes-activity-7466234574813949952-cCXH" target="_blank" rel="noopener noreferrer">Ver publicación ↗</a></figcaption></figure></div></div></dialog>
   <dialog id="fsc-newsletter-preview"><div class="modal-head"><div><div class="eyebrow">FUNDACIÓN SEMILLERO DE CAMPEONES · COMUNICACIONES</div><h2>Newsletter institucional</h2></div><button class="close" aria-label="Cerrar newsletter">×</button></div><div class="modal-content"><figure class="fsc-newsletter-full" aria-label="Correo completo presentado en cinco secciones consecutivas"><img src="assets/projects/fsc/newsletter-01.jpg" alt="Apertura del newsletter de la Fundación y nota sobre alumnos de ReinventED Rímac"><img src="assets/projects/fsc/newsletter-02.jpg" alt="Nota sobre los 15 años de cooperación con France Volontaires"><img src="assets/projects/fsc/newsletter-03.jpg" alt="Nota sobre la alianza entre YMCA Perú y la Fundación para Capitanes del Futsal"><img src="assets/projects/fsc/newsletter-04.jpg" alt="Nota sobre educación financiera para estudiantes de ReinventED Rímac"><img src="assets/projects/fsc/newsletter-05.jpg" alt="Nota sobre la formación de alumnos como entrenadores de fútbol profesional y cierre del newsletter"><figcaption>Edición completa · cinco secciones en un solo correo.</figcaption></figure></div></dialog>
-  <dialog id="reinvented"><div class="modal-head"><div><div class="eyebrow">CASO 05 · COMUNICACIÓN DIGITAL</div><h2>ReinventED Rímac</h2><div class="case-social-links" aria-label="Perfil de ReinventED Rímac"><a class="fsc-profile-link instagram" href="https://www.instagram.com/reinventedrimac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ReinventED Rímac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a></div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content"><p>Durante mi gestión en la Fundación, coordiné la estrategia de comunicación digital de ReinventED Rímac, el colegio deportivo del Club Sporting Cristal, integrado a la red ReinventED Schools.</p><h3>Trabajo realizado</h3><ul><li>Optimización del perfil de Instagram: propuesta de valor, información institucional, ubicación y acceso a los canales del colegio.</li><li>Integración de Linktree para reunir los canales y recursos digitales en un solo punto.</li><li>Organización de highlights y publicaciones fijadas para dar estructura visual al perfil.</li><li>Conversión del calendario institucional en una planificación editorial con fechas, canales, formatos y lineamientos de ejecución.</li><li>Desarrollo y publicación de contenidos para Instagram y LinkedIn, alineados con los pilares de comunicación.</li></ul><p class="reinvented-status-note"><strong>Estado:</strong> la optimización del perfil y la planificación editorial se implementaron. La continuidad del plan quedó limitada por la priorización posterior del proyecto dentro de la Fundación.</p><h3>Evidencia del proyecto</h3><div class="reinvented-evidence-grid"><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/profile-before.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/profile-before.jpg" alt="Perfil de Instagram antes de la optimización"></a><a href="assets/projects/reinvented-rimac/profile-after.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/profile-after.jpg" alt="Perfil de Instagram después de la optimización"></a></div><figcaption><strong>Optimización del perfil</strong><span>Comparación de la presentación institucional antes y después.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/linktree.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/linktree.jpg" alt="Página de Linktree integrada al perfil de ReinventED Rímac"></a><figcaption><strong>Ecosistema digital</strong><span>Linktree centralizó los principales canales y recursos del colegio.</span></figcaption></figure><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/highlights.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/highlights.jpg" alt="Portadas personalizadas para highlights de Instagram"></a><a href="assets/projects/reinvented-rimac/feed-banner.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/feed-banner.jpg" alt="Banner visual formado por publicaciones fijadas en el feed"></a></div><figcaption><strong>Highlights y feed banner</strong><span>Categorías de historias destacadas y publicaciones fijadas con una línea visual unificada.</span></figcaption></figure><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/editorial-plan.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/editorial-plan.jpg" alt="Extracto de la planificación editorial para Instagram y LinkedIn"></a><a href="assets/projects/reinvented-rimac/editorial-calendar.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/editorial-calendar.jpg" alt="Calendario editorial de mayo de 2026"></a></div><figcaption><strong>Planificación editorial</strong><span>Hitos del calendario institucional convertidos en contenidos accionables.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/instagram-content.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/instagram-content.jpg" alt="Publicación de Instagram de ReinventED Rímac sobre la experiencia de un estudiante"></a><figcaption><strong>Contenido · Instagram</strong><span>Publicación de comunicación institucional para el canal del colegio.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/linkedin-content.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/linkedin-content.jpg" alt="Publicación de LinkedIn sobre una experiencia de aprendizaje en ReinventED Rímac"></a><figcaption><strong>Contenido · LinkedIn</strong><span>Publicación sobre una experiencia educativa de la comunidad escolar.</span></figcaption></figure></div></div></dialog>
-  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 04 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2><div class="case-social-links" aria-label="Perfiles de Boticas Pierinella">
+  <dialog id="reinvented"><div class="modal-head"><div><div class="eyebrow">CASO 04 · COMUNICACIÓN DIGITAL</div><h2>ReinventED Rímac</h2><p class="case-role">Responsable de Comunicaciones · Proyecto vinculado a la Fundación Semillero de Campeones · 2026</p><div class="case-social-links" aria-label="Perfil de ReinventED Rímac"><a class="fsc-profile-link instagram" href="https://www.instagram.com/reinventedrimac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de ReinventED Rímac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a></div></div><button class="close" aria-label="Cerrar">×</button></div><div class="modal-content"><p>Durante mi gestión en la Fundación, coordiné la estrategia de comunicación digital de ReinventED Rímac, el colegio deportivo del Club Sporting Cristal, integrado a la red ReinventED Schools.</p><h3>Trabajo realizado</h3><ul><li>Optimización del perfil de Instagram: propuesta de valor, información institucional, ubicación y acceso a los canales del colegio.</li><li>Integración de Linktree para reunir los canales y recursos digitales en un solo punto.</li><li>Organización de highlights y publicaciones fijadas para dar estructura visual al perfil.</li><li>Conversión del calendario institucional en una planificación editorial con fechas, canales, formatos y lineamientos de ejecución.</li><li>Desarrollo y publicación de contenidos para Instagram y LinkedIn, alineados con los pilares de comunicación.</li></ul><p class="reinvented-status-note"><strong>Estado:</strong> la optimización del perfil y la planificación editorial se implementaron. La continuidad del plan quedó limitada por la priorización posterior del proyecto dentro de la Fundación.</p><h3>Evidencia del proyecto</h3><div class="reinvented-evidence-grid"><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/profile-before.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/profile-before.jpg" alt="Perfil de Instagram antes de la optimización"></a><a href="assets/projects/reinvented-rimac/profile-after.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/profile-after.jpg" alt="Perfil de Instagram después de la optimización"></a></div><figcaption><strong>Optimización del perfil</strong><span>Comparación de la presentación institucional antes y después.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/linktree.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/linktree.jpg" alt="Página de Linktree integrada al perfil de ReinventED Rímac"></a><figcaption><strong>Ecosistema digital</strong><span>Linktree centralizó los principales canales y recursos del colegio.</span></figcaption></figure><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/highlights.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/highlights.jpg" alt="Portadas personalizadas para highlights de Instagram"></a><a href="assets/projects/reinvented-rimac/feed-banner.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/feed-banner.jpg" alt="Banner visual formado por publicaciones fijadas en el feed"></a></div><figcaption><strong>Highlights y feed banner</strong><span>Categorías de historias destacadas y publicaciones fijadas con una línea visual unificada.</span></figcaption></figure><figure class="reinvented-evidence-card"><div class="r-pair"><a href="assets/projects/reinvented-rimac/editorial-plan.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/editorial-plan.jpg" alt="Extracto de la planificación editorial para Instagram y LinkedIn"></a><a href="assets/projects/reinvented-rimac/editorial-calendar.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/editorial-calendar.jpg" alt="Calendario editorial de mayo de 2026"></a></div><figcaption><strong>Planificación editorial</strong><span>Hitos del calendario institucional convertidos en contenidos accionables.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/instagram-content.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/instagram-content.jpg" alt="Publicación de Instagram de ReinventED Rímac sobre la experiencia de un estudiante"></a><figcaption><strong>Contenido · Instagram</strong><span>Publicación de comunicación institucional para el canal del colegio.</span></figcaption></figure><figure class="reinvented-evidence-card"><a href="assets/projects/reinvented-rimac/linkedin-content.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/reinvented-rimac/linkedin-content.jpg" alt="Publicación de LinkedIn sobre una experiencia de aprendizaje en ReinventED Rímac"></a><figcaption><strong>Contenido · LinkedIn</strong><span>Publicación sobre una experiencia educativa de la comunidad escolar.</span></figcaption></figure></div></div></dialog>
+  <dialog id="boticas"><div class="modal-head"><div><div class="eyebrow">CASO 02 · SOCIAL MEDIA</div><h2>Boticas Pierinella + Vida</h2><p class="case-role">Social Media Manager · Sep. 2025 – Feb. 2026</p><div class="case-social-links" aria-label="Perfiles de Boticas Pierinella">
       <a class="fsc-profile-link instagram" href="https://www.instagram.com/boticas_pierinella/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="outline-icon" x="3" y="3" width="18" height="18" rx="5"/><circle class="outline-icon" cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.4" r="1.2"/></svg></a>
       <a class="fsc-profile-link tiktok" href="https://www.tiktok.com/@boticaspierinella" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3h-3.3v11.4a2.7 2.7 0 1 1-2.3-2.67V8.4a6.05 6.05 0 1 0 5.6 6.03V9.1a8.6 8.6 0 0 0 5.1 1.67V7.4A5.2 5.2 0 0 1 15.2 3Z"/></svg></a>
       <a class="fsc-profile-link facebook" href="https://www.facebook.com/profile.php?id=61558870303284" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Boticas Pierinella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8V21h3.3Z"/></svg></a>
@@ -657,48 +824,108 @@
     <h3 class="boticas-section-title">Aprendizaje</h3><p>Como Social Media Manager, gestionar las redes de una botica en provincia me enseñó que el contenido útil le gana al promocional. En TikTok, los videos que mejor respuesta obtuvieron fueron los que presentaban el producto en pantalla y desplegaban gradualmente información relevante (para qué sirve, cómo se usa y a quién le conviene). Ese formato superó las 24 mil reproducciones y generó más comentarios y mensajes directos.</p>
   </div></dialog>
   <dialog id="boticas-carousel-preview" class="fsc-newsletter-dialog"><div class="modal-head"><div><div class="eyebrow">BOTICAS PIERINELLA · INSTAGRAM</div><h2>Carrusel educativo · Día Mundial del ACV</h2></div><button class="close" aria-label="Cerrar carrusel">×</button></div><div class="modal-content"><div class="boticas-carousel-pages"><figure><img src="assets/projects/boticas/carrusel-acv-01.png" alt="Lámina 1: Día Mundial del ACV, prevención y factores de riesgo"><figcaption>Lámina 1 · prevención</figcaption></figure><figure><img src="assets/projects/boticas/carrusel-acv-02.png" alt="Lámina 2: qué es un ACV y por qué requiere atención inmediata"><figcaption>Lámina 2 · contexto</figcaption></figure><figure><img src="assets/projects/boticas/carrusel-acv-03.png" alt="Lámina 3: señales de alerta para reconocer un ACV"><figcaption>Lámina 3 · señales de alerta</figcaption></figure></div></div></dialog>
-  <dialog id="rotary"><div class="modal-head"><div><div class="eyebrow">CASO 03 · OOH Y DISEÑO</div><h2>Rotary Club Real Arequipa · 2025</h2></div><button class="close">×</button></div><div class="modal-content">
+  <dialog id="rotary"><div class="modal-head"><div><div class="eyebrow">CASO 06 · OOH Y DISEÑO</div><h2>Rotary Club Real Arequipa · 2025</h2><p class="case-role">Colaborador de la presidencia del club · 2025</p></div><button class="close">×</button></div><div class="modal-content">
     <p>Trabajo para un club Rotary local de Arequipa, que incluyó una pieza para la campaña End Polio Now en pantalla LED y diseños institucionales solicitados por la presidencia del club.</p>
     <h3>Campaña OOH · End Polio Now</h3><p>Preparé un anuncio animado de cuatro imágenes para Latin American Outdoors (LAO), siguiendo las especificaciones de la pantalla LED: proporción 2:1 y duración de 8 segundos. La vista muestra una simulación del anuncio en una ubicación de Arequipa; es un mockup de presentación.</p>
     <figure class="rotary-billboard-card"><div class="rotary-billboard"><img src="assets/projects/rotary/maquetado-pantalla-led-arequipa.png" alt="Maquetado de una pantalla LED en una avenida de Arequipa"><video src="assets/projects/rotary/campana-polio-led.mp4" preload="auto" muted loop playsinline aria-label="Anuncio animado de la campaña End Polio Now reproducido dentro de la pantalla LED"></video></div><figcaption><strong>Simulación en pantalla LED · Arequipa</strong><span>Anuncio en video de cuatro imágenes. La ubicación se presenta como mockup.</span><button type="button" class="rotary-play-button">Reproducir anuncio</button><a href="assets/projects/rotary/campana-polio-led.mp4" target="_blank" rel="noopener noreferrer">ABRIR VIDEO ORIGINAL ↗</a></figcaption></figure>
     <p class="rotary-spec-link"><a href="assets/projects/rotary/lao-especificaciones-led.pdf" target="_blank" rel="noopener noreferrer">Ver especificaciones técnicas de LAO (PDF) ↗</a></p>
     <h3>Diseño institucional</h3><div class="rotary-evidence-grid"><figure class="rotary-evidence-card"><a href="assets/projects/rotary/tarjeta-navidena-rotary.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/rotary/tarjeta-navidena-rotary.png" alt="Tarjeta navideña editable del Rotary Club Real Arequipa"></a><figcaption><strong>Tarjeta navideña</strong><span>Saludo institucional editable preparado para el club.</span></figcaption></figure></div>
   </div></dialog>
-  <dialog id="marketplace"><div class="modal-head"><div><div class="eyebrow">CASO 02 · E-COMMERCE Y MARKETPLACE</div><h2>Tienda propia en Mercado Libre</h2></div><button class="close">×</button></div><div class="modal-content">
-    <h3>Negocio propio · 2020—2023</h3><p>Gestión de una tienda propia dentro de Mercado Libre, con publicaciones y comercialización de gift cards y membresías.</p>
-    <h3>Resultados y decisiones</h3><ul><li>Se alcanzó un máximo de 113 pedidos mensuales y un margen bruto de entre 13% y 18%.</li><li>Las ventas pasaron de S/3,988 a S/7,975 en el periodo comparado, un aumento aproximado del 100%.</li><li>Alcance del nivel MercadoLíder Gold en diciembre de 2022.</li><li>Se priorizó la rentabilidad del canal y se evitó invertir en Mercado Ads cuando el margen disponible no lo justificaba.</li></ul>
+  <dialog id="marketplace"><div class="modal-head"><div><div class="eyebrow">CASO 03 · E-COMMERCE Y MARKETPLACE</div><h2>Tienda propia en Mercado Libre</h2><p class="case-role">Gestor de E-commerce y Marketing · Negocio propio · 2020–2023</p></div><button class="close">×</button></div><div class="modal-content">
+    <h3>Negocio propio · 2020—2023</h3><p>Gestioné una tienda propia de códigos digitales y membresías en Mercado Libre. Administré las publicaciones, seguí las ventas y compré los códigos a distribuidores según la demanda.</p>
+    <h3>Resultados y decisiones</h3><ul><li>Se alcanzó un máximo de 113 pedidos mensuales.</li><li>Las ventas de diciembre pasaron de S/3,988 en 2020 a S/7,975 en 2021, un aumento aproximado del 100%.</li><li>Alcancé el nivel MercadoLíder en 2020 y MercadoLíder Gold en diciembre de 2022.</li></ul><div class="marketplace-medals-row" aria-label="Medallas MercadoLíder y MercadoLíder Gold"><img src="assets/projects/mercado-libre/medalla-mercadolider.png" alt="Medalla MercadoLíder"><img src="assets/projects/mercado-libre/medalla-mercadolider-gold.png" alt="Medalla MercadoLíder Gold"></div>
+    <h3>Reputación del vendedor</h3><div class="market-proof-grid">
+      <figure class="market-proof-card"><a href="assets/projects/mercado-libre/reputacion.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/reputacion.png" alt="Barra de reputación con más de mil ventas concretadas, buena atención y entregas a tiempo"></a><figcaption><strong>Reputación en verde oscuro</strong><span>La ficha mostraba +1,000 ventas concretadas, buena atención y entregas a tiempo.</span></figcaption></figure>
+      <figure class="market-proof-card"><a href="assets/projects/mercado-libre/confirmacion-gold.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/confirmacion-gold.png" alt="Mensaje de Mercado Libre que confirma el nivel MercadoLíder Gold"></a><figcaption><strong>Confirmación MercadoLíder Gold</strong><span>Correo recibido el 20 de diciembre de 2022. Se recortó la captura para excluir la dirección personal.</span></figcaption></figure>
+    </div>
+    <h3>Evolución anual de ventas</h3><div class="market-sales-grid">
+    <figure class="market-sales-card"><a href="assets/projects/mercado-libre/ventas-2020.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/ventas-2020.png" alt="Gráfico de ventas de la tienda en Mercado Libre durante 2020"></a><figcaption><strong>2020 · Inicio de operaciones</strong><span>La tienda abrió en mayo. En junio, las ventas pasaron de S/ 3,905 a S/ 7,983. En el año alcancé el nivel <strong>MercadoLíder</strong>.</span></figcaption></figure>
+    <figure class="market-sales-card"><a href="assets/projects/mercado-libre/ventas-2021.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/ventas-2021.png" alt="Gráfico de ventas de la tienda en Mercado Libre durante 2021"></a><figcaption><strong>2021 · Consolidación</strong><span>El canal se mantuvo activo durante todo el año, con varios meses cerca de S/ 8,000 en ventas y reputación en verde oscuro.</span></figcaption></figure>
+    <figure class="market-sales-card"><a href="assets/projects/mercado-libre/ventas-2022.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/ventas-2022.png" alt="Gráfico de ventas de la tienda en Mercado Libre durante 2022"></a><figcaption><strong>2022 · Impulso en el último trimestre</strong><span>Las ventas llegaron a S/ 7,392 en octubre y S/ 7,871 en diciembre. Ese año alcancé el nivel <strong>MercadoLíder Gold</strong>.</span></figcaption></figure>
+    <figure class="market-sales-card"><a href="assets/projects/mercado-libre/ventas-2023.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/ventas-2023.png" alt="Gráfico de ventas de la tienda en Mercado Libre durante 2023"></a><figcaption><strong>2023 · Cierre planificado</strong><span>El año empezó con S/ 7,614 en enero. Las ventas disminuyeron progresivamente mientras preparaba el cierre de la tienda en julio.</span></figcaption></figure>
+    </div>
+    <p class="market-sales-note">Los montos de ventas presentados en los gráficos se obtuvieron de la información registrada ante SUNAT. La tienda operó con RUC 10 bajo el Nuevo Régimen Único Simplificado (NRUS).</p>
+    <h3>Gestión y rentabilidad</h3><div class="market-doc-grid">
+      <figure class="market-doc-card"><a href="assets/projects/mercado-libre/comisiones.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/comisiones.png" alt="Extractos de la calculadora de comisiones al 8% y 10%, con referencias de fuentes cubiertas"></a><figcaption><strong>Calculadora de comisiones</strong><span>Ejemplos de precio, comisión de Mercado Libre, ingreso, costo y ganancia en dos escenarios. Se cubrieron las referencias de fuentes.</span></figcaption></figure>
+      <figure class="market-doc-card"><a href="assets/projects/mercado-libre/registro-ventas.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/registro-ventas.png" alt="Extracto del registro de ventas con productos, ingresos, costos y ganancias y fechas individuales cubiertas"></a><figcaption><strong>Registro de ventas</strong><span>Extracto de mayo con seguimiento de operaciones, costos, ganancias y estado. Las fechas individuales se cubrieron con barras.</span></figcaption></figure>
+    </div>
+    <h3>Productos</h3>
+    <figure class="market-marketing-card market-product-card"><a href="assets/projects/mercado-libre/catalogo-productos.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/catalogo-productos.png" alt="Imagen de referencia de tarjetas de PlayStation, Xbox, Nintendo y Steam"></a><figcaption><strong>Imagen de referencia</strong><span>Se comercializaban códigos digitales de estas tarjetas.</span></figcaption></figure>
+    <h3>Marcas de códigos digitales<sup class="market-note-mark">*</sup></h3>
+    <div class="market-brand-viewport" tabindex="0" aria-label="Marcas de códigos digitales comercializados"><div class="market-brand-track"><div class="market-brand-set"><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/plus.jpg" alt="PlayStation Plus"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/imvu.jpg" alt="IMVU"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/nintendo.png" alt="Nintendo"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/steam.jpg" alt="Steam"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/google-play.png" alt="Google Play"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/xbox.png" alt="Xbox"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/roblox.jpg" alt="Roblox"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/psn.jpg" alt="PlayStation Network"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/amazon.jpg" alt="Amazon"></span></div><div class="market-brand-set" aria-hidden="true"><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/plus.jpg" alt="PlayStation Plus"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/imvu.jpg" alt="IMVU"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/nintendo.png" alt="Nintendo"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/steam.jpg" alt="Steam"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/google-play.png" alt="Google Play"></span><span class="market-brand-tile market-brand-featured"><img src="assets/projects/mercado-libre/marcas/xbox.png" alt="Xbox"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/roblox.jpg" alt="Roblox"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/psn.jpg" alt="PlayStation Network"></span><span class="market-brand-tile"><img src="assets/projects/mercado-libre/marcas/amazon.jpg" alt="Amazon"></span></div></div></div>
+    <p class="market-brand-note"><sup>*</sup> Marcas mostradas con fines informativos. Su aparición no implica afiliación ni distribución oficial.</p>
+    <h3>Página de Facebook · CardsCodes Perú</h3><p>La página compartía noticias de sitios web especializados en videojuegos con la comunidad gamer.</p>
+    <div class="market-marketing-grid">
+      <figure class="market-marketing-card"><a href="assets/projects/mercado-libre/facebook-play-at-home.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/facebook-play-at-home.png" alt="Publicación compartida sobre Play at Home en Facebook"></a><figcaption><strong>Facebook post · Play at Home</strong><span>Noticia compartida de un sitio web especializado en videojuegos.</span></figcaption></figure>
+      <figure class="market-marketing-card"><a href="assets/projects/mercado-libre/facebook-videojuegos-mayo.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/facebook-videojuegos-mayo.png" alt="Publicación compartida sobre los videojuegos más esperados de mayo de 2021"></a><figcaption><strong>Facebook post · Videojuegos de mayo</strong><span>Noticia compartida de un sitio web especializado en videojuegos.</span></figcaption></figure>
+    </div>
+    <h3>Mercado Ads · Product Ads</h3><p>Obtuve la certificación Product Ads para evaluar la promoción de publicaciones. La comisión de Mercado Libre y el costo de los códigos reducían la ganancia por venta. Por eso prioricé el volumen de ventas y decidí no activar anuncios cuando el margen restante no justificaba el gasto.</p><figure class="marketplace-ads-certificate"><a href="assets/projects/mercado-libre/certificacion-product-ads-2021.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/projects/mercado-libre/certificacion-product-ads-2021.jpg" alt="Certificado Product Ads de Mercado Ads, emitido a Diego Paz Teevin el 6 de febrero de 2021"></a><figcaption><strong>Certificación Product Ads</strong><span>Mercado Ads · febrero de 2021</span></figcaption></figure>
   </div></dialog>
-  <dialog id="adapta"><div class="modal-head"><div><div class="eyebrow">CASO 01 · ERP Y E-COMMERCE</div><h2>Adapta-Pro</h2></div><button class="close">×</button></div><div class="modal-content">
+  <dialog id="adapta"><div class="modal-head"><div><div class="eyebrow">CASO 05 · ERP Y E-COMMERCE</div><h2>Adapta-Pro</h2><p class="case-role">Practicante → Consultor Funcional ERP Odoo · 2021–2022</p></div><button class="close">×</button></div><div class="modal-content">
     <h3>Contexto</h3><p>Consultoría funcional de Odoo para e-commerce y procesos comerciales, entre 2021 y 2022.</p>
     <h3>Subproyectos</h3>
     <div class="subproject-list">
-      <article class="subproject-card" data-modal="adapta-minimi" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir subproyecto: MiniMi">
+      <article class="subproject-card" data-modal="adapta-minimi" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir subproyecto: MiniMi (Petshop Manah)">
         <div class="subproject-preview logo-preview"><img src="assets/logos/minimi.png" alt="Logo de MiniMi"></div>
-        <div><div class="subproject-meta">E-COMMERCE · ODOO</div><h3>MiniMi</h3><p>Depuración y carga del catálogo del e-commerce de MiniMi en Odoo.</p><ul><li>Hasta 3,000 productos cargados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces de imágenes rotos.</li></ul></div>
+        <div><div class="subproject-meta">E-COMMERCE · ODOO</div><h3>MiniMi (Petshop Manah)</h3><p>Depuración del catálogo de suscripciones de MiniMi para probar la tienda online en Odoo.</p><ul><li>85 registros únicos en el catálogo corregido disponible.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces de imágenes rotos.</li></ul></div>
       </article>
       <article class="subproject-card" data-modal="adapta-erp" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Abrir subproyecto: Implementaciones Odoo">
         <div class="subproject-preview image-preview"><img src="assets/projects/adapta/odoo-modules.png" alt="Pantalla de inicio de Odoo con accesos a módulos"></div>
         <div><div class="subproject-meta">ERP · IMPLEMENTACIÓN FUNCIONAL</div><h3>Implementaciones Odoo</h3><p>Configuración de módulos para proyectos en Perú, República Dominicana y Venezuela.</p><ul><li>Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul></div>
       </article>
     </div>
+    <h3>Certificaciones y formación</h3><figure class="adapta-certificate"><a href="assets/projects/adapta/odoo-v15-certification.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado Odoo v15 en PDF"><img src="assets/projects/adapta/odoo-v15-certification.png" alt="Certificado Odoo v15 Functional Certification de Diego Paz Teevin"></a><figcaption><strong>Odoo v15 Functional Certification</strong><span>Odoo Inc. · 29 de junio de 2022 · Abrir PDF ↗</span></figcaption></figure>
+    <figure class="adapta-certificate"><a href="assets/projects/adapta/curso-pmo-upc.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir certificado del curso PMO de la UPC"><img src="assets/projects/adapta/curso-pmo-upc.png" alt="Certificado de primer puesto en el curso especializado PMO de la UPC"></a><figcaption><strong>Primer puesto · Curso Especializado en PMO</strong><span>Escuela de Postgrado UPC · Octubre de 2022 · Abrir PDF ↗</span></figcaption></figure>
   </div></dialog>
-  <dialog id="adapta-minimi"><div class="modal-head"><div><div class="eyebrow">ADAPTA-PRO · SUBPROYECTO</div><h2>MiniMi · E-commerce</h2></div><button class="close" aria-label="Volver al caso Adapta-Pro">×</button></div><div class="modal-content">
-    <h3>Contexto</h3><p>Depuración y carga del catálogo de la tienda online MiniMi mediante el módulo eCommerce de Odoo.</p>
-    <h3>Galería del proyecto</h3><div class="project-gallery"><div class="gallery-slot" role="img" aria-label="Captura pendiente del catálogo de MiniMi">CATÁLOGO<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de la carga de productos de MiniMi">CARGA DE PRODUCTOS<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de una ficha de producto de MiniMi">FICHA DE PRODUCTO<br>CAPTURA PENDIENTE</div></div>
-    <h3>Trabajo realizado</h3><ul><li>Hasta 3,000 productos cargados y depurados.</li><li>Corrección de códigos duplicados, encabezados incompatibles y enlaces a imágenes rotos.</li></ul>
+  <dialog id="adapta-minimi"><div class="modal-head"><div><div class="eyebrow">ADAPTA-PRO · SUBPROYECTO</div><h2>MiniMi (Petshop Manah) · E-commerce</h2></div><button class="close" aria-label="Volver al caso Adapta-Pro">×</button></div><div class="modal-content">
+    <h3>Contexto</h3><p>MiniMi proponía suscripciones para mascotas. Cada plan reunía productos como alimento, medicamentos y accesorios que se enviarían al domicilio del cliente según la suscripción elegida. Para probar la demanda antes de ampliar las compras de inventario, recibimos una selección acotada. Depuré la lista y preparé su carga en el módulo eCommerce de Odoo.</p>
+    <h3>Estructura del catálogo</h3><p>La lista de compras organizaba los productos por especie y tipo. Incluía dos grupos y 17 tipos distintos. El catálogo corregido conservaba identificadores de categorías internas y públicas de Odoo.</p>
+    <div class="manah-categories" aria-label="Ejemplos de categorías de la lista de compras"><div class="manah-category"><strong>Perro</strong><span>Alimento seco y húmedo, camas, correas y juguetes.</span></div><div class="manah-category"><strong>Gato</strong><span>Alimento seco y húmedo, arena, areneros y juguetes para rascar.</span></div></div>
+    <h3>Muestra del catálogo</h3><div class="market-doc-grid"><figure class="market-doc-card"><a href="assets/projects/adapta/catalogo-petshop-manah.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/adapta/catalogo-petshop-manah.png" alt="Extracto de seis registros del catálogo corregido, con precios e identificadores cubiertos"></a><figcaption><strong>Catálogo corregido · Odoo</strong><span>Extracto de seis registros. Se cubrieron precios e identificadores del cliente.</span></figcaption></figure></div>
+    <h3>Configuración y carga en Odoo</h3><ol><li><strong>Preparación.</strong> Recibía la lista de productos seleccionados, corregía errores de escritura y ajustaba los encabezados del Excel a los campos de Odoo.</li><li><strong>Importación.</strong> Emparejaba los campos y revisaba los mensajes de error de Odoo hasta corregir las incompatibilidades. Los registros que presentaban problemas podían cargarse por separado.</li><li><strong>Filtros y navegación.</strong> Configuraba las categorías y el filtro de precios. Las categorías podían mostrarse como una lista lateral o como bloques con imágenes en la parte superior de la tienda.</li><li><strong>Validación.</strong> Revisaba el módulo eCommerce para comprobar que los productos, sus imágenes, información y precios se hubieran cargado correctamente.</li></ol><p>El catálogo corregido disponible contiene 85 nombres únicos de producto.</p>
   </div></dialog>
   <dialog id="adapta-erp"><div class="modal-head"><div><div class="eyebrow">ADAPTA-PRO · SUBPROYECTO</div><h2>Implementaciones Odoo</h2></div><button class="close" aria-label="Volver al caso Adapta-Pro">×</button></div><div class="modal-content">
     <h3>Contexto</h3><p>Configuración funcional de Odoo para proyectos de implementación en Perú, República Dominicana y Venezuela.</p>
-    <h3>Galería del proyecto</h3><div class="project-gallery"><div class="gallery-slot has-image"><img src="assets/projects/adapta/odoo-modules.png" alt="Pantalla de inicio de Odoo con accesos a módulos"></div><div class="gallery-slot" role="img" aria-label="Captura pendiente de una demostración funcional en Odoo">DEMOSTRACIÓN<br>CAPTURA PENDIENTE</div><div class="gallery-slot" role="img" aria-label="Captura pendiente de materiales de capacitación de Odoo">CAPACITACIÓN<br>CAPTURA PENDIENTE</div></div>
-    <h3>Trabajo realizado</h3><ul><li>Configuración de Punto de Venta, Inventario, Compras, Manufactura, Ventas y Facturación.</li><li>Preparación de demostraciones funcionales, capacitación a usuarios y apoyo a la coordinación operativa.</li></ul>
+    <h3>Marcas de proyectos atendidos</h3><div class="adapta-brands-viewport" tabindex="0" aria-label="Marcas de proyectos atendidos"><div class="adapta-brands-track"><div class="adapta-brands-group"><span class="adapta-brand-tile"><img src="assets/projects/adapta/marcas/maxpanel.png" alt="Maxpanel"></span><span class="adapta-brand-tile"><img src="assets/projects/adapta/marcas/la-esquina-127.png" alt="La Esquina 127"></span><span class="adapta-brand-tile"><img src="assets/projects/adapta/marcas/lemon-group.png" alt="Lemon Group"></span><span class="adapta-brand-tile"><img src="assets/projects/adapta/marcas/z1.png" alt="Z1 Frío Automotor"></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/maxpanel.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/la-esquina-127.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/lemon-group.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/z1.png" alt=""></span></div><div class="adapta-brands-group" aria-hidden="true"><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/maxpanel.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/la-esquina-127.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/lemon-group.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/z1.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/maxpanel.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/la-esquina-127.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/lemon-group.png" alt=""></span><span class="adapta-brand-tile" aria-hidden="true"><img src="assets/projects/adapta/marcas/z1.png" alt=""></span></div></div></div>
+    <h3>Proyectos y participación</h3><div class="adapta-use-cases">
+      <article class="adapta-use-case"><div class="adapta-country">República Dominicana · Restaurante</div><h4>La Esquina 127</h4><p>Configuración de POS, Inventario y Facturación. Cargamos el menú recibido en Excel, organizando platos, bebidas y postres por categoría y añadiendo imágenes a los productos.</p></article>
+      <article class="adapta-use-case"><div class="adapta-country">Venezuela · Fabricación</div><h4>Maxpanel</h4><p>Configuración de Manufactura (MRP) y carga del inventario de materiales utilizados para fabricar paneles de madera.</p></article>
+      <article class="adapta-use-case"><div class="adapta-country">República Dominicana · Imprenta</div><h4>LemonArt (Lemon Group)</h4><p>Capacitación en el manejo de Odoo. Mi participación se centró en enseñar las funciones y los datos cargados en el sistema.</p></article>
+      <article class="adapta-use-case"><div class="adapta-country">Perú · Servicios</div><h4>Corporación Z1</h4><p>Preparación de datos de inventario y configuración de órdenes de servicio para una empresa de refrigeración de camiones. Con Odoo Studio se añadieron botones y campos basados en su documento físico.</p></article>
+    </div>
+    <h3>Módulos con los que trabajé</h3><p>Punto de Venta, Inventario, Fabricación (MRP), eCommerce, Encuestas, Facturación, Proyecto, Compras, Sitio web, Contactos, Empleados, Mantenimiento y Asistencias.</p>
+    <h3>Capacitación y coordinación</h3><p>Coordinaba las capacitaciones con los clientes y, mediante videollamadas, mostraba las funciones de Odoo y los datos cargados. Trabajaba con el consultor contable para la configuración de Contabilidad y con el desarrollador funcional y aliados como Ganemo para las configuraciones que requerían código. Mantenía comunicación directa con la Country Manager de Odoo para reportar leads potenciales.</p><p>Capacité a tres practicantes, incluida la persona que me asistía en la configuración funcional, además de la asistente administrativa del gerente y personal SDR. Delegué la configuración de órdenes de servicio de Corporación Z1 mediante Odoo Studio, incorporando campos basados en su documento físico.</p>
+    <h3>MUESTRA · Preparación de datos de Corporación Z1</h3>
+    <p>La plantilla de inventario de Z1 contiene 1.844 registros con nombre de producto. Los extractos muestran la estructura de los campos preparados para Odoo, con identificadores y datos comerciales cubiertos. Selecciona una imagen para ampliarla.</p>
+    <div class="adapta-doc-grid">
+      <figure class="adapta-doc-card"><a href="assets/projects/adapta/z1-inventario-plantilla.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/adapta/z1-inventario-plantilla.png" alt="Extracto protegido de la plantilla de inventario de Z1"></a><figcaption>Plantilla de inventario · campos de importación</figcaption></figure>
+      <figure class="adapta-doc-card"><a href="assets/projects/adapta/z1-maestro-productos.png" target="_blank" rel="noopener noreferrer"><img src="assets/projects/adapta/z1-maestro-productos.png" alt="Extracto protegido del maestro de productos de Z1"></a><figcaption>Maestro de productos · estructura de datos</figcaption></figure>
+    </div>
   </div></dialog>
-  <dialog id="certificacion"><div class="modal-head"><div><div class="eyebrow">CASO 07 · PAID MEDIA Y ANALÍTICA</div><h2>Laboratorio de campañas</h2></div><button class="close">×</button></div><div class="modal-content">
+  <dialog id="certificacion"><div class="modal-head"><div><div class="eyebrow">CASO 07 · PAID MEDIA Y ANALÍTICA</div><h2>Laboratorio de campañas</h2><p class="case-role">Proyectos formativos de Paid Media y Analítica · 2026</p></div><button class="close">×</button></div><div class="modal-content">
     <h3>Proyectos del laboratorio</h3><div class="campaign-folder-grid"><article class="campaign-folder"><div class="campaign-folder-cover with-logo"><span class="campaign-folder-new">Nuevo</span><img src="assets/projects/laboratorio/peruviancare.jpg" alt="Logo de PeruvianCare"></div><div class="campaign-folder-platform">Meta Ads</div></article><article class="campaign-folder"><div class="campaign-folder-cover with-logo wide-logo psntc-logo"><span class="campaign-folder-new">Nuevo</span><img src="assets/projects/laboratorio/psntc.png" alt="Logo de PSN Trophy Collection"></div><div class="campaign-folder-platform">Google Analytics 4</div></article></div>
     <h3>Formación de base</h3><p>Google Digital Marketing &amp; E-commerce Professional Certificate, con contenidos de publicidad digital, comercio electrónico y analítica.</p>
     <h3>Enfoque</h3><p>Este espacio reúne proyectos de paid media y analítica, con planificación de campañas, seguimiento de métricas y análisis de resultados.</p>
   </div></dialog>
 
   <script>
+    const themeToggle=document.getElementById('theme-toggle');
+    const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+    let chosenTheme=null;
+    try{chosenTheme=localStorage.getItem('portfolio-theme')}catch(e){}
+    function applyTheme(theme){
+      document.documentElement.dataset.theme=theme;
+      const dark=theme==='dark';
+      themeToggle.setAttribute('aria-pressed',String(dark));
+      themeToggle.title=dark?'Activar modo claro':'Activar modo oscuro';
+    }
+    applyTheme(document.documentElement.dataset.theme||'light');
+    themeToggle.addEventListener('click',()=>{
+      chosenTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      applyTheme(chosenTheme);
+      try{localStorage.setItem('portfolio-theme',chosenTheme)}catch(e){}
+    });
+    systemTheme.addEventListener('change',event=>{if(!chosenTheme)applyTheme(event.matches?'dark':'light')});
     const clock = document.getElementById('clock');
     function updateClock(){clock.textContent='LIMA, PERÚ · '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Lima'}).format(new Date())}
     updateClock(); setInterval(updateClock,30000);
