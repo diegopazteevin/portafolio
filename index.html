@@ -1031,7 +1031,26 @@
     rotaryVideo.addEventListener('pause',updateRotaryPlayButton);
     rotaryDialog.addEventListener('close',()=>{rotaryVideo.pause();rotaryVideo.currentTime=0;updateRotaryPlayButton()});
     document.querySelectorAll('[data-modal]').forEach(item=>{
-      const openModal=()=>{const dialog=document.getElementById(item.dataset.modal);dialog.showModal();if(dialog.id==='semillero')animateFscMetrics();if(dialog.id==='boticas')animateBoticasMetrics();if(dialog.id==='rotary'){rotaryVideo.currentTime=0;rotaryVideo.play().catch(()=>{});}};
+      const openModal = () => {
+  const dialog = document.getElementById(item.dataset.modal);
+  dialog.showModal();
+
+  if (item.classList.contains('project')) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'project_open',
+      project_id: item.dataset.modal
+    });
+  }
+
+  if (dialog.id === 'semillero') animateFscMetrics();
+  if (dialog.id === 'boticas') animateBoticasMetrics();
+
+  if (dialog.id === 'rotary') {
+    rotaryVideo.currentTime = 0;
+    rotaryVideo.play().catch(() => {});
+  }
+};
       item.addEventListener('click',openModal);
       if(item.classList.contains('project')||item.classList.contains('subproject-card'))item.addEventListener('keydown',event=>{
         if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal()}
