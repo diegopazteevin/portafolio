@@ -1278,6 +1278,16 @@ window.dataLayer.push({
 
         loadPortfolioGTM();
       } else {
+if (location.protocol === 'https:') {
+  try {
+    ['_ga', '_ga_5P7NKB575L'].forEach(function (name) {
+      const expired = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=' + location.hostname;
+    });
+  } catch (error) {}
+}
         consentCommand('consent', 'update', {
           analytics_storage: 'denied'
         });
