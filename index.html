@@ -1036,12 +1036,22 @@
   dialog.showModal();
 
   if (item.classList.contains('project')) {
-    window.dataLayer = window.dataLayer || [];
+  const openedAt = performance.now();
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'project_open',
+    project_id: item.dataset.modal
+  });
+
+  dialog.addEventListener('close', () => {
     window.dataLayer.push({
-      event: 'project_open',
-      project_id: item.dataset.modal
+      event: 'project_close',
+      project_id: item.dataset.modal,
+      duration_seconds: Math.round((performance.now() - openedAt) / 1000)
     });
-  }
+  }, { once: true });
+}
 
   if (dialog.id === 'semillero') animateFscMetrics();
   if (dialog.id === 'boticas') animateBoticasMetrics();
