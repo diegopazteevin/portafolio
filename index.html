@@ -142,7 +142,7 @@ window.dataLayer.push({
     .credential-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
     .credential-viewport::-webkit-scrollbar{display:none}
     .credential-track{display:flex;width:max-content}
-    .credential-set{display:flex;align-items:stretch;gap:12px;width:max-content;padding-right:12px}
+    .credential-set{display:flex;flex:0 0 auto;align-items:stretch;gap:12px;width:max-content;padding-right:12px}
     .credential{display:flex;align-items:center;gap:15px;flex:0 0 clamp(300px,32vw,360px);min-width:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
     .credential-link{display:flex;align-items:center;gap:15px;flex:1;min-width:0;color:inherit;text-decoration:none}.credential-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
     .credential img{width:88px;height:88px;flex:0 0 auto;object-fit:contain;background:transparent;border-radius:8px}
@@ -1124,7 +1124,7 @@ window.dataLayer.push({
     const credentialSet=document.querySelector('.credential-set');
     const credentialToggle=document.querySelector('.credential-toggle');
     const reduceCredentialMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let credentialPaused=reduceCredentialMotion.matches;
+    let credentialPaused=false;
     let credentialHover=false;
     let credentialFocus=false;
     let credentialFrame=null;
