@@ -139,10 +139,11 @@ window.dataLayer.push({
     .credentials h2{font:600 30px "Playfair Display";margin:8px 0 0}
     .credential-controls{display:flex;align-items:center;gap:7px}
     .credential-controls button{border:1px solid var(--line);background:var(--panel);border-radius:6px;min-width:34px;height:31px;padding:0 9px;color:var(--ink);font:10px "DM Mono",monospace;cursor:pointer}
-    .credential-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+    .credential-viewport{overflow:hidden;overscroll-behavior-x:contain}
     .credential-viewport::-webkit-scrollbar{display:none}
-    .credential-track{display:flex;width:max-content}
-    .credential-set{display:flex;flex:0 0 auto;align-items:stretch;gap:12px;width:max-content;padding-right:12px}
+    .credential-track{display:flex;width:max-content;will-change:transform;animation:credential-loop 48s linear infinite}
+    @keyframes credential-loop{to{transform:translate3d(var(--credential-loop-distance,-50%),0,0)}}
+    .credential-set{display:flex;flex:0 0 auto;align-items:stretch;gap:12px;width:max-content;padding-right:0;margin-right:12px}
     .credential{display:flex;align-items:center;gap:15px;flex:0 0 clamp(300px,32vw,360px);min-width:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
     .credential-link{display:flex;align-items:center;gap:15px;flex:1;min-width:0;color:inherit;text-decoration:none}.credential-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
     .credential img{width:88px;height:88px;flex:0 0 auto;object-fit:contain;background:transparent;border-radius:8px}
@@ -778,16 +779,8 @@ window.dataLayer.push({
             <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt="Insignia de Google Digital Marketing and E-commerce"><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
             <article class="credential"><a class="credential-link" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
           </div>
-          <div class="credential-set" aria-hidden="true">
-            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.credly.com/badges/58c2c8da-8f1a-4c42-bdd9-4a6d160ddeba/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar insignia McKinsey.org Forward en Credly"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></a></article>
-            <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
-            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
-          </div>
-          <div class="credential-set" aria-hidden="true">
-            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.credly.com/badges/58c2c8da-8f1a-4c42-bdd9-4a6d160ddeba/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar insignia McKinsey.org Forward en Credly"><img src="assets/badges/mckinsey-forward.png" alt=""><div><div class="eyebrow">MCKINSEY.ORG</div><h3>Forward</h3><p>Programa de desarrollo profesional</p></div></a></article>
-            <article class="credential"><img src="assets/badges/google-digital-marketing-ecommerce.png" alt=""><div><div class="eyebrow">GOOGLE</div><h3>Digital Marketing &amp; E-commerce</h3><p>Professional Certificate</p></div></article>
-            <article class="credential"><a class="credential-link" tabindex="-1" href="https://www.odoo.com/slides/odoo-15-certification-108" target="_blank" rel="noopener noreferrer" aria-label="Consultar la certificación oficial Odoo v15"><img src="assets/badges/odoo-v15.png" alt=""><div><div class="eyebrow">ODOO</div><h3>Certificación v15</h3><p>Insignia profesional</p></div></a></article>
-          </div>
+
+
         </div>
       </div>
     </section>
@@ -1122,51 +1115,37 @@ window.dataLayer.push({
     document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})});
     const credentialViewport=document.querySelector('.credential-viewport');
     const credentialSet=document.querySelector('.credential-set');
+    const credentialTrack=document.querySelector('.credential-track');
     const credentialToggle=document.querySelector('.credential-toggle');
-    const reduceCredentialMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const duplicateSet=credentialSet.cloneNode(true);
+    duplicateSet.setAttribute('aria-hidden','true');
+    duplicateSet.querySelectorAll('a').forEach(link=>link.setAttribute('tabindex','-1'));
+    credentialTrack.appendChild(duplicateSet);
+    function measureCredentialLoop(){
+      const width=credentialSet.scrollWidth;
+      const groupStep=width+12;
+      credentialSet.style.width=width+'px';
+      duplicateSet.style.width=width+'px';
+      credentialTrack.style.width=(groupStep*2)+'px';
+      credentialTrack.style.setProperty('--credential-loop-distance',(-groupStep)+'px');
+    }
+    measureCredentialLoop();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureCredentialLoop);
+    window.addEventListener('resize',measureCredentialLoop);
     let credentialPaused=false;
-    let credentialHover=false;
-    let credentialFocus=false;
-    let credentialFrame=null;
-    let credentialStarted=false;
-    function credentialGroupWidth(){return credentialSet.getBoundingClientRect().width}
-    function credentialIsPaused(){return credentialPaused||credentialHover||credentialFocus||document.hidden}
+    const credentialAnimation=credentialTrack.getAnimations()[0];
     function updateCredentialToggle(){credentialToggle.textContent=credentialPaused?'REANUDAR':'PAUSAR';credentialToggle.setAttribute('aria-pressed',String(credentialPaused))}
     updateCredentialToggle();
-    const credentialHasHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if(credentialHasHover){
-      credentialViewport.addEventListener('pointerenter',()=>credentialHover=true);
-      credentialViewport.addEventListener('pointerleave',()=>credentialHover=false);
-      credentialViewport.addEventListener('focusin',()=>credentialFocus=true);
-      credentialViewport.addEventListener('focusout',()=>requestAnimationFrame(()=>credentialFocus=credentialViewport.contains(document.activeElement)));
-    }
-    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{credentialStarted=false;credentialViewport.scrollLeft=credentialGroupWidth()})}
-    window.addEventListener('resize',()=>{credentialStarted=false;credentialViewport.scrollLeft=credentialGroupWidth()});
-    credentialToggle.addEventListener('click',()=>{credentialPaused=!credentialPaused;updateCredentialToggle()});
-    reduceCredentialMotion.addEventListener('change',event=>{if(event.matches){credentialPaused=true;updateCredentialToggle()}});
+    credentialToggle.addEventListener('click',()=>{credentialPaused=!credentialPaused;if(credentialPaused)credentialAnimation.pause();else credentialAnimation.play();updateCredentialToggle()});
     document.querySelectorAll('.credential-step').forEach(button=>button.addEventListener('click',()=>{
-      credentialPaused=true;updateCredentialToggle();
-      const direction=Number(button.dataset.direction);
+      credentialPaused=true;credentialAnimation.pause();
       const step=credentialSet.querySelector('.credential').getBoundingClientRect().width+12;
-      const groupWidth=credentialGroupWidth();
-      const lowerBound=groupWidth;
-      const upperBound=groupWidth*2;
-      if(direction<0&&credentialViewport.scrollLeft-step<lowerBound)credentialViewport.scrollLeft+=groupWidth;
-      if(direction>0&&credentialViewport.scrollLeft+step>upperBound)credentialViewport.scrollLeft-=groupWidth;
-      credentialViewport.scrollBy({left:direction*step,behavior:reduceCredentialMotion.matches?'auto':'smooth'});
+      const groupWidth=credentialSet.getBoundingClientRect().width;
+      const stepTime=48000*(step/groupWidth);
+      const current=Number(credentialAnimation.currentTime)||0;
+      credentialAnimation.currentTime=((current+Number(button.dataset.direction)*stepTime)%48000+48000)%48000;
+      updateCredentialToggle();
     }));
-    function moveCredentials(time){
-      const width=credentialGroupWidth();
-      if(!credentialStarted&&width>0){credentialViewport.scrollLeft=width;credentialStarted=true}
-      if(credentialFrame!==null&&!credentialIsPaused()){
-        credentialViewport.scrollLeft+=16*Math.min(time-credentialFrame,100)/1000;
-        if(width>0&&credentialViewport.scrollLeft>=width*2)credentialViewport.scrollLeft-=width;
-        if(width>0&&credentialViewport.scrollLeft<width)credentialViewport.scrollLeft+=width;
-      }
-      credentialFrame=time;
-      requestAnimationFrame(moveCredentials);
-    }
-    requestAnimationFrame(moveCredentials);
   </script>
 <style>
   #portfolio-consent {
